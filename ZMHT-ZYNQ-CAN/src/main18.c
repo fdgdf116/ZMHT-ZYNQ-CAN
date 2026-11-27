@@ -2365,6 +2365,7 @@ static void send_single_frame(struct axican *axican_info, PC_ARM_DATA_DATA *curr
     } else {
        // send_can_transmit_response(axican_info->id, 1, &send_frame);
     }
+    usleep(200);
 }
 bool ringbuffer_32ch_target_is_inited(RingBuffer32ChSet *set, uint8_t target_ch, uint32_t expected_elem_size) {
     // 1. 基础参数校验
