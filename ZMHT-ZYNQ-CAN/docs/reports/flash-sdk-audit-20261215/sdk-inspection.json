@@ -1,0 +1,241 @@
+{
+  "sdk": "/home/wang/ZMHT-CTHT-SDK/xilinx-linux-ctht-sdk",
+  "project": "/home/wang/ZMHT-CTHT-SDK/xilinx-linux-ctht-sdk/zynq_flash",
+  "files": {
+    "BOOT.BIN": {
+      "bytes": 13954492,
+      "sha256": "226144abbcff2b64ff502e4fd967e52ce8125f074577a40f5f68e6ea9fa69e8f"
+    },
+    "image.ub": {
+      "bytes": 9202080,
+      "sha256": "52dca539c47325c00dbcfbee76e97f27788e8a29cdecda4461b681584ad1c87a"
+    },
+    "system.bit": {
+      "bytes": 13321525,
+      "sha256": "7cafefc1343e355fa08930626ace724acc314427419423ca6806a4a9da6118e6"
+    },
+    "system.dtb": {
+      "bytes": 28165,
+      "sha256": "182ad1eedd4f097581ef0cfb38bcf31bf7ddd93856edf70c67bd4734c0654b47"
+    },
+    "zynq_fsbl.elf": {
+      "bytes": 558900,
+      "sha256": "5741b2fa5a1979d5b49cd72f8c17ecdb6c1ab2c0e81fa3c09aa1481f17349987"
+    },
+    "u-boot.elf": {
+      "bytes": 578932,
+      "sha256": "f1499d9b8c2757aecd39c5f768fa6e448ed8882b5548cb856faf47d7766a6b2c"
+    },
+    "rootfs.cpio": {
+      "bytes": 10676224,
+      "sha256": "1e1646eff96281e999f0a01e84b1ba7a0164f7fd50f74827ff075b3efa1fd9be"
+    }
+  },
+  "fit": [
+    {
+      "name": "kernel@1",
+      "description": "Linux kernel",
+      "type": "kernel",
+      "arch": "arm",
+      "os": "linux",
+      "compression": "none",
+      "bytes": 4140720,
+      "sha256": "09ec7c0945b2ecdb6ccc4b3b77054c3c4bf76ab61cef2bd95c15c75a84f8f4dd",
+      "hashes": [
+        {
+          "algo": "sha1",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "name": "fdt@system-top.dtb",
+      "description": "Flattened Device Tree blob",
+      "type": "flat_dt",
+      "arch": "arm",
+      "os": null,
+      "compression": "none",
+      "bytes": 28165,
+      "sha256": "182ad1eedd4f097581ef0cfb38bcf31bf7ddd93856edf70c67bd4734c0654b47",
+      "hashes": [
+        {
+          "algo": "sha1",
+          "matches": true
+        }
+      ],
+      "matches_system_dtb": true
+    },
+    {
+      "name": "ramdisk@1",
+      "description": "petalinux-user-image",
+      "type": "ramdisk",
+      "arch": "arm",
+      "os": "linux",
+      "compression": "gzip",
+      "bytes": 5031061,
+      "sha256": "a8db88424dd1916a9a58260b8881d864ba675d3eb8011fce4e2ae0595ec14ff3",
+      "hashes": [
+        {
+          "algo": "sha1",
+          "matches": true
+        }
+      ],
+      "uncompressed_bytes": 10676224,
+      "matches_rootfs_cpio": true
+    }
+  ],
+  "dtb": {
+    "model": "ZMUAV CTHT PXIE DDR PL2PS 2025 SDK BOARD",
+    "bootargs": "console=ttyPS0,115200 earlyprintk",
+    "partitions": [
+      {
+        "label": "boot",
+        "offset": "0x0",
+        "size": 16777216
+      },
+      {
+        "label": "bootenv",
+        "offset": "0x1000000",
+        "size": 1048576
+      },
+      {
+        "label": "pl",
+        "offset": "0x1100000",
+        "size": 16777216
+      },
+      {
+        "label": "kernel",
+        "offset": "0x2100000",
+        "size": 16777216
+      },
+      {
+        "label": "app",
+        "offset": "0x3100000",
+        "size": 15728640
+      }
+    ],
+    "custom_nodes": [
+      {
+        "path": "/reserved-memory/linux,cma",
+        "compatible": "shared-dma-pool",
+        "size": "08000000"
+      },
+      {
+        "path": "/can@83c00000",
+        "compatible": "zmuav-axican",
+        "size": null
+      },
+      {
+        "path": "/can@83c10000",
+        "compatible": "zmuav-axican",
+        "size": null
+      },
+      {
+        "path": "/can@83c20000",
+        "compatible": "zmuav-axican",
+        "size": null
+      },
+      {
+        "path": "/can@83c30000",
+        "compatible": "zmuav-axican",
+        "size": null
+      },
+      {
+        "path": "/can@83c40000",
+        "compatible": "zmuav-axican",
+        "size": null
+      },
+      {
+        "path": "/can@83c50000",
+        "compatible": "zmuav-axican",
+        "size": null
+      },
+      {
+        "path": "/zmuav_pl2ps_irq_0",
+        "compatible": "zmuav_pl2ps_irq_v1.0",
+        "size": null
+      },
+      {
+        "path": "/zmuav_pl2ps_irq_1",
+        "compatible": "zmuav_pl2ps_irq_v1.0",
+        "size": null
+      },
+      {
+        "path": "/zmuav_pl2ps_irq_2",
+        "compatible": "zmuav_pl2ps_irq_v1.0",
+        "size": null
+      },
+      {
+        "path": "/zmuav_wrmem",
+        "compatible": "zmuav_wrmem_v1.0",
+        "size": null
+      }
+    ]
+  },
+  "bit": {
+    "tags": {
+      "a": "ZYNQ_CTRL_BOX_TOP;UserID=0XFFFFFFFF;Version=2019.1_AR72747",
+      "b": "7z045ffg900",
+      "c": "2026/11/18",
+      "d": "17:28:47"
+    },
+    "payload_bytes": 13321404,
+    "header_bytes": 121,
+    "exact_size": true,
+    "manager_device_check": true
+  },
+  "rootfs": {
+    "entries": 1174,
+    "tool_paths": {
+      "usr/bin/sha256sum": true,
+      "usr/sbin/flash_erase": true,
+      "sbin/fw_printenv": true,
+      "sbin/fw_setenv": true,
+      "usr/bin/dumpimage": false,
+      "usr/sbin/dumpimage": false,
+      "usr/sbin/zynq-upgrade-confirm": false,
+      "usr/sbin/confirm_upgrade.sh": false,
+      "etc/init.d/zmht-app": true,
+      "usr/sbin/zynq-flash-update": true,
+      "lib/ld-linux-armhf.so.3": true,
+      "usr/bin/taskset": true
+    },
+    "upgrade_paths": [],
+    "libraries": [
+      "lib/librt-2.28.so",
+      "lib/libc.so.6",
+      "lib/librt.so.1",
+      "lib/libm.so.6",
+      "lib/libm-2.28.so",
+      "lib/libdl.so.2",
+      "lib/libdl-2.28.so",
+      "lib/libpthread-2.28.so",
+      "lib/libc-2.28.so",
+      "lib/libpthread.so.0"
+    ],
+    "etc/fstab": "# stock fstab - you probably want to override this with a machine specific one\n\n/dev/root            /                    auto       defaults              1  1\nproc                 /proc                proc       defaults              0  0\ndevpts               /dev/pts             devpts     mode=0620,gid=5       0  0\ntmpfs                /run                 tmpfs      mode=0755,nodev,nosuid,strictatime 0  0\ntmpfs                /var/volatile        tmpfs      defaults              0  0\n\n# uncomment this if your device has a SD/MMC/Transflash slot\n#/dev/mmcblk0p1       /media/card          auto       defaults,sync,noauto  0  0\n\n",
+    "etc/network/interfaces": "# /etc/network/interfaces -- configuration file for ifup(8), ifdown(8)\n \n# The loopback interface\nauto lo\niface lo inet loopback\n\n# Wireless interfaces\niface wlan0 inet dhcp\n\twireless_mode managed\n\twireless_essid any\n\twpa-driver wext\n\twpa-conf /etc/wpa_supplicant.conf\n\niface atml0 inet dhcp\n\n# Wired or wireless interfaces\nauto eth0\niface eth0 inet dhcp\niface eth1 inet dhcp\n\n# Ethernet/RNDIS gadget (g_ether)\n# ... or on host side, usbnet and random hwaddr\niface usb0 inet static\n\taddress 192.168.7.2\n\tnetmask 255.255.255.0\n\tnetwork 192.168.7.0\n\tgateway 192.168.7.1\n\n# Bluetooth networking\niface bnep0 inet dhcp\n\n",
+    "etc/fw_env.config": "# Configuration file for fw_(printenv/setenv) utility.\n# Up to two entries are valid, in this case the redundant\n# environment sector is assumed present.\n# Notice, that the \"Number of sectors\" is not required on NOR and SPI-dataflash.\n# Futhermore, if the Flash sector size is omitted, this value is assumed to\n# be the same as the Environment size, which is valid for NOR and SPI-dataflash\n# Device offset must be prefixed with 0x to be parsed as a hexadecimal value.\n\n# NOR example\n# MTD device name\tDevice offset\tEnv. size\tFlash sector size\tNumber of sectors\n/dev/mtd1\t\t0x0000\t\t0x4000\t\t0x4000\n/dev/mtd2\t\t0x0000\t\t0x4000\t\t0x4000\n\n# MTD SPI-dataflash example\n# MTD device name\tDevice offset\tEnv. size\tFlash sector size\tNumber of sectors\n#/dev/mtd5\t\t0x4200\t\t0x4200\n#/dev/mtd6\t\t0x4200\t\t0x4200\n\n# NAND example\n#/dev/mtd0\t\t0x4000\t\t0x4000\t\t0x20000\t\t\t2\n\n# On a block device a negative offset is treated as a backwards offset from the\n# end of the device/partition, rather than a forwards offset from the start.\n\n# Block device example\n#/dev/mmcblk0\t\t0xc0000\t\t0x20000\n#/dev/mmcblk0\t\t-0x20000\t0x20000\n\n# VFAT example\n#/boot/uboot.env\t0x0000          0x4000\n\n# UBI volume\n#/dev/ubi0_0\t\t0x0\t\t0x1f000\t\t0x1f000\n#/dev/ubi0_1\t\t0x0\t\t0x1f000\t\t0x1f000\n\n# UBI volume by name\n#/dev/ubi0:env\t\t0x0\t\t0x1f000\t\t0x1f000\n#/dev/ubi0:env-redund\t0x0\t\t0x1f000\t\t0x1f000\n",
+    "etc/init.d/zmht-app": "#!/bin/sh\n### BEGIN INIT INFO\n# Provides:          zmht-app\n# Required-Start:    $local_fs $network\n# Required-Stop:     $local_fs\n# Default-Start:     5\n# Default-Stop:      0 6\n# Short-Description: Mount Flash app partition and launch its startup script\n### END INIT INFO\nAPP=/mnt/app\nSTATE=/run/zmht-app\nlog() { echo \"[zmht-app] $*\"; }\nmount_app() {\n    # Do not format here. A missing/broken partition must leave a maintenance shell.\n    record=$(awk '$4 == \"\\\"app\\\"\" {print $1, $2}' /proc/mtd)\n    set -- $record\n    [ \"$#\" -eq 2 ] && [ \"$2\" = 00f00000 ] || { log 'app partition absent or unexpected'; return 1; }\n    node=${1%:}\n    block=/dev/mtdblock${node#mtd}\n    mkdir -p \"$APP\" || return 1\n    if awk -v p=\"$APP\" '$2 == p {found=1} END {exit !found}' /proc/mounts; then\n        awk -v p=\"$APP\" -v b=\"$block\" '$1 == b && $2 == p && $3 == \"jffs2\" {found=1} END {exit !found}' /proc/mounts || {\n            log \"$APP is mounted from an unexpected source\"; return 1;\n        }\n    else\n        mount -t jffs2 \"$block\" \"$APP\" || { log 'mount failed; app skipped'; return 1; }\n    fi\n}\nstart() {\n    mount_app || return 1\n    [ ! -e \"$APP/disable-autostart\" ] || { log 'autostart disabled'; return 0; }\n    [ -f \"$APP/start_app.sh\" ] && [ -r \"$APP/start_app.sh\" ] || {\n        log \"$APP/start_app.sh missing; mounted for file upload\"; return 0;\n    }\n    mkdir -p /run /var/log\n    mkdir \"$STATE\" 2>/dev/null || { log 'already launched; stop applications manually and reboot to relaunch'; return 0; }\n    # Startup runs asynchronously so a faulty business script does not block login.\n    (\n        cd \"$APP\" || exit 1\n        export APP_ROOT=\"$APP\"\n        /bin/sh \"$APP/start_app.sh\"\n        result=$?\n        echo \"$result\" > \"$STATE/result\"\n        echo \"[zmht-app] startup script exited: $result\"\n    ) > /dev/console 2>&1 &\n    echo \"$!\" > \"$STATE/launcher.pid\"\n    log \"startup launched; output: /dev/console\"\n}\nstop() {\n    # Applications are managed by start_app.sh; no stop script is required.\n    sync\n    log 'sync complete; no application shutdown hook configured'\n}\ncase \"${1:-}\" in\n    start) start;;\n    stop) stop;;\n    restart) log 'Stop applications manually and reboot to relaunch; refusing duplicate startup'; exit 1;;\n    status)\n        if [ -f \"$STATE/result\" ]; then\n            echo \"Startup exit code: $(cat \"$STATE/result\") (not application health)\"\n        elif [ -d \"$STATE\" ]; then echo 'Startup launched; inspect application processes and log'\n        else echo 'Not launched'; exit 1; fi;;\n    *) echo 'Usage: /etc/init.d/zmht-app {start|stop|restart|status}'; exit 2;;\nesac\n"
+  },
+  "factory_environment": {
+    "source": "/home/wang/ZMHT-CTHT-SDK/analysis/zynq-flash/factory/bootenv-downloads/image-9202080-bytes/bootenv.bin",
+    "crc_valid": true,
+    "values": {
+      "bootdelay": "3",
+      "baudrate": "115200",
+      "stdin": "serial",
+      "stdout": "serial",
+      "stderr": "serial",
+      "boot_source": "flash",
+      "pl_size": "cb4535",
+      "fit_size": "8c69a0",
+      "bootargs": "console=ttyPS0,115200 earlyprintk cma=128M",
+      "boot_flash": "sf probe 0:0 10000000 0 && sf read 0x20000000 0x1100000 ${pl_size} && fpga loadb 0 0x20000000 ${pl_size} && sf read 0x10000000 0x2100000 ${fit_size} && bootm 0x10000000",
+      "boot_sd": "mmc dev 0 && mmc rescan && fatload mmc 0:1 0x20000000 ZYNQ_CTRL_BOX_TOP.bit && fpga loadb 0 0x20000000 ${filesize} && fatload mmc 0:1 0x10000000 image.ub && bootm 0x10000000",
+      "bootcmd": "if test \"${boot_source}\" = \"sd\"; then run boot_sd; else run boot_flash; fi"
+    },
+    "pl_size_matches": true,
+    "fit_size_matches": true
+  }
+}

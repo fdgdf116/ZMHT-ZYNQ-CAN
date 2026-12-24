@@ -1,0 +1,12 @@
+bootdelay=3
+baudrate=115200
+stdin=serial
+stdout=serial
+stderr=serial
+boot_source=flash
+pl_size=cb4535
+fit_size=a301c0
+bootargs=console=ttyPS0,115200 earlyprintk cma=128M
+boot_flash=sf probe 0:0 10000000 0 && sf read 0x20000000 0x1100000 ${pl_size} && fpga loadb 0 0x20000000 ${pl_size} && sf read 0x10000000 0x2100000 ${fit_size} && bootm 0x10000000
+boot_sd=mmc dev 0 && mmc rescan && fatload mmc 0:1 0x20000000 ZYNQ_CTRL_BOX_TOP.bit && fpga loadb 0 0x20000000 ${filesize} && fatload mmc 0:1 0x10000000 image.ub && bootm 0x10000000
+bootcmd=if test "${boot_source}" = "sd"; then run boot_sd; else run boot_flash; fi

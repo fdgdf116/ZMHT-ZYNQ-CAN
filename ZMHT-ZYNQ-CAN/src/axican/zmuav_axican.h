@@ -1,3 +1,7 @@
+/*
+ * CAN驱动ABI：共享帧布局和ioctl常量，必须与板端驱动保持一致。
+ * CAN driver ABI: shared frame layout and ioctl constants must match the driver.
+ */
 #ifndef ZMUAV_AXICAN_H_
 #define ZMUAV_AXICAN_H_
 

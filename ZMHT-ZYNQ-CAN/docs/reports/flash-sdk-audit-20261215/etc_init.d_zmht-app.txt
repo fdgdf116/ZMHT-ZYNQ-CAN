@@ -1,0 +1,64 @@
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          zmht-app
+# Required-Start:    $local_fs $network
+# Required-Stop:     $local_fs
+# Default-Start:     5
+# Default-Stop:      0 6
+# Short-Description: Mount Flash app partition and launch its startup script
+### END INIT INFO
+APP=/mnt/app
+STATE=/run/zmht-app
+log() { echo "[zmht-app] $*"; }
+mount_app() {
+    # Do not format here. A missing/broken partition must leave a maintenance shell.
+    record=$(awk '$4 == "\"app\"" {print $1, $2}' /proc/mtd)
+    set -- $record
+    [ "$#" -eq 2 ] && [ "$2" = 00f00000 ] || { log 'app partition absent or unexpected'; return 1; }
+    node=${1%:}
+    block=/dev/mtdblock${node#mtd}
+    mkdir -p "$APP" || return 1
+    if awk -v p="$APP" '$2 == p {found=1} END {exit !found}' /proc/mounts; then
+        awk -v p="$APP" -v b="$block" '$1 == b && $2 == p && $3 == "jffs2" {found=1} END {exit !found}' /proc/mounts || {
+            log "$APP is mounted from an unexpected source"; return 1;
+        }
+    else
+        mount -t jffs2 "$block" "$APP" || { log 'mount failed; app skipped'; return 1; }
+    fi
+}
+start() {
+    mount_app || return 1
+    [ ! -e "$APP/disable-autostart" ] || { log 'autostart disabled'; return 0; }
+    [ -f "$APP/start_app.sh" ] && [ -r "$APP/start_app.sh" ] || {
+        log "$APP/start_app.sh missing; mounted for file upload"; return 0;
+    }
+    mkdir -p /run /var/log
+    mkdir "$STATE" 2>/dev/null || { log 'already launched; stop applications manually and reboot to relaunch'; return 0; }
+    # Startup runs asynchronously so a faulty business script does not block login.
+    (
+        cd "$APP" || exit 1
+        export APP_ROOT="$APP"
+        /bin/sh "$APP/start_app.sh"
+        result=$?
+        echo "$result" > "$STATE/result"
+        echo "[zmht-app] startup script exited: $result"
+    ) > /dev/console 2>&1 &
+    echo "$!" > "$STATE/launcher.pid"
+    log "startup launched; output: /dev/console"
+}
+stop() {
+    # Applications are managed by start_app.sh; no stop script is required.
+    sync
+    log 'sync complete; no application shutdown hook configured'
+}
+case "${1:-}" in
+    start) start;;
+    stop) stop;;
+    restart) log 'Stop applications manually and reboot to relaunch; refusing duplicate startup'; exit 1;;
+    status)
+        if [ -f "$STATE/result" ]; then
+            echo "Startup exit code: $(cat "$STATE/result") (not application health)"
+        elif [ -d "$STATE" ]; then echo 'Startup launched; inspect application processes and log'
+        else echo 'Not launched'; exit 1; fi;;
+    *) echo 'Usage: /etc/init.d/zmht-app {start|stop|restart|status}'; exit 2;;
+esac

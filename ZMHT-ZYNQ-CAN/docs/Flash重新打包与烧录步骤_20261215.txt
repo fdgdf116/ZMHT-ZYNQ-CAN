@@ -1,0 +1,235 @@
+ZYNQ 重新打包与烧录操作步骤
+核对日期：2026-12-15
+
+一、先明确目前状态
+
+1. image.ub 已重新构建，包含 Linux 内核、设备树和内存根文件系统。
+   根文件系统已包含 dumpimage、sha256sum、flash_erase、fw_printenv、
+   fw_setenv，以及原有 /usr/sbin/zynq-flash-update 脚本。
+2. /etc/init.d/zmht-app 启动服务已在根文件系统内。它挂载 app 分区至
+   /mnt/app，然后调用 /mnt/app/start_app.sh。
+3. tcp_server_can、pxie_dma_sample、start_app.sh、devmem.sh 和三个自定义
+   驱动属于 /mnt/app 应用分区，不是此次根文件系统构建自动更新的内容。
+4. 新版网络协议与 Flash 擦写后端在新版 tcp_server_can 内，不依赖原
+   zynq-flash-update 脚本；保留旧脚本不代表新版程序已部署。不得同时
+   使用旧脚本和新版程序发起升级，两者锁机制不同。
+5. zynq-upgrade-confirm、confirm_upgrade.sh 和真实健康检查启动挂接
+   尚未集成到此次根文件系统。跨重启查询还需持久 SD 目录接入。
+6. 现有 factory/app.bin 日期为 2026-11-24，不能默认它包含本次最新程序。
+   若要出厂包内含最新版，须从已更新并验收的源板重新导出 app.bin。
+
+若硬件逻辑、PS/DDR 初始化及分区布局没有变化，不必重新综合 Vivado
+工程，也不必为了增加 dumpimage 重新生成 BIT。BOOT.BIN、原始 BIT、
+FSBL 必须沿用本板已验证且配套的版本，不能从其他工程随意混用。
+本说明按现有 XC7Z045 / 64 MiB NOR 五分区布局编写。
+
+二、阶段 A：准备系统镜像（Ubuntu 宿主机）
+
+打开终端，执行：
+
+cd '/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN'
+bash scripts/build_flash_image.sh
+
+该命令自动进入 Docker/PetaLinux 增量构建，不需要另外编译 SDK 工具链。
+如只需要当前已构建版本，可以跳过此步，使用以下已校验文件：
+
+/home/wang/ZMHT-CTHT-SDK/xilinx-linux-ctht-sdk/zynq_flash/zmht-upgrade-build/releases/20261215-162706-50270/image.ub
+
+该文件大小：10682816 字节。
+SHA256：ae1fc0391bdc57b7c47069c5639e1e15b2fea0badaac327a2aab7ecef13ee56d
+
+后续若重编译了系统，使用新发布目录的 image.ub，不再使用上述固定哈希。
+构建脚本不会重新打包 BOOT.BIN，也不会更新板上程序。
+
+三、阶段 B：编译最新业务程序
+
+1. Ubuntu 宿主机执行：
+
+bash /home/wang/ZMHT-CTHT-Dorker/run-container.sh
+
+   若提示同名容器存在，先检查现有容器；不要直接删除正在使用的容器。
+
+2. 在进入后的 Docker 终端执行：
+
+cd '/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN'
+mkdir -p build-arm-release
+cd build-arm-release
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_SKIP_RPATH=ON ..
+cmake --build . -- -j2
+file tcp_server_can zynq-upgrade-confirm
+sha256sum tcp_server_can zynq-upgrade-confirm
+
+   两个文件应为 32 位 ARM ELF，而不是 x86-64 或 AArch64。
+   使用独立 build-arm-release，不覆盖原 build 目录。
+   Docker 内 CMake 为旧版本，因此这里不使用 -S/-B 或 cmake --install。
+
+四、阶段 C：在源板更新并验收，再导出新的 app.bin
+
+前提：有一块当前可正常启动、驱动和业务已验证的源板，并有串口恢复手段。
+若没有这样的源板，不要把旧 app.bin 当成已包含最新程序直接发布。
+
+1. 使用 SFTP/其他现有传输工具，把以下文件上传到源板 /tmp，而不是直接
+   覆盖 /mnt/app 中正在运行的文件：
+
+   build-arm-release/tcp_server_can -> /tmp/tcp_server_can
+   analysis/zynq-flash/app-deploy/update_app.sh -> /tmp/update_app.sh
+   analysis/zynq-flash/factory/export_app.sh -> SD 卡上的 export_app.sh
+
+   后两项源文件位于 /home/wang/ZMHT-CTHT-SDK/ 下。
+   板卡 IP 使用实际 IP；启动脚本中的示例静态 IP 为 192.168.8.24。
+
+2. 先确认没有正在进行的升级或写盘任务，按业务规定正常停止程序。
+   没有专用停止接口时，可在串口终端发送 TERM：
+
+cd /
+killall tcp_server_can pxie_dma_sample
+sleep 2
+pidof tcp_server_can
+pidof pxie_dma_sample
+
+   两个 pidof 均应无 PID 输出。若尚未退出，等待并排查，不能强制继续。
+   不执行 kill -9，不用服务 restart，避免升级工作线程被中断或重复启动。
+
+3. 在板端安装新主程序。EXPECTED_SHA256 必须填写阶段 B 在电脑端计算的
+   tcp_server_can 哈希，不能用传输后文件自身计算值替代：
+
+EXPECTED_SHA256='填写电脑端计算的64位SHA256'
+sh /tmp/update_app.sh app /tmp/tcp_server_can "$EXPECTED_SHA256"
+
+   仅在 RESULT=SUCCESS 且退出码为 0 时继续。
+   本脚本会核验 /mnt/app 挂载、空间、ARM 格式、哈希，并保留旧程序备份。
+   start_app.sh、devmem.sh、pxie_dma_sample 和驱动若未修改，不要随意替换。
+
+4. 安排源板重启，核验自启动、实际 CAN/DMA/网络收发和时间广播。
+   不以 pidof 或 TCP 端口可连接代替业务验收。业务通过后才能制作出厂包。
+
+   注意：若源板仍是旧系统，dumpimage 尚不会因更新业务程序而出现。
+   它需要通过新 image.ub 启动或部署新系统后才具备。不要在工具、环境、
+   持久备份目录未核对前直接执行新版固件擦写测试。
+
+5. 导出 app.bin 前，再次正常停止这两个程序，并确认已退出。
+   以下 SD 挂载点仅适用于已确认实际为 /run/media/mmcblk0p1 的源板；
+   请先查看 /proc/mounts、df，确认目录对应 SD 且有至少 15 MiB 空间。
+
+sh /run/media/mmcblk0p1/export_app.sh /run/media/mmcblk0p1/app-20261215.bin
+
+   目标文件必须不存在。导出脚本检查分区后卸载 /mnt/app，读取完整
+   15 MiB app 分区，再恢复挂载；不会擦除 Flash。
+   导出失败或存在 .part 时停止，不能拿残缺文件打包。
+
+6. 将导出文件传回 Ubuntu：
+
+/home/wang/ZMHT-CTHT-SDK/analysis/zynq-flash/factory/app-20261215.bin
+
+   在电脑上执行 sha256sum，核对与板端导出输出完全一致。
+   导出的内容包括配置、日志、备份及可能的密钥，发布前需审查。
+   各设备还要有适当的唯一身份/IP/MAC 配置，不能无检查地克隆整机身份。
+
+五、完整升级闭环的额外部署要求（不等于系统能够启动）
+
+本次没有替你改动以下启动逻辑，所以不能直接宣称全部完成：
+
+1. 将已核实、容量充足且权限正确的持久 SD 目录接到 /upgrade/backup。
+   initramfs 中的普通 /upgrade/backup 或 /tmp 都不能跨重启保存记录。
+   当前固件升级要求备份工作目录至少有 36 MiB 可用余量。
+   不格式化已有数据的 SD；FAT 自动挂载权限可能不满足安全目录要求。
+2. 确认真实持久挂载后，业务启动前设置 ZMHT_BACKUP_PERSISTENT=1。
+   没有核实前不要设置。临时上传路径仍可使用 /tmp/zmht-upgrade。
+3. 将 zynq-upgrade-confirm 和 confirm_upgrade.sh 持久部署，并在每次开机
+   驱动/业务就绪后调用真实健康检查。不能只在运行中的 /usr/sbin 拷贝一次：
+   该根文件系统在内存中，下次启动会丢失这些临时修改。
+4. 若放入根文件系统，应增加对应 PetaLinux 安装配方并重新执行阶段 A；
+   若放在 /mnt/app，则启动挂接必须明确调用该持久路径。
+5. 健康检查应验证真实版本、PL、驱动及 CAN/DMA 要求；仓库目前没有能
+   替代实板验收的通用检查器。不得用 /bin/true 冒充。
+6. 主程序和健康确认工具必须读取同一个稳定设备身份。
+7. 首次固件在线升级前，还需核对实际 MTD 布局、U-Boot 环境和备份挂载。
+   不直接使用镜像里的默认 /etc/fw_env.config 执行 fw_setenv。
+
+只需要先重做一套可启动的烧录包，可按以下阶段继续；但以上未完成时，
+不能将其认定为跨重启查询和健康确认全部就绪的正式升级发布包。
+
+六、阶段 D：合成完整 64 MiB 烧录文件（Ubuntu 宿主机）
+
+1. 准备同一硬件版本、已验证配套的 BOOT.BIN、system.bit、zynq_fsbl.elf，
+   新 image.ub，以及阶段 C 重新导出的 app-20261215.bin。
+   以下使用当前 SDK 路径；若硬件文件不是此处版本，先替换为实际配套路径。
+   不要将 rootfs.jffs2 当成 app.bin。
+
+2. 执行（输出目录必须不存在；重复操作请换一个新目录名）：
+
+cd /home/wang/ZMHT-CTHT-SDK
+python3 analysis/zynq-flash/factory/package_control_box.py \
+  --boot xilinx-linux-ctht-sdk/zynq_flash/images/linux/BOOT.BIN \
+  --bit xilinx-linux-ctht-sdk/zynq_flash/images/linux/system.bit \
+  --system xilinx-linux-ctht-sdk/zynq_flash/images/linux/image.ub \
+  --app-image analysis/zynq-flash/factory/app-20261215.bin \
+  --fsbl xilinx-linux-ctht-sdk/zynq_flash/images/linux/zynq_fsbl.elf \
+  --out analysis/zynq-flash/releases/control-box-20261215-new
+
+3. 核验：
+
+cd analysis/zynq-flash/releases/control-box-20261215-new
+sha256sum -c SHA256SUMS
+cat bootenv.txt
+
+   全部校验应通过。打包工具按本次 image.ub 和 BIT 的实际字节数重新生成
+   fit_size、pl_size 和环境 CRC，不能复用旧 image-9202080-bytes/bootenv.bin。
+   打包只检查文件格式和布局，不能证明源板业务已验收。
+
+固定布局：
+boot     0x00000000    16 MiB    BOOT.BIN
+bootenv  0x01000000     1 MiB    本次自动生成的 bootenv.bin
+pl       0x01100000    16 MiB    原始 BIT
+kernel   0x02100000    16 MiB    新 image.ub（已含根文件系统）
+app      0x03100000    15 MiB    新导出的 app.bin
+
+七、阶段 E：Vivado 合成 MCS（可选）
+
+将整个新发布目录复制到 Windows，例如 D:/control-box-20261215-new。
+在 Vivado Tcl Console 执行：
+
+source D:/control-box-20261215-new/make_cfgmem.tcl
+
+生成 control_box_flash_64MiB.mcs。脚本使用 -loaddata，不要改成 -loadbit。
+Flash 容量是 512 Mbit = 64 MiB，不是 512 MiB。
+若使用下一阶段 SDK Program Flash，已有整片 BIN 即可，MCS 不是必需。
+
+八、阶段 F：真正烧录（SDK 2019.1 / Program Flash）
+
+警告：这是整片 64 MiB 出厂/恢复烧录，会覆盖应用、保存的环境和设备配置。
+先保存原板完整恢复材料；先在测试板验证。烧录期间保持供电。
+
+1. 断电，按板卡说明切到 JTAG 编程模式，接好 JTAG 和串口后上电。
+2. 在 SDK 2019.1 打开 Xilinx > Program Flash。
+3. 按当前单片 PS QSPI 硬件核对并选择：
+
+Image File          control_box_flash_64MiB.bin
+Offset              0x00000000
+Flash Type          qspi_single（以本版本单片 QSPI 支持列表为准）
+FSBL File           发布目录内 zynq_fsbl.elf
+Verify after Flash  启用
+
+不要选 dual_parallel/dual_stacked；若板卡实际接法不同，停止并重新确认。
+不要默认 Vivado Hardware Manager 的 FPGA 配置存储器入口能编程 PS QSPI。
+4. Program 后等待擦除、写入、校验全部成功。高地址写入或校验失败时停止，
+   保留日志，不能忽略错误继续发布。
+
+九、阶段 G：上电验收
+
+1. 烧录成功后断电，切回 QSPI 启动。先拔 SD，验证系统及业务从 Flash 启动。
+   此时没有 SD 备份目录是预期的，不能进行需持久备份的升级测试。
+2. 串口核对 U-Boot 环境及 PL/FIT 加载，无 bad CRC、Missing image sizes。
+3. Linux 执行：
+
+dumpimage -V
+mount | grep /mnt/app
+pidof tcp_server_can
+pidof pxie_dma_sample
+ifconfig eth0
+
+4. 核对 /mnt/app/tcp_server_can 哈希与阶段 B 相同；上位机验证实际业务收发。
+5. 关机后插回已配置的 SD，验证持久备份挂载、唯一设备身份及健康确认。
+6. 最后再安排受控的在线升级、回包和重启后任务查询测试。
+
+本次只整理步骤，没有执行上述构建、板端命令、打包或烧录。

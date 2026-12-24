@@ -83,10 +83,150 @@ CMakeFiles/tcp_server_can.dir/src/main18.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/main18.c.s"
 	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/main18.c -o CMakeFiles/tcp_server_can.dir/src/main18.c.s
 
+CMakeFiles/tcp_server_can.dir/src/app/app_runtime.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/app/app_runtime.c.o: ../src/app/app_runtime.c
+CMakeFiles/tcp_server_can.dir/src/app/app_runtime.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/tcp_server_can.dir/src/app/app_runtime.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/app/app_runtime.c.o -MF CMakeFiles/tcp_server_can.dir/src/app/app_runtime.c.o.d -o CMakeFiles/tcp_server_can.dir/src/app/app_runtime.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_runtime.c
+
+CMakeFiles/tcp_server_can.dir/src/app/app_runtime.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/app/app_runtime.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_runtime.c > CMakeFiles/tcp_server_can.dir/src/app/app_runtime.c.i
+
+CMakeFiles/tcp_server_can.dir/src/app/app_runtime.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/app/app_runtime.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_runtime.c -o CMakeFiles/tcp_server_can.dir/src/app/app_runtime.c.s
+
+CMakeFiles/tcp_server_can.dir/src/app/app_state.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/app/app_state.c.o: ../src/app/app_state.c
+CMakeFiles/tcp_server_can.dir/src/app/app_state.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/tcp_server_can.dir/src/app/app_state.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/app/app_state.c.o -MF CMakeFiles/tcp_server_can.dir/src/app/app_state.c.o.d -o CMakeFiles/tcp_server_can.dir/src/app/app_state.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_state.c
+
+CMakeFiles/tcp_server_can.dir/src/app/app_state.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/app/app_state.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_state.c > CMakeFiles/tcp_server_can.dir/src/app/app_state.c.i
+
+CMakeFiles/tcp_server_can.dir/src/app/app_state.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/app/app_state.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_state.c -o CMakeFiles/tcp_server_can.dir/src/app/app_state.c.s
+
+CMakeFiles/tcp_server_can.dir/src/app/app_common.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/app/app_common.c.o: ../src/app/app_common.c
+CMakeFiles/tcp_server_can.dir/src/app/app_common.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/tcp_server_can.dir/src/app/app_common.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/app/app_common.c.o -MF CMakeFiles/tcp_server_can.dir/src/app/app_common.c.o.d -o CMakeFiles/tcp_server_can.dir/src/app/app_common.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_common.c
+
+CMakeFiles/tcp_server_can.dir/src/app/app_common.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/app/app_common.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_common.c > CMakeFiles/tcp_server_can.dir/src/app/app_common.c.i
+
+CMakeFiles/tcp_server_can.dir/src/app/app_common.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/app/app_common.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_common.c -o CMakeFiles/tcp_server_can.dir/src/app/app_common.c.s
+
+CMakeFiles/tcp_server_can.dir/src/app/app_commands.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/app/app_commands.c.o: ../src/app/app_commands.c
+CMakeFiles/tcp_server_can.dir/src/app/app_commands.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/tcp_server_can.dir/src/app/app_commands.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/app/app_commands.c.o -MF CMakeFiles/tcp_server_can.dir/src/app/app_commands.c.o.d -o CMakeFiles/tcp_server_can.dir/src/app/app_commands.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_commands.c
+
+CMakeFiles/tcp_server_can.dir/src/app/app_commands.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/app/app_commands.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_commands.c > CMakeFiles/tcp_server_can.dir/src/app/app_commands.c.i
+
+CMakeFiles/tcp_server_can.dir/src/app/app_commands.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/app/app_commands.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_commands.c -o CMakeFiles/tcp_server_can.dir/src/app/app_commands.c.s
+
+CMakeFiles/tcp_server_can.dir/src/app/app_download.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/app/app_download.c.o: ../src/app/app_download.c
+CMakeFiles/tcp_server_can.dir/src/app/app_download.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/tcp_server_can.dir/src/app/app_download.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/app/app_download.c.o -MF CMakeFiles/tcp_server_can.dir/src/app/app_download.c.o.d -o CMakeFiles/tcp_server_can.dir/src/app/app_download.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_download.c
+
+CMakeFiles/tcp_server_can.dir/src/app/app_download.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/app/app_download.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_download.c > CMakeFiles/tcp_server_can.dir/src/app/app_download.c.i
+
+CMakeFiles/tcp_server_can.dir/src/app/app_download.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/app/app_download.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_download.c -o CMakeFiles/tcp_server_can.dir/src/app/app_download.c.s
+
+CMakeFiles/tcp_server_can.dir/src/app/app_response.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/app/app_response.c.o: ../src/app/app_response.c
+CMakeFiles/tcp_server_can.dir/src/app/app_response.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object CMakeFiles/tcp_server_can.dir/src/app/app_response.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/app/app_response.c.o -MF CMakeFiles/tcp_server_can.dir/src/app/app_response.c.o.d -o CMakeFiles/tcp_server_can.dir/src/app/app_response.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_response.c
+
+CMakeFiles/tcp_server_can.dir/src/app/app_response.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/app/app_response.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_response.c > CMakeFiles/tcp_server_can.dir/src/app/app_response.c.i
+
+CMakeFiles/tcp_server_can.dir/src/app/app_response.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/app/app_response.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_response.c -o CMakeFiles/tcp_server_can.dir/src/app/app_response.c.s
+
+CMakeFiles/tcp_server_can.dir/src/app/app_network.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/app/app_network.c.o: ../src/app/app_network.c
+CMakeFiles/tcp_server_can.dir/src/app/app_network.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object CMakeFiles/tcp_server_can.dir/src/app/app_network.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/app/app_network.c.o -MF CMakeFiles/tcp_server_can.dir/src/app/app_network.c.o.d -o CMakeFiles/tcp_server_can.dir/src/app/app_network.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_network.c
+
+CMakeFiles/tcp_server_can.dir/src/app/app_network.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/app/app_network.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_network.c > CMakeFiles/tcp_server_can.dir/src/app/app_network.c.i
+
+CMakeFiles/tcp_server_can.dir/src/app/app_network.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/app/app_network.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/app_network.c -o CMakeFiles/tcp_server_can.dir/src/app/app_network.c.s
+
+CMakeFiles/tcp_server_can.dir/src/app/can_io.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/app/can_io.c.o: ../src/app/can_io.c
+CMakeFiles/tcp_server_can.dir/src/app/can_io.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building C object CMakeFiles/tcp_server_can.dir/src/app/can_io.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/app/can_io.c.o -MF CMakeFiles/tcp_server_can.dir/src/app/can_io.c.o.d -o CMakeFiles/tcp_server_can.dir/src/app/can_io.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/can_io.c
+
+CMakeFiles/tcp_server_can.dir/src/app/can_io.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/app/can_io.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/can_io.c > CMakeFiles/tcp_server_can.dir/src/app/can_io.c.i
+
+CMakeFiles/tcp_server_can.dir/src/app/can_io.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/app/can_io.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/can_io.c -o CMakeFiles/tcp_server_can.dir/src/app/can_io.c.s
+
+CMakeFiles/tcp_server_can.dir/src/app/can_simulator.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/app/can_simulator.c.o: ../src/app/can_simulator.c
+CMakeFiles/tcp_server_can.dir/src/app/can_simulator.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building C object CMakeFiles/tcp_server_can.dir/src/app/can_simulator.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/app/can_simulator.c.o -MF CMakeFiles/tcp_server_can.dir/src/app/can_simulator.c.o.d -o CMakeFiles/tcp_server_can.dir/src/app/can_simulator.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/can_simulator.c
+
+CMakeFiles/tcp_server_can.dir/src/app/can_simulator.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/app/can_simulator.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/can_simulator.c > CMakeFiles/tcp_server_can.dir/src/app/can_simulator.c.i
+
+CMakeFiles/tcp_server_can.dir/src/app/can_simulator.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/app/can_simulator.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/can_simulator.c -o CMakeFiles/tcp_server_can.dir/src/app/can_simulator.c.s
+
+CMakeFiles/tcp_server_can.dir/src/app/can_broadcast.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/app/can_broadcast.c.o: ../src/app/can_broadcast.c
+CMakeFiles/tcp_server_can.dir/src/app/can_broadcast.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building C object CMakeFiles/tcp_server_can.dir/src/app/can_broadcast.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/app/can_broadcast.c.o -MF CMakeFiles/tcp_server_can.dir/src/app/can_broadcast.c.o.d -o CMakeFiles/tcp_server_can.dir/src/app/can_broadcast.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/can_broadcast.c
+
+CMakeFiles/tcp_server_can.dir/src/app/can_broadcast.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/app/can_broadcast.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/can_broadcast.c > CMakeFiles/tcp_server_can.dir/src/app/can_broadcast.c.i
+
+CMakeFiles/tcp_server_can.dir/src/app/can_broadcast.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/app/can_broadcast.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/app/can_broadcast.c -o CMakeFiles/tcp_server_can.dir/src/app/can_broadcast.c.s
+
 CMakeFiles/tcp_server_can.dir/src/ringbuffer_channels.c.o: CMakeFiles/tcp_server_can.dir/flags.make
 CMakeFiles/tcp_server_can.dir/src/ringbuffer_channels.c.o: ../src/ringbuffer_channels.c
 CMakeFiles/tcp_server_can.dir/src/ringbuffer_channels.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/tcp_server_can.dir/src/ringbuffer_channels.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building C object CMakeFiles/tcp_server_can.dir/src/ringbuffer_channels.c.o"
 	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/ringbuffer_channels.c.o -MF CMakeFiles/tcp_server_can.dir/src/ringbuffer_channels.c.o.d -o CMakeFiles/tcp_server_can.dir/src/ringbuffer_channels.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/ringbuffer_channels.c
 
 CMakeFiles/tcp_server_can.dir/src/ringbuffer_channels.c.i: cmake_force
@@ -97,24 +237,150 @@ CMakeFiles/tcp_server_can.dir/src/ringbuffer_channels.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/ringbuffer_channels.c.s"
 	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/ringbuffer_channels.c -o CMakeFiles/tcp_server_can.dir/src/ringbuffer_channels.c.s
 
-CMakeFiles/tcp_server_can.dir/src/flashcp.c.o: CMakeFiles/tcp_server_can.dir/flags.make
-CMakeFiles/tcp_server_can.dir/src/flashcp.c.o: ../src/flashcp.c
-CMakeFiles/tcp_server_can.dir/src/flashcp.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/tcp_server_can.dir/src/flashcp.c.o"
-	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/flashcp.c.o -MF CMakeFiles/tcp_server_can.dir/src/flashcp.c.o.d -o CMakeFiles/tcp_server_can.dir/src/flashcp.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/flashcp.c
+CMakeFiles/tcp_server_can.dir/src/network/can_buffer_report.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/network/can_buffer_report.c.o: ../src/network/can_buffer_report.c
+CMakeFiles/tcp_server_can.dir/src/network/can_buffer_report.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building C object CMakeFiles/tcp_server_can.dir/src/network/can_buffer_report.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/network/can_buffer_report.c.o -MF CMakeFiles/tcp_server_can.dir/src/network/can_buffer_report.c.o.d -o CMakeFiles/tcp_server_can.dir/src/network/can_buffer_report.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/network/can_buffer_report.c
 
-CMakeFiles/tcp_server_can.dir/src/flashcp.c.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/flashcp.c.i"
-	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/flashcp.c > CMakeFiles/tcp_server_can.dir/src/flashcp.c.i
+CMakeFiles/tcp_server_can.dir/src/network/can_buffer_report.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/network/can_buffer_report.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/network/can_buffer_report.c > CMakeFiles/tcp_server_can.dir/src/network/can_buffer_report.c.i
 
-CMakeFiles/tcp_server_can.dir/src/flashcp.c.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/flashcp.c.s"
-	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/flashcp.c -o CMakeFiles/tcp_server_can.dir/src/flashcp.c.s
+CMakeFiles/tcp_server_can.dir/src/network/can_buffer_report.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/network/can_buffer_report.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/network/can_buffer_report.c -o CMakeFiles/tcp_server_can.dir/src/network/can_buffer_report.c.s
+
+CMakeFiles/tcp_server_can.dir/src/network/net_protocol.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/network/net_protocol.c.o: ../src/network/net_protocol.c
+CMakeFiles/tcp_server_can.dir/src/network/net_protocol.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building C object CMakeFiles/tcp_server_can.dir/src/network/net_protocol.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/network/net_protocol.c.o -MF CMakeFiles/tcp_server_can.dir/src/network/net_protocol.c.o.d -o CMakeFiles/tcp_server_can.dir/src/network/net_protocol.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/network/net_protocol.c
+
+CMakeFiles/tcp_server_can.dir/src/network/net_protocol.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/network/net_protocol.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/network/net_protocol.c > CMakeFiles/tcp_server_can.dir/src/network/net_protocol.c.i
+
+CMakeFiles/tcp_server_can.dir/src/network/net_protocol.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/network/net_protocol.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/network/net_protocol.c -o CMakeFiles/tcp_server_can.dir/src/network/net_protocol.c.s
+
+CMakeFiles/tcp_server_can.dir/src/network/net_tcp.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/network/net_tcp.c.o: ../src/network/net_tcp.c
+CMakeFiles/tcp_server_can.dir/src/network/net_tcp.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building C object CMakeFiles/tcp_server_can.dir/src/network/net_tcp.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/network/net_tcp.c.o -MF CMakeFiles/tcp_server_can.dir/src/network/net_tcp.c.o.d -o CMakeFiles/tcp_server_can.dir/src/network/net_tcp.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/network/net_tcp.c
+
+CMakeFiles/tcp_server_can.dir/src/network/net_tcp.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/network/net_tcp.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/network/net_tcp.c > CMakeFiles/tcp_server_can.dir/src/network/net_tcp.c.i
+
+CMakeFiles/tcp_server_can.dir/src/network/net_tcp.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/network/net_tcp.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/network/net_tcp.c -o CMakeFiles/tcp_server_can.dir/src/network/net_tcp.c.s
+
+CMakeFiles/tcp_server_can.dir/src/network/net_channel.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/network/net_channel.c.o: ../src/network/net_channel.c
+CMakeFiles/tcp_server_can.dir/src/network/net_channel.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building C object CMakeFiles/tcp_server_can.dir/src/network/net_channel.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/network/net_channel.c.o -MF CMakeFiles/tcp_server_can.dir/src/network/net_channel.c.o.d -o CMakeFiles/tcp_server_can.dir/src/network/net_channel.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/network/net_channel.c
+
+CMakeFiles/tcp_server_can.dir/src/network/net_channel.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/network/net_channel.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/network/net_channel.c > CMakeFiles/tcp_server_can.dir/src/network/net_channel.c.i
+
+CMakeFiles/tcp_server_can.dir/src/network/net_channel.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/network/net_channel.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/network/net_channel.c -o CMakeFiles/tcp_server_can.dir/src/network/net_channel.c.s
+
+CMakeFiles/tcp_server_can.dir/src/network/net_discovery.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/network/net_discovery.c.o: ../src/network/net_discovery.c
+CMakeFiles/tcp_server_can.dir/src/network/net_discovery.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building C object CMakeFiles/tcp_server_can.dir/src/network/net_discovery.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/network/net_discovery.c.o -MF CMakeFiles/tcp_server_can.dir/src/network/net_discovery.c.o.d -o CMakeFiles/tcp_server_can.dir/src/network/net_discovery.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/network/net_discovery.c
+
+CMakeFiles/tcp_server_can.dir/src/network/net_discovery.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/network/net_discovery.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/network/net_discovery.c > CMakeFiles/tcp_server_can.dir/src/network/net_discovery.c.i
+
+CMakeFiles/tcp_server_can.dir/src/network/net_discovery.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/network/net_discovery.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/network/net_discovery.c -o CMakeFiles/tcp_server_can.dir/src/network/net_discovery.c.s
+
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_manager.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_manager.c.o: ../src/upgrade/upgrade_manager.c
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_manager.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building C object CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_manager.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_manager.c.o -MF CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_manager.c.o.d -o CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_manager.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/upgrade/upgrade_manager.c
+
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_manager.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_manager.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/upgrade/upgrade_manager.c > CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_manager.c.i
+
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_manager.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_manager.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/upgrade/upgrade_manager.c -o CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_manager.c.s
+
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_store.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_store.c.o: ../src/upgrade/upgrade_store.c
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_store.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building C object CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_store.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_store.c.o -MF CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_store.c.o.d -o CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_store.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/upgrade/upgrade_store.c
+
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_store.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_store.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/upgrade/upgrade_store.c > CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_store.c.i
+
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_store.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_store.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/upgrade/upgrade_store.c -o CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_store.c.s
+
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_backend.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_backend.c.o: ../src/upgrade/upgrade_backend.c
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_backend.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building C object CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_backend.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_backend.c.o -MF CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_backend.c.o.d -o CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_backend.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/upgrade/upgrade_backend.c
+
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_backend.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_backend.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/upgrade/upgrade_backend.c > CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_backend.c.i
+
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_backend.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_backend.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/upgrade/upgrade_backend.c -o CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_backend.c.s
+
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_retry.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_retry.c.o: ../src/upgrade/upgrade_retry.c
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_retry.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building C object CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_retry.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_retry.c.o -MF CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_retry.c.o.d -o CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_retry.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/upgrade/upgrade_retry.c
+
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_retry.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_retry.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/upgrade/upgrade_retry.c > CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_retry.c.i
+
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_retry.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_retry.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/upgrade/upgrade_retry.c -o CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_retry.c.s
+
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_io.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_io.c.o: ../src/upgrade/upgrade_io.c
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_io.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building C object CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_io.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_io.c.o -MF CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_io.c.o.d -o CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_io.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/upgrade/upgrade_io.c
+
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_io.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_io.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/upgrade/upgrade_io.c > CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_io.c.i
+
+CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_io.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_io.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/upgrade/upgrade_io.c -o CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_io.c.s
 
 CMakeFiles/tcp_server_can.dir/src/axican/axican.c.o: CMakeFiles/tcp_server_can.dir/flags.make
 CMakeFiles/tcp_server_can.dir/src/axican/axican.c.o: ../src/axican/axican.c
 CMakeFiles/tcp_server_can.dir/src/axican/axican.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/tcp_server_can.dir/src/axican/axican.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building C object CMakeFiles/tcp_server_can.dir/src/axican/axican.c.o"
 	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/axican/axican.c.o -MF CMakeFiles/tcp_server_can.dir/src/axican/axican.c.o.d -o CMakeFiles/tcp_server_can.dir/src/axican/axican.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/axican/axican.c
 
 CMakeFiles/tcp_server_can.dir/src/axican/axican.c.i: cmake_force
@@ -125,23 +391,125 @@ CMakeFiles/tcp_server_can.dir/src/axican/axican.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/axican/axican.c.s"
 	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/axican/axican.c -o CMakeFiles/tcp_server_can.dir/src/axican/axican.c.s
 
+CMakeFiles/tcp_server_can.dir/src/integration/supervisor.c.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/integration/supervisor.c.o: ../src/integration/supervisor.c
+CMakeFiles/tcp_server_can.dir/src/integration/supervisor.c.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building C object CMakeFiles/tcp_server_can.dir/src/integration/supervisor.c.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/integration/supervisor.c.o -MF CMakeFiles/tcp_server_can.dir/src/integration/supervisor.c.o.d -o CMakeFiles/tcp_server_can.dir/src/integration/supervisor.c.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/integration/supervisor.c
+
+CMakeFiles/tcp_server_can.dir/src/integration/supervisor.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/tcp_server_can.dir/src/integration/supervisor.c.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/integration/supervisor.c > CMakeFiles/tcp_server_can.dir/src/integration/supervisor.c.i
+
+CMakeFiles/tcp_server_can.dir/src/integration/supervisor.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/tcp_server_can.dir/src/integration/supervisor.c.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/integration/supervisor.c -o CMakeFiles/tcp_server_can.dir/src/integration/supervisor.c.s
+
+CMakeFiles/tcp_server_can.dir/src/integration/rs422_entry.cpp.o: CMakeFiles/tcp_server_can.dir/flags.make
+CMakeFiles/tcp_server_can.dir/src/integration/rs422_entry.cpp.o: ../src/integration/rs422_entry.cpp
+CMakeFiles/tcp_server_can.dir/src/integration/rs422_entry.cpp.o: CMakeFiles/tcp_server_can.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object CMakeFiles/tcp_server_can.dir/src/integration/rs422_entry.cpp.o"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/tcp_server_can.dir/src/integration/rs422_entry.cpp.o -MF CMakeFiles/tcp_server_can.dir/src/integration/rs422_entry.cpp.o.d -o CMakeFiles/tcp_server_can.dir/src/integration/rs422_entry.cpp.o -c /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/integration/rs422_entry.cpp
+
+CMakeFiles/tcp_server_can.dir/src/integration/rs422_entry.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/tcp_server_can.dir/src/integration/rs422_entry.cpp.i"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/integration/rs422_entry.cpp > CMakeFiles/tcp_server_can.dir/src/integration/rs422_entry.cpp.i
+
+CMakeFiles/tcp_server_can.dir/src/integration/rs422_entry.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/tcp_server_can.dir/src/integration/rs422_entry.cpp.s"
+	/home/wang/ZMHT-Tool/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/src/integration/rs422_entry.cpp -o CMakeFiles/tcp_server_can.dir/src/integration/rs422_entry.cpp.s
+
 # Object files for target tcp_server_can
 tcp_server_can_OBJECTS = \
 "CMakeFiles/tcp_server_can.dir/src/main18.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/app/app_runtime.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/app/app_state.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/app/app_common.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/app/app_commands.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/app/app_download.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/app/app_response.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/app/app_network.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/app/can_io.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/app/can_simulator.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/app/can_broadcast.c.o" \
 "CMakeFiles/tcp_server_can.dir/src/ringbuffer_channels.c.o" \
-"CMakeFiles/tcp_server_can.dir/src/flashcp.c.o" \
-"CMakeFiles/tcp_server_can.dir/src/axican/axican.c.o"
+"CMakeFiles/tcp_server_can.dir/src/network/can_buffer_report.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/network/net_protocol.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/network/net_tcp.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/network/net_channel.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/network/net_discovery.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_manager.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_store.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_backend.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_retry.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_io.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/axican/axican.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/integration/supervisor.c.o" \
+"CMakeFiles/tcp_server_can.dir/src/integration/rs422_entry.cpp.o"
 
 # External object files for target tcp_server_can
-tcp_server_can_EXTERNAL_OBJECTS =
+tcp_server_can_EXTERNAL_OBJECTS = \
+"/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles/rs422_objects.dir/src/rs422/src/main.cpp.o" \
+"/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/dma_buffer_mem.c.o" \
+"/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/dma_utils.c.o" \
+"/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/fifo_engine.cpp.o" \
+"/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/pcie_reg_rw.c.o" \
+"/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/queue.c.o" \
+"/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/ringbuffer.c.o" \
+"/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/stream_fifo.c.o" \
+"/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/xutils.c.o" \
+"/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles/rs422_objects.dir/src/rs422/src/network/n_event.cpp.o" \
+"/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles/rs422_objects.dir/src/rs422/src/network/network_main.cpp.o" \
+"/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles/rs422_objects.dir/src/rs422/src/network/sync_send.cpp.o" \
+"/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles/rs422_objects.dir/src/rs422/src/network/tcp_socket.cpp.o" \
+"/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles/rs422_objects.dir/src/rs422/src/network/thread.cpp.o" \
+"/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles/rs422_objects.dir/src/rs422/src/system/1553B_engine.c.o" \
+"/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles/rs422_objects.dir/src/rs422/src/system/system.cpp.o"
 
 tcp_server_can: CMakeFiles/tcp_server_can.dir/src/main18.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/app/app_runtime.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/app/app_state.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/app/app_common.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/app/app_commands.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/app/app_download.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/app/app_response.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/app/app_network.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/app/can_io.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/app/can_simulator.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/app/can_broadcast.c.o
 tcp_server_can: CMakeFiles/tcp_server_can.dir/src/ringbuffer_channels.c.o
-tcp_server_can: CMakeFiles/tcp_server_can.dir/src/flashcp.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/network/can_buffer_report.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/network/net_protocol.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/network/net_tcp.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/network/net_channel.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/network/net_discovery.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_manager.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_store.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_backend.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_retry.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_io.c.o
 tcp_server_can: CMakeFiles/tcp_server_can.dir/src/axican/axican.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/integration/supervisor.c.o
+tcp_server_can: CMakeFiles/tcp_server_can.dir/src/integration/rs422_entry.cpp.o
+tcp_server_can: CMakeFiles/rs422_objects.dir/src/rs422/src/main.cpp.o
+tcp_server_can: CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/dma_buffer_mem.c.o
+tcp_server_can: CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/dma_utils.c.o
+tcp_server_can: CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/fifo_engine.cpp.o
+tcp_server_can: CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/pcie_reg_rw.c.o
+tcp_server_can: CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/queue.c.o
+tcp_server_can: CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/ringbuffer.c.o
+tcp_server_can: CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/stream_fifo.c.o
+tcp_server_can: CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/xutils.c.o
+tcp_server_can: CMakeFiles/rs422_objects.dir/src/rs422/src/network/n_event.cpp.o
+tcp_server_can: CMakeFiles/rs422_objects.dir/src/rs422/src/network/network_main.cpp.o
+tcp_server_can: CMakeFiles/rs422_objects.dir/src/rs422/src/network/sync_send.cpp.o
+tcp_server_can: CMakeFiles/rs422_objects.dir/src/rs422/src/network/tcp_socket.cpp.o
+tcp_server_can: CMakeFiles/rs422_objects.dir/src/rs422/src/network/thread.cpp.o
+tcp_server_can: CMakeFiles/rs422_objects.dir/src/rs422/src/system/1553B_engine.c.o
+tcp_server_can: CMakeFiles/rs422_objects.dir/src/rs422/src/system/system.cpp.o
 tcp_server_can: CMakeFiles/tcp_server_can.dir/build.make
 tcp_server_can: CMakeFiles/tcp_server_can.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking C executable tcp_server_can"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Linking CXX executable tcp_server_can"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/tcp_server_can.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

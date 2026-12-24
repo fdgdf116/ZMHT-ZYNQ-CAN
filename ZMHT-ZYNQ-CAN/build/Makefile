@@ -85,6 +85,51 @@ rebuild_cache:
 rebuild_cache/fast: rebuild_cache
 .PHONY : rebuild_cache/fast
 
+# Special rule for the target list_install_components
+list_install_components:
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Available install components are: \"Unspecified\""
+.PHONY : list_install_components
+
+# Special rule for the target list_install_components
+list_install_components/fast: list_install_components
+.PHONY : list_install_components/fast
+
+# Special rule for the target install
+install: preinstall
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Install the project..."
+	/usr/bin/cmake -P cmake_install.cmake
+.PHONY : install
+
+# Special rule for the target install
+install/fast: preinstall/fast
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Install the project..."
+	/usr/bin/cmake -P cmake_install.cmake
+.PHONY : install/fast
+
+# Special rule for the target install/local
+install/local: preinstall
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Installing only the local directory..."
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+.PHONY : install/local
+
+# Special rule for the target install/local
+install/local/fast: preinstall/fast
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Installing only the local directory..."
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+.PHONY : install/local/fast
+
+# Special rule for the target install/strip
+install/strip: preinstall
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Installing the project stripped..."
+	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+.PHONY : install/strip
+
+# Special rule for the target install/strip
+install/strip/fast: preinstall/fast
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Installing the project stripped..."
+	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+.PHONY : install/strip/fast
+
 # The main all target
 all: cmake_check_build_system
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build//CMakeFiles/progress.marks
@@ -117,6 +162,19 @@ depend:
 .PHONY : depend
 
 #=============================================================================
+# Target rules for targets named rs422_objects
+
+# Build rule for target.
+rs422_objects: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 rs422_objects
+.PHONY : rs422_objects
+
+# fast build rule for target.
+rs422_objects/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/build
+.PHONY : rs422_objects/fast
+
+#=============================================================================
 # Target rules for targets named tcp_server_can
 
 # Build rule for target.
@@ -128,6 +186,259 @@ tcp_server_can: cmake_check_build_system
 tcp_server_can/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/build
 .PHONY : tcp_server_can/fast
+
+#=============================================================================
+# Target rules for targets named zynq-upgrade-confirm
+
+# Build rule for target.
+zynq-upgrade-confirm: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 zynq-upgrade-confirm
+.PHONY : zynq-upgrade-confirm
+
+# fast build rule for target.
+zynq-upgrade-confirm/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zynq-upgrade-confirm.dir/build.make CMakeFiles/zynq-upgrade-confirm.dir/build
+.PHONY : zynq-upgrade-confirm/fast
+
+src/app/app_commands.o: src/app/app_commands.c.o
+.PHONY : src/app/app_commands.o
+
+# target to build an object file
+src/app/app_commands.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_commands.c.o
+.PHONY : src/app/app_commands.c.o
+
+src/app/app_commands.i: src/app/app_commands.c.i
+.PHONY : src/app/app_commands.i
+
+# target to preprocess a source file
+src/app/app_commands.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_commands.c.i
+.PHONY : src/app/app_commands.c.i
+
+src/app/app_commands.s: src/app/app_commands.c.s
+.PHONY : src/app/app_commands.s
+
+# target to generate assembly for a file
+src/app/app_commands.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_commands.c.s
+.PHONY : src/app/app_commands.c.s
+
+src/app/app_common.o: src/app/app_common.c.o
+.PHONY : src/app/app_common.o
+
+# target to build an object file
+src/app/app_common.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_common.c.o
+.PHONY : src/app/app_common.c.o
+
+src/app/app_common.i: src/app/app_common.c.i
+.PHONY : src/app/app_common.i
+
+# target to preprocess a source file
+src/app/app_common.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_common.c.i
+.PHONY : src/app/app_common.c.i
+
+src/app/app_common.s: src/app/app_common.c.s
+.PHONY : src/app/app_common.s
+
+# target to generate assembly for a file
+src/app/app_common.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_common.c.s
+.PHONY : src/app/app_common.c.s
+
+src/app/app_download.o: src/app/app_download.c.o
+.PHONY : src/app/app_download.o
+
+# target to build an object file
+src/app/app_download.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_download.c.o
+.PHONY : src/app/app_download.c.o
+
+src/app/app_download.i: src/app/app_download.c.i
+.PHONY : src/app/app_download.i
+
+# target to preprocess a source file
+src/app/app_download.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_download.c.i
+.PHONY : src/app/app_download.c.i
+
+src/app/app_download.s: src/app/app_download.c.s
+.PHONY : src/app/app_download.s
+
+# target to generate assembly for a file
+src/app/app_download.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_download.c.s
+.PHONY : src/app/app_download.c.s
+
+src/app/app_network.o: src/app/app_network.c.o
+.PHONY : src/app/app_network.o
+
+# target to build an object file
+src/app/app_network.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_network.c.o
+.PHONY : src/app/app_network.c.o
+
+src/app/app_network.i: src/app/app_network.c.i
+.PHONY : src/app/app_network.i
+
+# target to preprocess a source file
+src/app/app_network.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_network.c.i
+.PHONY : src/app/app_network.c.i
+
+src/app/app_network.s: src/app/app_network.c.s
+.PHONY : src/app/app_network.s
+
+# target to generate assembly for a file
+src/app/app_network.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_network.c.s
+.PHONY : src/app/app_network.c.s
+
+src/app/app_response.o: src/app/app_response.c.o
+.PHONY : src/app/app_response.o
+
+# target to build an object file
+src/app/app_response.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_response.c.o
+.PHONY : src/app/app_response.c.o
+
+src/app/app_response.i: src/app/app_response.c.i
+.PHONY : src/app/app_response.i
+
+# target to preprocess a source file
+src/app/app_response.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_response.c.i
+.PHONY : src/app/app_response.c.i
+
+src/app/app_response.s: src/app/app_response.c.s
+.PHONY : src/app/app_response.s
+
+# target to generate assembly for a file
+src/app/app_response.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_response.c.s
+.PHONY : src/app/app_response.c.s
+
+src/app/app_runtime.o: src/app/app_runtime.c.o
+.PHONY : src/app/app_runtime.o
+
+# target to build an object file
+src/app/app_runtime.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_runtime.c.o
+.PHONY : src/app/app_runtime.c.o
+
+src/app/app_runtime.i: src/app/app_runtime.c.i
+.PHONY : src/app/app_runtime.i
+
+# target to preprocess a source file
+src/app/app_runtime.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_runtime.c.i
+.PHONY : src/app/app_runtime.c.i
+
+src/app/app_runtime.s: src/app/app_runtime.c.s
+.PHONY : src/app/app_runtime.s
+
+# target to generate assembly for a file
+src/app/app_runtime.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_runtime.c.s
+.PHONY : src/app/app_runtime.c.s
+
+src/app/app_state.o: src/app/app_state.c.o
+.PHONY : src/app/app_state.o
+
+# target to build an object file
+src/app/app_state.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_state.c.o
+.PHONY : src/app/app_state.c.o
+
+src/app/app_state.i: src/app/app_state.c.i
+.PHONY : src/app/app_state.i
+
+# target to preprocess a source file
+src/app/app_state.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_state.c.i
+.PHONY : src/app/app_state.c.i
+
+src/app/app_state.s: src/app/app_state.c.s
+.PHONY : src/app/app_state.s
+
+# target to generate assembly for a file
+src/app/app_state.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/app_state.c.s
+.PHONY : src/app/app_state.c.s
+
+src/app/can_broadcast.o: src/app/can_broadcast.c.o
+.PHONY : src/app/can_broadcast.o
+
+# target to build an object file
+src/app/can_broadcast.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/can_broadcast.c.o
+.PHONY : src/app/can_broadcast.c.o
+
+src/app/can_broadcast.i: src/app/can_broadcast.c.i
+.PHONY : src/app/can_broadcast.i
+
+# target to preprocess a source file
+src/app/can_broadcast.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/can_broadcast.c.i
+.PHONY : src/app/can_broadcast.c.i
+
+src/app/can_broadcast.s: src/app/can_broadcast.c.s
+.PHONY : src/app/can_broadcast.s
+
+# target to generate assembly for a file
+src/app/can_broadcast.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/can_broadcast.c.s
+.PHONY : src/app/can_broadcast.c.s
+
+src/app/can_io.o: src/app/can_io.c.o
+.PHONY : src/app/can_io.o
+
+# target to build an object file
+src/app/can_io.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/can_io.c.o
+.PHONY : src/app/can_io.c.o
+
+src/app/can_io.i: src/app/can_io.c.i
+.PHONY : src/app/can_io.i
+
+# target to preprocess a source file
+src/app/can_io.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/can_io.c.i
+.PHONY : src/app/can_io.c.i
+
+src/app/can_io.s: src/app/can_io.c.s
+.PHONY : src/app/can_io.s
+
+# target to generate assembly for a file
+src/app/can_io.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/can_io.c.s
+.PHONY : src/app/can_io.c.s
+
+src/app/can_simulator.o: src/app/can_simulator.c.o
+.PHONY : src/app/can_simulator.o
+
+# target to build an object file
+src/app/can_simulator.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/can_simulator.c.o
+.PHONY : src/app/can_simulator.c.o
+
+src/app/can_simulator.i: src/app/can_simulator.c.i
+.PHONY : src/app/can_simulator.i
+
+# target to preprocess a source file
+src/app/can_simulator.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/can_simulator.c.i
+.PHONY : src/app/can_simulator.c.i
+
+src/app/can_simulator.s: src/app/can_simulator.c.s
+.PHONY : src/app/can_simulator.s
+
+# target to generate assembly for a file
+src/app/can_simulator.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/app/can_simulator.c.s
+.PHONY : src/app/can_simulator.c.s
 
 src/axican/axican.o: src/axican/axican.c.o
 .PHONY : src/axican/axican.o
@@ -153,29 +464,53 @@ src/axican/axican.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/axican/axican.c.s
 .PHONY : src/axican/axican.c.s
 
-src/flashcp.o: src/flashcp.c.o
-.PHONY : src/flashcp.o
+src/integration/rs422_entry.o: src/integration/rs422_entry.cpp.o
+.PHONY : src/integration/rs422_entry.o
 
 # target to build an object file
-src/flashcp.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/flashcp.c.o
-.PHONY : src/flashcp.c.o
+src/integration/rs422_entry.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/integration/rs422_entry.cpp.o
+.PHONY : src/integration/rs422_entry.cpp.o
 
-src/flashcp.i: src/flashcp.c.i
-.PHONY : src/flashcp.i
+src/integration/rs422_entry.i: src/integration/rs422_entry.cpp.i
+.PHONY : src/integration/rs422_entry.i
 
 # target to preprocess a source file
-src/flashcp.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/flashcp.c.i
-.PHONY : src/flashcp.c.i
+src/integration/rs422_entry.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/integration/rs422_entry.cpp.i
+.PHONY : src/integration/rs422_entry.cpp.i
 
-src/flashcp.s: src/flashcp.c.s
-.PHONY : src/flashcp.s
+src/integration/rs422_entry.s: src/integration/rs422_entry.cpp.s
+.PHONY : src/integration/rs422_entry.s
 
 # target to generate assembly for a file
-src/flashcp.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/flashcp.c.s
-.PHONY : src/flashcp.c.s
+src/integration/rs422_entry.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/integration/rs422_entry.cpp.s
+.PHONY : src/integration/rs422_entry.cpp.s
+
+src/integration/supervisor.o: src/integration/supervisor.c.o
+.PHONY : src/integration/supervisor.o
+
+# target to build an object file
+src/integration/supervisor.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/integration/supervisor.c.o
+.PHONY : src/integration/supervisor.c.o
+
+src/integration/supervisor.i: src/integration/supervisor.c.i
+.PHONY : src/integration/supervisor.i
+
+# target to preprocess a source file
+src/integration/supervisor.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/integration/supervisor.c.i
+.PHONY : src/integration/supervisor.c.i
+
+src/integration/supervisor.s: src/integration/supervisor.c.s
+.PHONY : src/integration/supervisor.s
+
+# target to generate assembly for a file
+src/integration/supervisor.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/integration/supervisor.c.s
+.PHONY : src/integration/supervisor.c.s
 
 src/main18.o: src/main18.c.o
 .PHONY : src/main18.o
@@ -201,6 +536,132 @@ src/main18.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/main18.c.s
 .PHONY : src/main18.c.s
 
+src/network/can_buffer_report.o: src/network/can_buffer_report.c.o
+.PHONY : src/network/can_buffer_report.o
+
+# target to build an object file
+src/network/can_buffer_report.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/network/can_buffer_report.c.o
+.PHONY : src/network/can_buffer_report.c.o
+
+src/network/can_buffer_report.i: src/network/can_buffer_report.c.i
+.PHONY : src/network/can_buffer_report.i
+
+# target to preprocess a source file
+src/network/can_buffer_report.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/network/can_buffer_report.c.i
+.PHONY : src/network/can_buffer_report.c.i
+
+src/network/can_buffer_report.s: src/network/can_buffer_report.c.s
+.PHONY : src/network/can_buffer_report.s
+
+# target to generate assembly for a file
+src/network/can_buffer_report.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/network/can_buffer_report.c.s
+.PHONY : src/network/can_buffer_report.c.s
+
+src/network/net_channel.o: src/network/net_channel.c.o
+.PHONY : src/network/net_channel.o
+
+# target to build an object file
+src/network/net_channel.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/network/net_channel.c.o
+.PHONY : src/network/net_channel.c.o
+
+src/network/net_channel.i: src/network/net_channel.c.i
+.PHONY : src/network/net_channel.i
+
+# target to preprocess a source file
+src/network/net_channel.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/network/net_channel.c.i
+.PHONY : src/network/net_channel.c.i
+
+src/network/net_channel.s: src/network/net_channel.c.s
+.PHONY : src/network/net_channel.s
+
+# target to generate assembly for a file
+src/network/net_channel.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/network/net_channel.c.s
+.PHONY : src/network/net_channel.c.s
+
+src/network/net_discovery.o: src/network/net_discovery.c.o
+.PHONY : src/network/net_discovery.o
+
+# target to build an object file
+src/network/net_discovery.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/network/net_discovery.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zynq-upgrade-confirm.dir/build.make CMakeFiles/zynq-upgrade-confirm.dir/src/network/net_discovery.c.o
+.PHONY : src/network/net_discovery.c.o
+
+src/network/net_discovery.i: src/network/net_discovery.c.i
+.PHONY : src/network/net_discovery.i
+
+# target to preprocess a source file
+src/network/net_discovery.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/network/net_discovery.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zynq-upgrade-confirm.dir/build.make CMakeFiles/zynq-upgrade-confirm.dir/src/network/net_discovery.c.i
+.PHONY : src/network/net_discovery.c.i
+
+src/network/net_discovery.s: src/network/net_discovery.c.s
+.PHONY : src/network/net_discovery.s
+
+# target to generate assembly for a file
+src/network/net_discovery.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/network/net_discovery.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zynq-upgrade-confirm.dir/build.make CMakeFiles/zynq-upgrade-confirm.dir/src/network/net_discovery.c.s
+.PHONY : src/network/net_discovery.c.s
+
+src/network/net_protocol.o: src/network/net_protocol.c.o
+.PHONY : src/network/net_protocol.o
+
+# target to build an object file
+src/network/net_protocol.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/network/net_protocol.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zynq-upgrade-confirm.dir/build.make CMakeFiles/zynq-upgrade-confirm.dir/src/network/net_protocol.c.o
+.PHONY : src/network/net_protocol.c.o
+
+src/network/net_protocol.i: src/network/net_protocol.c.i
+.PHONY : src/network/net_protocol.i
+
+# target to preprocess a source file
+src/network/net_protocol.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/network/net_protocol.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zynq-upgrade-confirm.dir/build.make CMakeFiles/zynq-upgrade-confirm.dir/src/network/net_protocol.c.i
+.PHONY : src/network/net_protocol.c.i
+
+src/network/net_protocol.s: src/network/net_protocol.c.s
+.PHONY : src/network/net_protocol.s
+
+# target to generate assembly for a file
+src/network/net_protocol.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/network/net_protocol.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zynq-upgrade-confirm.dir/build.make CMakeFiles/zynq-upgrade-confirm.dir/src/network/net_protocol.c.s
+.PHONY : src/network/net_protocol.c.s
+
+src/network/net_tcp.o: src/network/net_tcp.c.o
+.PHONY : src/network/net_tcp.o
+
+# target to build an object file
+src/network/net_tcp.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/network/net_tcp.c.o
+.PHONY : src/network/net_tcp.c.o
+
+src/network/net_tcp.i: src/network/net_tcp.c.i
+.PHONY : src/network/net_tcp.i
+
+# target to preprocess a source file
+src/network/net_tcp.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/network/net_tcp.c.i
+.PHONY : src/network/net_tcp.c.i
+
+src/network/net_tcp.s: src/network/net_tcp.c.s
+.PHONY : src/network/net_tcp.s
+
+# target to generate assembly for a file
+src/network/net_tcp.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/network/net_tcp.c.s
+.PHONY : src/network/net_tcp.c.s
+
 src/ringbuffer_channels.o: src/ringbuffer_channels.c.o
 .PHONY : src/ringbuffer_channels.o
 
@@ -225,6 +686,537 @@ src/ringbuffer_channels.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/ringbuffer_channels.c.s
 .PHONY : src/ringbuffer_channels.c.s
 
+src/rs422/src/hardware/dma_buffer_mem.o: src/rs422/src/hardware/dma_buffer_mem.c.o
+.PHONY : src/rs422/src/hardware/dma_buffer_mem.o
+
+# target to build an object file
+src/rs422/src/hardware/dma_buffer_mem.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/dma_buffer_mem.c.o
+.PHONY : src/rs422/src/hardware/dma_buffer_mem.c.o
+
+src/rs422/src/hardware/dma_buffer_mem.i: src/rs422/src/hardware/dma_buffer_mem.c.i
+.PHONY : src/rs422/src/hardware/dma_buffer_mem.i
+
+# target to preprocess a source file
+src/rs422/src/hardware/dma_buffer_mem.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/dma_buffer_mem.c.i
+.PHONY : src/rs422/src/hardware/dma_buffer_mem.c.i
+
+src/rs422/src/hardware/dma_buffer_mem.s: src/rs422/src/hardware/dma_buffer_mem.c.s
+.PHONY : src/rs422/src/hardware/dma_buffer_mem.s
+
+# target to generate assembly for a file
+src/rs422/src/hardware/dma_buffer_mem.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/dma_buffer_mem.c.s
+.PHONY : src/rs422/src/hardware/dma_buffer_mem.c.s
+
+src/rs422/src/hardware/dma_utils.o: src/rs422/src/hardware/dma_utils.c.o
+.PHONY : src/rs422/src/hardware/dma_utils.o
+
+# target to build an object file
+src/rs422/src/hardware/dma_utils.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/dma_utils.c.o
+.PHONY : src/rs422/src/hardware/dma_utils.c.o
+
+src/rs422/src/hardware/dma_utils.i: src/rs422/src/hardware/dma_utils.c.i
+.PHONY : src/rs422/src/hardware/dma_utils.i
+
+# target to preprocess a source file
+src/rs422/src/hardware/dma_utils.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/dma_utils.c.i
+.PHONY : src/rs422/src/hardware/dma_utils.c.i
+
+src/rs422/src/hardware/dma_utils.s: src/rs422/src/hardware/dma_utils.c.s
+.PHONY : src/rs422/src/hardware/dma_utils.s
+
+# target to generate assembly for a file
+src/rs422/src/hardware/dma_utils.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/dma_utils.c.s
+.PHONY : src/rs422/src/hardware/dma_utils.c.s
+
+src/rs422/src/hardware/fifo_engine.o: src/rs422/src/hardware/fifo_engine.cpp.o
+.PHONY : src/rs422/src/hardware/fifo_engine.o
+
+# target to build an object file
+src/rs422/src/hardware/fifo_engine.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/fifo_engine.cpp.o
+.PHONY : src/rs422/src/hardware/fifo_engine.cpp.o
+
+src/rs422/src/hardware/fifo_engine.i: src/rs422/src/hardware/fifo_engine.cpp.i
+.PHONY : src/rs422/src/hardware/fifo_engine.i
+
+# target to preprocess a source file
+src/rs422/src/hardware/fifo_engine.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/fifo_engine.cpp.i
+.PHONY : src/rs422/src/hardware/fifo_engine.cpp.i
+
+src/rs422/src/hardware/fifo_engine.s: src/rs422/src/hardware/fifo_engine.cpp.s
+.PHONY : src/rs422/src/hardware/fifo_engine.s
+
+# target to generate assembly for a file
+src/rs422/src/hardware/fifo_engine.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/fifo_engine.cpp.s
+.PHONY : src/rs422/src/hardware/fifo_engine.cpp.s
+
+src/rs422/src/hardware/pcie_reg_rw.o: src/rs422/src/hardware/pcie_reg_rw.c.o
+.PHONY : src/rs422/src/hardware/pcie_reg_rw.o
+
+# target to build an object file
+src/rs422/src/hardware/pcie_reg_rw.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/pcie_reg_rw.c.o
+.PHONY : src/rs422/src/hardware/pcie_reg_rw.c.o
+
+src/rs422/src/hardware/pcie_reg_rw.i: src/rs422/src/hardware/pcie_reg_rw.c.i
+.PHONY : src/rs422/src/hardware/pcie_reg_rw.i
+
+# target to preprocess a source file
+src/rs422/src/hardware/pcie_reg_rw.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/pcie_reg_rw.c.i
+.PHONY : src/rs422/src/hardware/pcie_reg_rw.c.i
+
+src/rs422/src/hardware/pcie_reg_rw.s: src/rs422/src/hardware/pcie_reg_rw.c.s
+.PHONY : src/rs422/src/hardware/pcie_reg_rw.s
+
+# target to generate assembly for a file
+src/rs422/src/hardware/pcie_reg_rw.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/pcie_reg_rw.c.s
+.PHONY : src/rs422/src/hardware/pcie_reg_rw.c.s
+
+src/rs422/src/hardware/queue.o: src/rs422/src/hardware/queue.c.o
+.PHONY : src/rs422/src/hardware/queue.o
+
+# target to build an object file
+src/rs422/src/hardware/queue.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/queue.c.o
+.PHONY : src/rs422/src/hardware/queue.c.o
+
+src/rs422/src/hardware/queue.i: src/rs422/src/hardware/queue.c.i
+.PHONY : src/rs422/src/hardware/queue.i
+
+# target to preprocess a source file
+src/rs422/src/hardware/queue.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/queue.c.i
+.PHONY : src/rs422/src/hardware/queue.c.i
+
+src/rs422/src/hardware/queue.s: src/rs422/src/hardware/queue.c.s
+.PHONY : src/rs422/src/hardware/queue.s
+
+# target to generate assembly for a file
+src/rs422/src/hardware/queue.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/queue.c.s
+.PHONY : src/rs422/src/hardware/queue.c.s
+
+src/rs422/src/hardware/ringbuffer.o: src/rs422/src/hardware/ringbuffer.c.o
+.PHONY : src/rs422/src/hardware/ringbuffer.o
+
+# target to build an object file
+src/rs422/src/hardware/ringbuffer.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/ringbuffer.c.o
+.PHONY : src/rs422/src/hardware/ringbuffer.c.o
+
+src/rs422/src/hardware/ringbuffer.i: src/rs422/src/hardware/ringbuffer.c.i
+.PHONY : src/rs422/src/hardware/ringbuffer.i
+
+# target to preprocess a source file
+src/rs422/src/hardware/ringbuffer.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/ringbuffer.c.i
+.PHONY : src/rs422/src/hardware/ringbuffer.c.i
+
+src/rs422/src/hardware/ringbuffer.s: src/rs422/src/hardware/ringbuffer.c.s
+.PHONY : src/rs422/src/hardware/ringbuffer.s
+
+# target to generate assembly for a file
+src/rs422/src/hardware/ringbuffer.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/ringbuffer.c.s
+.PHONY : src/rs422/src/hardware/ringbuffer.c.s
+
+src/rs422/src/hardware/stream_fifo.o: src/rs422/src/hardware/stream_fifo.c.o
+.PHONY : src/rs422/src/hardware/stream_fifo.o
+
+# target to build an object file
+src/rs422/src/hardware/stream_fifo.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/stream_fifo.c.o
+.PHONY : src/rs422/src/hardware/stream_fifo.c.o
+
+src/rs422/src/hardware/stream_fifo.i: src/rs422/src/hardware/stream_fifo.c.i
+.PHONY : src/rs422/src/hardware/stream_fifo.i
+
+# target to preprocess a source file
+src/rs422/src/hardware/stream_fifo.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/stream_fifo.c.i
+.PHONY : src/rs422/src/hardware/stream_fifo.c.i
+
+src/rs422/src/hardware/stream_fifo.s: src/rs422/src/hardware/stream_fifo.c.s
+.PHONY : src/rs422/src/hardware/stream_fifo.s
+
+# target to generate assembly for a file
+src/rs422/src/hardware/stream_fifo.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/stream_fifo.c.s
+.PHONY : src/rs422/src/hardware/stream_fifo.c.s
+
+src/rs422/src/hardware/xutils.o: src/rs422/src/hardware/xutils.c.o
+.PHONY : src/rs422/src/hardware/xutils.o
+
+# target to build an object file
+src/rs422/src/hardware/xutils.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/xutils.c.o
+.PHONY : src/rs422/src/hardware/xutils.c.o
+
+src/rs422/src/hardware/xutils.i: src/rs422/src/hardware/xutils.c.i
+.PHONY : src/rs422/src/hardware/xutils.i
+
+# target to preprocess a source file
+src/rs422/src/hardware/xutils.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/xutils.c.i
+.PHONY : src/rs422/src/hardware/xutils.c.i
+
+src/rs422/src/hardware/xutils.s: src/rs422/src/hardware/xutils.c.s
+.PHONY : src/rs422/src/hardware/xutils.s
+
+# target to generate assembly for a file
+src/rs422/src/hardware/xutils.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/hardware/xutils.c.s
+.PHONY : src/rs422/src/hardware/xutils.c.s
+
+src/rs422/src/main.o: src/rs422/src/main.cpp.o
+.PHONY : src/rs422/src/main.o
+
+# target to build an object file
+src/rs422/src/main.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/main.cpp.o
+.PHONY : src/rs422/src/main.cpp.o
+
+src/rs422/src/main.i: src/rs422/src/main.cpp.i
+.PHONY : src/rs422/src/main.i
+
+# target to preprocess a source file
+src/rs422/src/main.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/main.cpp.i
+.PHONY : src/rs422/src/main.cpp.i
+
+src/rs422/src/main.s: src/rs422/src/main.cpp.s
+.PHONY : src/rs422/src/main.s
+
+# target to generate assembly for a file
+src/rs422/src/main.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/main.cpp.s
+.PHONY : src/rs422/src/main.cpp.s
+
+src/rs422/src/network/n_event.o: src/rs422/src/network/n_event.cpp.o
+.PHONY : src/rs422/src/network/n_event.o
+
+# target to build an object file
+src/rs422/src/network/n_event.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/network/n_event.cpp.o
+.PHONY : src/rs422/src/network/n_event.cpp.o
+
+src/rs422/src/network/n_event.i: src/rs422/src/network/n_event.cpp.i
+.PHONY : src/rs422/src/network/n_event.i
+
+# target to preprocess a source file
+src/rs422/src/network/n_event.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/network/n_event.cpp.i
+.PHONY : src/rs422/src/network/n_event.cpp.i
+
+src/rs422/src/network/n_event.s: src/rs422/src/network/n_event.cpp.s
+.PHONY : src/rs422/src/network/n_event.s
+
+# target to generate assembly for a file
+src/rs422/src/network/n_event.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/network/n_event.cpp.s
+.PHONY : src/rs422/src/network/n_event.cpp.s
+
+src/rs422/src/network/network_main.o: src/rs422/src/network/network_main.cpp.o
+.PHONY : src/rs422/src/network/network_main.o
+
+# target to build an object file
+src/rs422/src/network/network_main.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/network/network_main.cpp.o
+.PHONY : src/rs422/src/network/network_main.cpp.o
+
+src/rs422/src/network/network_main.i: src/rs422/src/network/network_main.cpp.i
+.PHONY : src/rs422/src/network/network_main.i
+
+# target to preprocess a source file
+src/rs422/src/network/network_main.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/network/network_main.cpp.i
+.PHONY : src/rs422/src/network/network_main.cpp.i
+
+src/rs422/src/network/network_main.s: src/rs422/src/network/network_main.cpp.s
+.PHONY : src/rs422/src/network/network_main.s
+
+# target to generate assembly for a file
+src/rs422/src/network/network_main.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/network/network_main.cpp.s
+.PHONY : src/rs422/src/network/network_main.cpp.s
+
+src/rs422/src/network/sync_send.o: src/rs422/src/network/sync_send.cpp.o
+.PHONY : src/rs422/src/network/sync_send.o
+
+# target to build an object file
+src/rs422/src/network/sync_send.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/network/sync_send.cpp.o
+.PHONY : src/rs422/src/network/sync_send.cpp.o
+
+src/rs422/src/network/sync_send.i: src/rs422/src/network/sync_send.cpp.i
+.PHONY : src/rs422/src/network/sync_send.i
+
+# target to preprocess a source file
+src/rs422/src/network/sync_send.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/network/sync_send.cpp.i
+.PHONY : src/rs422/src/network/sync_send.cpp.i
+
+src/rs422/src/network/sync_send.s: src/rs422/src/network/sync_send.cpp.s
+.PHONY : src/rs422/src/network/sync_send.s
+
+# target to generate assembly for a file
+src/rs422/src/network/sync_send.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/network/sync_send.cpp.s
+.PHONY : src/rs422/src/network/sync_send.cpp.s
+
+src/rs422/src/network/tcp_socket.o: src/rs422/src/network/tcp_socket.cpp.o
+.PHONY : src/rs422/src/network/tcp_socket.o
+
+# target to build an object file
+src/rs422/src/network/tcp_socket.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/network/tcp_socket.cpp.o
+.PHONY : src/rs422/src/network/tcp_socket.cpp.o
+
+src/rs422/src/network/tcp_socket.i: src/rs422/src/network/tcp_socket.cpp.i
+.PHONY : src/rs422/src/network/tcp_socket.i
+
+# target to preprocess a source file
+src/rs422/src/network/tcp_socket.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/network/tcp_socket.cpp.i
+.PHONY : src/rs422/src/network/tcp_socket.cpp.i
+
+src/rs422/src/network/tcp_socket.s: src/rs422/src/network/tcp_socket.cpp.s
+.PHONY : src/rs422/src/network/tcp_socket.s
+
+# target to generate assembly for a file
+src/rs422/src/network/tcp_socket.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/network/tcp_socket.cpp.s
+.PHONY : src/rs422/src/network/tcp_socket.cpp.s
+
+src/rs422/src/network/thread.o: src/rs422/src/network/thread.cpp.o
+.PHONY : src/rs422/src/network/thread.o
+
+# target to build an object file
+src/rs422/src/network/thread.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/network/thread.cpp.o
+.PHONY : src/rs422/src/network/thread.cpp.o
+
+src/rs422/src/network/thread.i: src/rs422/src/network/thread.cpp.i
+.PHONY : src/rs422/src/network/thread.i
+
+# target to preprocess a source file
+src/rs422/src/network/thread.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/network/thread.cpp.i
+.PHONY : src/rs422/src/network/thread.cpp.i
+
+src/rs422/src/network/thread.s: src/rs422/src/network/thread.cpp.s
+.PHONY : src/rs422/src/network/thread.s
+
+# target to generate assembly for a file
+src/rs422/src/network/thread.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/network/thread.cpp.s
+.PHONY : src/rs422/src/network/thread.cpp.s
+
+src/rs422/src/system/1553B_engine.o: src/rs422/src/system/1553B_engine.c.o
+.PHONY : src/rs422/src/system/1553B_engine.o
+
+# target to build an object file
+src/rs422/src/system/1553B_engine.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/system/1553B_engine.c.o
+.PHONY : src/rs422/src/system/1553B_engine.c.o
+
+src/rs422/src/system/1553B_engine.i: src/rs422/src/system/1553B_engine.c.i
+.PHONY : src/rs422/src/system/1553B_engine.i
+
+# target to preprocess a source file
+src/rs422/src/system/1553B_engine.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/system/1553B_engine.c.i
+.PHONY : src/rs422/src/system/1553B_engine.c.i
+
+src/rs422/src/system/1553B_engine.s: src/rs422/src/system/1553B_engine.c.s
+.PHONY : src/rs422/src/system/1553B_engine.s
+
+# target to generate assembly for a file
+src/rs422/src/system/1553B_engine.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/system/1553B_engine.c.s
+.PHONY : src/rs422/src/system/1553B_engine.c.s
+
+src/rs422/src/system/system.o: src/rs422/src/system/system.cpp.o
+.PHONY : src/rs422/src/system/system.o
+
+# target to build an object file
+src/rs422/src/system/system.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/system/system.cpp.o
+.PHONY : src/rs422/src/system/system.cpp.o
+
+src/rs422/src/system/system.i: src/rs422/src/system/system.cpp.i
+.PHONY : src/rs422/src/system/system.i
+
+# target to preprocess a source file
+src/rs422/src/system/system.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/system/system.cpp.i
+.PHONY : src/rs422/src/system/system.cpp.i
+
+src/rs422/src/system/system.s: src/rs422/src/system/system.cpp.s
+.PHONY : src/rs422/src/system/system.s
+
+# target to generate assembly for a file
+src/rs422/src/system/system.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/src/rs422/src/system/system.cpp.s
+.PHONY : src/rs422/src/system/system.cpp.s
+
+src/upgrade/upgrade_backend.o: src/upgrade/upgrade_backend.c.o
+.PHONY : src/upgrade/upgrade_backend.o
+
+# target to build an object file
+src/upgrade/upgrade_backend.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_backend.c.o
+.PHONY : src/upgrade/upgrade_backend.c.o
+
+src/upgrade/upgrade_backend.i: src/upgrade/upgrade_backend.c.i
+.PHONY : src/upgrade/upgrade_backend.i
+
+# target to preprocess a source file
+src/upgrade/upgrade_backend.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_backend.c.i
+.PHONY : src/upgrade/upgrade_backend.c.i
+
+src/upgrade/upgrade_backend.s: src/upgrade/upgrade_backend.c.s
+.PHONY : src/upgrade/upgrade_backend.s
+
+# target to generate assembly for a file
+src/upgrade/upgrade_backend.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_backend.c.s
+.PHONY : src/upgrade/upgrade_backend.c.s
+
+src/upgrade/upgrade_confirm.o: src/upgrade/upgrade_confirm.c.o
+.PHONY : src/upgrade/upgrade_confirm.o
+
+# target to build an object file
+src/upgrade/upgrade_confirm.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zynq-upgrade-confirm.dir/build.make CMakeFiles/zynq-upgrade-confirm.dir/src/upgrade/upgrade_confirm.c.o
+.PHONY : src/upgrade/upgrade_confirm.c.o
+
+src/upgrade/upgrade_confirm.i: src/upgrade/upgrade_confirm.c.i
+.PHONY : src/upgrade/upgrade_confirm.i
+
+# target to preprocess a source file
+src/upgrade/upgrade_confirm.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zynq-upgrade-confirm.dir/build.make CMakeFiles/zynq-upgrade-confirm.dir/src/upgrade/upgrade_confirm.c.i
+.PHONY : src/upgrade/upgrade_confirm.c.i
+
+src/upgrade/upgrade_confirm.s: src/upgrade/upgrade_confirm.c.s
+.PHONY : src/upgrade/upgrade_confirm.s
+
+# target to generate assembly for a file
+src/upgrade/upgrade_confirm.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zynq-upgrade-confirm.dir/build.make CMakeFiles/zynq-upgrade-confirm.dir/src/upgrade/upgrade_confirm.c.s
+.PHONY : src/upgrade/upgrade_confirm.c.s
+
+src/upgrade/upgrade_io.o: src/upgrade/upgrade_io.c.o
+.PHONY : src/upgrade/upgrade_io.o
+
+# target to build an object file
+src/upgrade/upgrade_io.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_io.c.o
+.PHONY : src/upgrade/upgrade_io.c.o
+
+src/upgrade/upgrade_io.i: src/upgrade/upgrade_io.c.i
+.PHONY : src/upgrade/upgrade_io.i
+
+# target to preprocess a source file
+src/upgrade/upgrade_io.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_io.c.i
+.PHONY : src/upgrade/upgrade_io.c.i
+
+src/upgrade/upgrade_io.s: src/upgrade/upgrade_io.c.s
+.PHONY : src/upgrade/upgrade_io.s
+
+# target to generate assembly for a file
+src/upgrade/upgrade_io.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_io.c.s
+.PHONY : src/upgrade/upgrade_io.c.s
+
+src/upgrade/upgrade_manager.o: src/upgrade/upgrade_manager.c.o
+.PHONY : src/upgrade/upgrade_manager.o
+
+# target to build an object file
+src/upgrade/upgrade_manager.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_manager.c.o
+.PHONY : src/upgrade/upgrade_manager.c.o
+
+src/upgrade/upgrade_manager.i: src/upgrade/upgrade_manager.c.i
+.PHONY : src/upgrade/upgrade_manager.i
+
+# target to preprocess a source file
+src/upgrade/upgrade_manager.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_manager.c.i
+.PHONY : src/upgrade/upgrade_manager.c.i
+
+src/upgrade/upgrade_manager.s: src/upgrade/upgrade_manager.c.s
+.PHONY : src/upgrade/upgrade_manager.s
+
+# target to generate assembly for a file
+src/upgrade/upgrade_manager.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_manager.c.s
+.PHONY : src/upgrade/upgrade_manager.c.s
+
+src/upgrade/upgrade_retry.o: src/upgrade/upgrade_retry.c.o
+.PHONY : src/upgrade/upgrade_retry.o
+
+# target to build an object file
+src/upgrade/upgrade_retry.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_retry.c.o
+.PHONY : src/upgrade/upgrade_retry.c.o
+
+src/upgrade/upgrade_retry.i: src/upgrade/upgrade_retry.c.i
+.PHONY : src/upgrade/upgrade_retry.i
+
+# target to preprocess a source file
+src/upgrade/upgrade_retry.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_retry.c.i
+.PHONY : src/upgrade/upgrade_retry.c.i
+
+src/upgrade/upgrade_retry.s: src/upgrade/upgrade_retry.c.s
+.PHONY : src/upgrade/upgrade_retry.s
+
+# target to generate assembly for a file
+src/upgrade/upgrade_retry.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_retry.c.s
+.PHONY : src/upgrade/upgrade_retry.c.s
+
+src/upgrade/upgrade_store.o: src/upgrade/upgrade_store.c.o
+.PHONY : src/upgrade/upgrade_store.o
+
+# target to build an object file
+src/upgrade/upgrade_store.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_store.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zynq-upgrade-confirm.dir/build.make CMakeFiles/zynq-upgrade-confirm.dir/src/upgrade/upgrade_store.c.o
+.PHONY : src/upgrade/upgrade_store.c.o
+
+src/upgrade/upgrade_store.i: src/upgrade/upgrade_store.c.i
+.PHONY : src/upgrade/upgrade_store.i
+
+# target to preprocess a source file
+src/upgrade/upgrade_store.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_store.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zynq-upgrade-confirm.dir/build.make CMakeFiles/zynq-upgrade-confirm.dir/src/upgrade/upgrade_store.c.i
+.PHONY : src/upgrade/upgrade_store.c.i
+
+src/upgrade/upgrade_store.s: src/upgrade/upgrade_store.c.s
+.PHONY : src/upgrade/upgrade_store.s
+
+# target to generate assembly for a file
+src/upgrade/upgrade_store.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/src/upgrade/upgrade_store.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zynq-upgrade-confirm.dir/build.make CMakeFiles/zynq-upgrade-confirm.dir/src/upgrade/upgrade_store.c.s
+.PHONY : src/upgrade/upgrade_store.c.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -232,20 +1224,140 @@ help:
 	@echo "... clean"
 	@echo "... depend"
 	@echo "... edit_cache"
+	@echo "... install"
+	@echo "... install/local"
+	@echo "... install/strip"
+	@echo "... list_install_components"
 	@echo "... rebuild_cache"
+	@echo "... rs422_objects"
 	@echo "... tcp_server_can"
+	@echo "... zynq-upgrade-confirm"
+	@echo "... src/app/app_commands.o"
+	@echo "... src/app/app_commands.i"
+	@echo "... src/app/app_commands.s"
+	@echo "... src/app/app_common.o"
+	@echo "... src/app/app_common.i"
+	@echo "... src/app/app_common.s"
+	@echo "... src/app/app_download.o"
+	@echo "... src/app/app_download.i"
+	@echo "... src/app/app_download.s"
+	@echo "... src/app/app_network.o"
+	@echo "... src/app/app_network.i"
+	@echo "... src/app/app_network.s"
+	@echo "... src/app/app_response.o"
+	@echo "... src/app/app_response.i"
+	@echo "... src/app/app_response.s"
+	@echo "... src/app/app_runtime.o"
+	@echo "... src/app/app_runtime.i"
+	@echo "... src/app/app_runtime.s"
+	@echo "... src/app/app_state.o"
+	@echo "... src/app/app_state.i"
+	@echo "... src/app/app_state.s"
+	@echo "... src/app/can_broadcast.o"
+	@echo "... src/app/can_broadcast.i"
+	@echo "... src/app/can_broadcast.s"
+	@echo "... src/app/can_io.o"
+	@echo "... src/app/can_io.i"
+	@echo "... src/app/can_io.s"
+	@echo "... src/app/can_simulator.o"
+	@echo "... src/app/can_simulator.i"
+	@echo "... src/app/can_simulator.s"
 	@echo "... src/axican/axican.o"
 	@echo "... src/axican/axican.i"
 	@echo "... src/axican/axican.s"
-	@echo "... src/flashcp.o"
-	@echo "... src/flashcp.i"
-	@echo "... src/flashcp.s"
+	@echo "... src/integration/rs422_entry.o"
+	@echo "... src/integration/rs422_entry.i"
+	@echo "... src/integration/rs422_entry.s"
+	@echo "... src/integration/supervisor.o"
+	@echo "... src/integration/supervisor.i"
+	@echo "... src/integration/supervisor.s"
 	@echo "... src/main18.o"
 	@echo "... src/main18.i"
 	@echo "... src/main18.s"
+	@echo "... src/network/can_buffer_report.o"
+	@echo "... src/network/can_buffer_report.i"
+	@echo "... src/network/can_buffer_report.s"
+	@echo "... src/network/net_channel.o"
+	@echo "... src/network/net_channel.i"
+	@echo "... src/network/net_channel.s"
+	@echo "... src/network/net_discovery.o"
+	@echo "... src/network/net_discovery.i"
+	@echo "... src/network/net_discovery.s"
+	@echo "... src/network/net_protocol.o"
+	@echo "... src/network/net_protocol.i"
+	@echo "... src/network/net_protocol.s"
+	@echo "... src/network/net_tcp.o"
+	@echo "... src/network/net_tcp.i"
+	@echo "... src/network/net_tcp.s"
 	@echo "... src/ringbuffer_channels.o"
 	@echo "... src/ringbuffer_channels.i"
 	@echo "... src/ringbuffer_channels.s"
+	@echo "... src/rs422/src/hardware/dma_buffer_mem.o"
+	@echo "... src/rs422/src/hardware/dma_buffer_mem.i"
+	@echo "... src/rs422/src/hardware/dma_buffer_mem.s"
+	@echo "... src/rs422/src/hardware/dma_utils.o"
+	@echo "... src/rs422/src/hardware/dma_utils.i"
+	@echo "... src/rs422/src/hardware/dma_utils.s"
+	@echo "... src/rs422/src/hardware/fifo_engine.o"
+	@echo "... src/rs422/src/hardware/fifo_engine.i"
+	@echo "... src/rs422/src/hardware/fifo_engine.s"
+	@echo "... src/rs422/src/hardware/pcie_reg_rw.o"
+	@echo "... src/rs422/src/hardware/pcie_reg_rw.i"
+	@echo "... src/rs422/src/hardware/pcie_reg_rw.s"
+	@echo "... src/rs422/src/hardware/queue.o"
+	@echo "... src/rs422/src/hardware/queue.i"
+	@echo "... src/rs422/src/hardware/queue.s"
+	@echo "... src/rs422/src/hardware/ringbuffer.o"
+	@echo "... src/rs422/src/hardware/ringbuffer.i"
+	@echo "... src/rs422/src/hardware/ringbuffer.s"
+	@echo "... src/rs422/src/hardware/stream_fifo.o"
+	@echo "... src/rs422/src/hardware/stream_fifo.i"
+	@echo "... src/rs422/src/hardware/stream_fifo.s"
+	@echo "... src/rs422/src/hardware/xutils.o"
+	@echo "... src/rs422/src/hardware/xutils.i"
+	@echo "... src/rs422/src/hardware/xutils.s"
+	@echo "... src/rs422/src/main.o"
+	@echo "... src/rs422/src/main.i"
+	@echo "... src/rs422/src/main.s"
+	@echo "... src/rs422/src/network/n_event.o"
+	@echo "... src/rs422/src/network/n_event.i"
+	@echo "... src/rs422/src/network/n_event.s"
+	@echo "... src/rs422/src/network/network_main.o"
+	@echo "... src/rs422/src/network/network_main.i"
+	@echo "... src/rs422/src/network/network_main.s"
+	@echo "... src/rs422/src/network/sync_send.o"
+	@echo "... src/rs422/src/network/sync_send.i"
+	@echo "... src/rs422/src/network/sync_send.s"
+	@echo "... src/rs422/src/network/tcp_socket.o"
+	@echo "... src/rs422/src/network/tcp_socket.i"
+	@echo "... src/rs422/src/network/tcp_socket.s"
+	@echo "... src/rs422/src/network/thread.o"
+	@echo "... src/rs422/src/network/thread.i"
+	@echo "... src/rs422/src/network/thread.s"
+	@echo "... src/rs422/src/system/1553B_engine.o"
+	@echo "... src/rs422/src/system/1553B_engine.i"
+	@echo "... src/rs422/src/system/1553B_engine.s"
+	@echo "... src/rs422/src/system/system.o"
+	@echo "... src/rs422/src/system/system.i"
+	@echo "... src/rs422/src/system/system.s"
+	@echo "... src/upgrade/upgrade_backend.o"
+	@echo "... src/upgrade/upgrade_backend.i"
+	@echo "... src/upgrade/upgrade_backend.s"
+	@echo "... src/upgrade/upgrade_confirm.o"
+	@echo "... src/upgrade/upgrade_confirm.i"
+	@echo "... src/upgrade/upgrade_confirm.s"
+	@echo "... src/upgrade/upgrade_io.o"
+	@echo "... src/upgrade/upgrade_io.i"
+	@echo "... src/upgrade/upgrade_io.s"
+	@echo "... src/upgrade/upgrade_manager.o"
+	@echo "... src/upgrade/upgrade_manager.i"
+	@echo "... src/upgrade/upgrade_manager.s"
+	@echo "... src/upgrade/upgrade_retry.o"
+	@echo "... src/upgrade/upgrade_retry.i"
+	@echo "... src/upgrade/upgrade_retry.s"
+	@echo "... src/upgrade/upgrade_store.o"
+	@echo "... src/upgrade/upgrade_store.i"
+	@echo "... src/upgrade/upgrade_store.s"
 .PHONY : help
 
 

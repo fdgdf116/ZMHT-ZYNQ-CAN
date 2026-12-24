@@ -1,0 +1,1858 @@
+<?xml version='1.0' encoding='utf-8'?>
+<config tips="遥控指令配置文件">
+	<Fields content="03ccf0ff 00000004 00000201 aa55aa55 00000001" fill_with="0" flags="0x01" max_size="20" name="系统开启" />
+	<Fields content="03ccf0ff 00000004 00000201 aa55aa55 00000000" fill_with="0" flags="0x01" max_size="20" name="系统停止" />
+	<Fields content="03ccf0ff 00000004 00000203 aa55aa55 00000001" fill_with="0" flags="0x01" max_size="20" name="采集开启" />
+	<Fields content="03ccf0ff 00000004 00000203 aa55aa55 00000000" fill_with="0" flags="0x01" max_size="20" name="采集停止" />
+	<Fields content="03ccf0ff 00000014 00000204 aa55aa55 00000000 00002580" fill_with="0" flags="0x01" max_size="36" name="设置串口波特率">
+		<Field data_type="integer" input="combo_box" name="通道选择" offset="19" opt_text="通道0;通道1;通道2;通道3;通道4;通道5;通道6;通道7;通道8;通道9;通道10;通道11;通道12;通道13;通道14;通道15" opt_value="0x0;0x1;0x2;0x3;0x4;0x5;0x6;0x7;0x8;0x9;0xA;0xB;0xC;0xD;0xE;0xF" size="1" value="0x10" />
+		<Field eval="htonl(val)" input="line_edit" name="波特率" offset="20" size="4" value="115200" />
+		<Field input="combo_box" name="数据位" offset="27" opt_text="5;6;7;8" opt_value="5;6;7;8" size="1" value="0x08" />
+		<Field input="combo_box" name="停止位" offset="31" opt_text="1;2" opt_value="1;2" size="1" value="0x01" />
+		<Field input="combo_box" name="校验位" offset="35" opt_text="无;偶校验;奇校验" opt_value="0;1;2" size="1" value="0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000004 00000501 aa55aa55" fill_with="0" flags="0x01" max_size="20" name="获取单板DDR状态" />
+	<Fields content="03ccf0ff 00000004 00000502 aa55aa55" fill_with="0" flags="0x01" max_size="20" name="获取心跳包" />
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道0">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xA0500504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa0500508" />
+		<Field data_type="integer" input="combo_box" name="电平极性" offset="36" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa0500500" />
+		<Field data_type="integer" input="combo_box" name="控制使能" offset="48" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道1">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa0501504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa0501508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa0501500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道2">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa0502504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa0502508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa0502500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道3">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa0503504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa0503508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa0503500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道4">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa0504504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa0504508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa0504500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道5">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa0505504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa0505508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa0505500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道6">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa0506504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa0506508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa0506500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道7">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa0507504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa0507508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa0507500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道8">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa0508504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa0508508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa0508500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道9">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa0509504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa0509508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa0509500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道10">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa050a504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa050a508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa050a500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道11">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa050b504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa050b508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa050b500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道12">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa050c504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa050c508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa050c500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道13">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa050d504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa050d508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa050d500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道14">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa050e504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa050e508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa050e500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道15">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa050f504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa050f508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa050f500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道16">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa0510504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa0510508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa0510500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道17">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa0511504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa0511508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa0511500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道18">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa0512504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa0512508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa0512500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道19">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa0513504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa0513508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa0513500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道20">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa0514504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa0514508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa0514500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道21">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa0515504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa0515508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa0515500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道22">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa0516504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa0516508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa0516500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000024 0000FF00 aa55aa55" fill_with="0" flags="0x0100" max_size="52" name="OC_通道23">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xa0517504" />
+		<Field data_type="integer" input="line_edit" name="脉冲宽度_us" offset="24" size="4" value="8000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="28" size="8" value="0xa0517508" />
+		<Field data_type="integer" name="电平极性" offset="36" size="4" value="1" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="40" size="8" value="0xa0517500" />
+		<Field data_type="integer" name="控制使能" offset="48" size="4" value="0" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000030 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="64" name="PPS输出1">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xA0300304" />
+		<Field data_type="integer" name="脉宽单位(单位10ns)" offset="24" size="4" value="100000" input="line_edit" />
+		<Field data_type="integer" name="输出周期寄存器" offset="28" size="8" value="0xA0300308" />
+		<Field data_type="integer" name="周期(单位10ns)" offset="36" size="4" value="100000000" input="line_edit" />
+		<Field data_type="integer" name="电平极性寄存器" offset="40" size="8" value="0xA030030C" />
+		<Field data_type="integer" name="电平极性" offset="48" input="combo_box" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="52" size="8" value="0xA0300300" />
+		<Field data_type="integer" name="控制使能" offset="60" input="combo_box" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 00000030 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="64" name="PPS输出2">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xA0301304" />
+		<Field data_type="integer" input="line_edit" name="脉宽值us" offset="24" size="4" value="1000" />
+		<Field data_type="integer" name="输出周期寄存器" offset="28" size="8" value="0xA0301308" />
+		<Field data_type="integer" input="line_edit" name="周期值us" offset="36" size="4" value="1000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="40" size="8" value="0xA030130C" />
+		<Field data_type="integer" input="combo_box" name="电平极性" offset="48" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="52" size="8" value="0xA0301300" />
+		<Field data_type="integer" input="combo_box" name="控制使能" offset="60" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000030 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="64" name="PPS输出3">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xA0302304" />
+		<Field data_type="integer" input="line_edit" name="脉宽值us" offset="24" size="4" value="1000" />
+		<Field data_type="integer" name="输出周期寄存器" offset="28" size="8" value="0xA0302308" />
+		<Field data_type="integer" input="line_edit" name="周期值us" offset="36" size="4" value="1000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="40" size="8" value="0xA030230C" />
+		<Field data_type="integer" input="combo_box" name="电平极性" offset="48" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="52" size="8" value="0xA0302300" />
+		<Field data_type="integer" input="combo_box" name="控制使能" offset="60" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000030 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="64" name="PPS输出4">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xA0303304" />
+		<Field data_type="integer" input="line_edit" name="脉宽值us" offset="24" size="4" value="1000" />
+		<Field data_type="integer" name="输出周期寄存器" offset="28" size="8" value="0xA0303308" />
+		<Field data_type="integer" input="line_edit" name="周期值us" offset="36" size="4" value="1000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="40" size="8" value="0xA030330C" />
+		<Field data_type="integer" input="combo_box" name="电平极性" offset="48" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="52" size="8" value="0xA0303300" />
+		<Field data_type="integer" input="combo_box" name="控制使能" offset="60" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000030 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="64" name="PPS输出5">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xA0304304" />
+		<Field data_type="integer" input="line_edit" name="脉宽值us" offset="24" size="4" value="1000" />
+		<Field data_type="integer" name="输出周期寄存器" offset="28" size="8" value="0xA0304308" />
+		<Field data_type="integer" input="line_edit" name="周期值us" offset="36" size="4" value="1000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="40" size="8" value="0xA030430C" />
+		<Field data_type="integer" input="combo_box" name="电平极性" offset="48" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="52" size="8" value="0xA0304300" />
+		<Field data_type="integer" input="combo_box" name="控制使能" offset="60" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000030 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="64" name="PPS输出6">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xA0305304" />
+		<Field data_type="integer" input="line_edit" name="脉宽值us" offset="24" size="4" value="1000" />
+		<Field data_type="integer" name="输出周期寄存器" offset="28" size="8" value="0xA0305308" />
+		<Field data_type="integer" input="line_edit" name="周期值us" offset="36" size="4" value="1000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="40" size="8" value="0xA030530C" />
+		<Field data_type="integer" input="combo_box" name="电平极性" offset="48" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="52" size="8" value="0xA0305300" />
+		<Field data_type="integer" input="combo_box" name="控制使能" offset="60" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000030 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="64" name="PPS输出7">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xA0306304" />
+		<Field data_type="integer" input="line_edit" name="脉宽值us" offset="24" size="4" value="1000" />
+		<Field data_type="integer" name="输出周期寄存器" offset="28" size="8" value="0xA0306308" />
+		<Field data_type="integer" input="line_edit" name="周期值us" offset="36" size="4" value="1000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="40" size="8" value="0xA030630C" />
+		<Field data_type="integer" input="combo_box" name="电平极性" offset="48" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="52" size="8" value="0xA0306300" />
+		<Field data_type="integer" input="combo_box" name="控制使能" offset="60" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000030 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="64" name="PPS输出8">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xA0307304" />
+		<Field data_type="integer" input="line_edit" name="脉宽值us" offset="24" size="4" value="1000" />
+		<Field data_type="integer" name="输出周期寄存器" offset="28" size="8" value="0xA0307308" />
+		<Field data_type="integer" input="line_edit" name="周期值us" offset="36" size="4" value="1000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="40" size="8" value="0xA030730C" />
+		<Field data_type="integer" input="combo_box" name="电平极性" offset="48" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="52" size="8" value="0xA0307300" />
+		<Field data_type="integer" input="combo_box" name="控制使能" offset="60" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000030 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="64" name="PPS输出9">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xA0308304" />
+		<Field data_type="integer" input="line_edit" name="脉宽值us" offset="24" size="4" value="1000" />
+		<Field data_type="integer" name="输出周期寄存器" offset="28" size="8" value="0xA0308308" />
+		<Field data_type="integer" input="line_edit" name="周期值us" offset="36" size="4" value="1000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="40" size="8" value="0xA030830C" />
+		<Field data_type="integer" input="combo_box" name="电平极性" offset="48" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="52" size="8" value="0xA0308300" />
+		<Field data_type="integer" input="combo_box" name="控制使能" offset="60" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000030 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="64" name="PPS输出10">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xA0309304" />
+		<Field data_type="integer" input="line_edit" name="脉宽值us" offset="24" size="4" value="1000" />
+		<Field data_type="integer" name="输出周期寄存器" offset="28" size="8" value="0xA0309308" />
+		<Field data_type="integer" input="line_edit" name="周期值us" offset="36" size="4" value="1000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="40" size="8" value="0xA030930C" />
+		<Field data_type="integer" input="combo_box" name="电平极性" offset="48" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="52" size="8" value="0xA0309300" />
+		<Field data_type="integer" input="combo_box" name="控制使能" offset="60" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000030 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="64" name="PPS输出11">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xA030A304" />
+		<Field data_type="integer" input="line_edit" name="脉宽值us" offset="24" size="4" value="1000" />
+		<Field data_type="integer" name="输出周期寄存器" offset="28" size="8" value="0xA030A308" />
+		<Field data_type="integer" input="line_edit" name="周期值us" offset="36" size="4" value="1000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="40" size="8" value="0xA030A30C" />
+		<Field data_type="integer" input="combo_box" name="电平极性" offset="48" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="52" size="8" value="0xA030A300" />
+		<Field data_type="integer" input="combo_box" name="控制使能" offset="60" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000030 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="64" name="PPS输出12">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xA030B304" />
+		<Field data_type="integer" input="line_edit" name="脉宽值us" offset="24" size="4" value="1000" />
+		<Field data_type="integer" name="输出周期寄存器" offset="28" size="8" value="0xA030B308" />
+		<Field data_type="integer" input="line_edit" name="周期值us" offset="36" size="4" value="1000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="40" size="8" value="0xA030B30C" />
+		<Field data_type="integer" input="combo_box" name="电平极性" offset="48" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="52" size="8" value="0xA030B300" />
+		<Field data_type="integer" input="combo_box" name="控制使能" offset="60" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000030 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="64" name="PPS输出13">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xA030C304" />
+		<Field data_type="integer" input="line_edit" name="脉宽值us" offset="24" size="4" value="1000" />
+		<Field data_type="integer" name="输出周期寄存器" offset="28" size="8" value="0xA030C308" />
+		<Field data_type="integer" input="line_edit" name="周期值us" offset="36" size="4" value="1000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="40" size="8" value="0xA030C30C" />
+		<Field data_type="integer" input="combo_box" name="电平极性" offset="48" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="52" size="8" value="0xA030C300" />
+		<Field data_type="integer" input="combo_box" name="控制使能" offset="60" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000030 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="64" name="PPS输出14">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xA030D304" />
+		<Field data_type="integer" input="line_edit" name="脉宽值us" offset="24" size="4" value="1000" />
+		<Field data_type="integer" name="输出周期寄存器" offset="28" size="8" value="0xA030D308" />
+		<Field data_type="integer" input="line_edit" name="周期值us" offset="36" size="4" value="1000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="40" size="8" value="0xA030D30C" />
+		<Field data_type="integer" input="combo_box" name="电平极性" offset="48" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="52" size="8" value="0xA030D300" />
+		<Field data_type="integer" input="combo_box" name="控制使能" offset="60" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000030 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="64" name="PPS输出15">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xA030E304" />
+		<Field data_type="integer" input="line_edit" name="脉宽值us" offset="24" size="4" value="1000" />
+		<Field data_type="integer" name="输出周期寄存器" offset="28" size="8" value="0xA030E308" />
+		<Field data_type="integer" input="line_edit" name="周期值us" offset="36" size="4" value="1000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="40" size="8" value="0xA030E30C" />
+		<Field data_type="integer" input="combo_box" name="电平极性" offset="48" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="52" size="8" value="0xA030E300" />
+		<Field data_type="integer" input="combo_box" name="控制使能" offset="60" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000030 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="64" name="PPS输出16">
+		<Field data_type="integer" name="脉冲宽度寄存器" offset="16" size="8" value="0xA030F304" />
+		<Field data_type="integer" input="line_edit" name="脉宽值us" offset="24" size="4" value="1000" />
+		<Field data_type="integer" name="输出周期寄存器" offset="28" size="8" value="0xA030F308" />
+		<Field data_type="integer" input="line_edit" name="周期值us" offset="36" size="4" value="1000000" />
+		<Field data_type="integer" name="电平极性寄存器" offset="40" size="8" value="0xA030F30C" />
+		<Field data_type="integer" input="combo_box" name="电平极性" offset="48" opt_text="正脉冲;负脉冲" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="控制使能寄存器" offset="52" size="8" value="0xA030F300" />
+		<Field data_type="integer" input="combo_box" name="控制使能" offset="60" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000c 0000FF00 00000000 00000000A0700700 00000000" fill_with="0" flags="0x00" max_size="28" name="RegWrite" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0700704" fill_with="0" flags="0x00" max_size="24" name="RegRead" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0700700" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读00" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0700704" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读01" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0700708" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读02" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A070070C" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读03" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0700710" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读04" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0700714" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读05" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0700718" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读06" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A070071C" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读07" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0700720" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读08" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0700724" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读09" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0700728" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读10" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A070072C" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读11" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0700730" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读12" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0700734" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读13" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0700738" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读14" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A070073C" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读15" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0701700" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读16" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0701704" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读17" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0701708" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读18" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A070170C" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读19" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0701710" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读20" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0701714" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读21" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0701718" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读22" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A070171C" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读23" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0701720" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读24" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0701724" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读25" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0701728" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读26" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A070172C" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读27" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0701730" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读28" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0701734" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读29" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A0701738" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读30" />
+	<Fields content="03ccf0ff 00000008 0000FF01 00000000 00000000A070173C" fill_with="0" flags="0x00" max_size="24" name="AD寄存器读31" />
+	<Group name="ad_reg_read">
+		<Fields name="AD寄存器读00" />
+		<Fields name="AD寄存器读01" />
+		<Fields name="AD寄存器读02" />
+		<Fields name="AD寄存器读03" />
+		<Fields name="AD寄存器读04" />
+		<Fields name="AD寄存器读05" />
+		<Fields name="AD寄存器读06" />
+		<Fields name="AD寄存器读07" />
+		<Fields name="AD寄存器读08" />
+		<Fields name="AD寄存器读09" />
+		<Fields name="AD寄存器读10" />
+		<Fields name="AD寄存器读11" />
+		<Fields name="AD寄存器读12" />
+		<Fields name="AD寄存器读13" />
+		<Fields name="AD寄存器读14" />
+		<Fields name="AD寄存器读15" />
+		<Fields name="AD寄存器读16" />
+		<Fields name="AD寄存器读17" />
+		<Fields name="AD寄存器读18" />
+		<Fields name="AD寄存器读19" />
+		<Fields name="AD寄存器读20" />
+		<Fields name="AD寄存器读21" />
+		<Fields name="AD寄存器读22" />
+		<Fields name="AD寄存器读23" />
+		<Fields name="AD寄存器读24" />
+		<Fields name="AD寄存器读25" />
+		<Fields name="AD寄存器读26" />
+		<Fields name="AD寄存器读27" />
+		<Fields name="AD寄存器读28" />
+		<Fields name="AD寄存器读29" />
+		<Fields name="AD寄存器读30" />
+		<Fields name="AD寄存器读31" />
+	</Group>
+	<Fields content="03ccf0ff 00000180 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="400" name="异步422_发送第0-15通道配置">
+		<Field data_type="integer" name="通道0波特率寄存器" offset="16" size="8" value="0xa0a00a04" />
+		<Field data_type="integer" input="line_edit" name="通道0波特率值(bps)" offset="24" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道0校验选择寄存器" offset="28" size="8" value="0xa0a00a00" />
+		<Field data_type="integer" input="combo_box" name="通道0校验选择" offset="36" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道1波特率寄存器" offset="40" size="8" value="0xa0a01a04" />
+		<Field data_type="integer" input="line_edit" name="通道1波特率值(bps)" offset="48" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道1校验选择寄存器" offset="52" size="8" value="0xa0a01a00" />
+		<Field data_type="integer" input="combo_box" name="通道1校验选择" offset="60" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道2波特率寄存器" offset="64" size="8" value="0xa0a02a04" />
+		<Field data_type="integer" input="line_edit" name="通道2波特率值(bps)" offset="72" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道2校验选择寄存器" offset="76" size="8" value="0xa0a02a00" />
+		<Field data_type="integer" input="combo_box" name="通道2校验选择" offset="84" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道3波特率寄存器" offset="88" size="8" value="0xa0a03a04" />
+		<Field data_type="integer" input="line_edit" name="通道3波特率值(bps)" offset="96" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道3校验选择寄存器" offset="100" size="8" value="0xa0a03a00" />
+		<Field data_type="integer" input="combo_box" name="通道3校验选择" offset="108" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道4波特率寄存器" offset="112" size="8" value="0xa0a04a04" />
+		<Field data_type="integer" input="line_edit" name="通道4波特率值(bps)" offset="120" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道4校验选择寄存器" offset="124" size="8" value="0xa0a04a00" />
+		<Field data_type="integer" input="combo_box" name="通道4校验选择" offset="132" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道5波特率寄存器" offset="136" size="8" value="0xa0a05a04" />
+		<Field data_type="integer" input="line_edit" name="通道5波特率值(bps)" offset="144" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道5校验选择寄存器" offset="148" size="8" value="0xa0a05a00" />
+		<Field data_type="integer" input="combo_box" name="通道5校验选择" offset="156" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道6波特率寄存器" offset="160" size="8" value="0xa0a06a04" />
+		<Field data_type="integer" input="line_edit" name="通道6波特率值(bps)" offset="168" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道6校验选择寄存器" offset="172" size="8" value="0xa0a06a00" />
+		<Field data_type="integer" input="combo_box" name="通道6校验选择" offset="180" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道7波特率寄存器" offset="184" size="8" value="0xa0a07a04" />
+		<Field data_type="integer" input="line_edit" name="通道7波特率值(bps)" offset="192" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道7校验选择寄存器" offset="196" size="8" value="0xa0a07a00" />
+		<Field data_type="integer" input="combo_box" name="通道7校验选择" offset="204" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道8波特率寄存器" offset="208" size="8" value="0xa0a08a04" />
+		<Field data_type="integer" input="line_edit" name="通道8波特率值(bps)" offset="216" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道8校验选择寄存器" offset="220" size="8" value="0xa0a08a00" />
+		<Field data_type="integer" input="combo_box" name="通道8校验选择" offset="228" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道9波特率寄存器" offset="232" size="8" value="0xa0a09a04" />
+		<Field data_type="integer" input="line_edit" name="通道9波特率值(bps)" offset="240" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道9校验选择寄存器" offset="244" size="8" value="0xa0a09a00" />
+		<Field data_type="integer" input="combo_box" name="通道9校验选择" offset="252" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道10波特率寄存器" offset="256" size="8" value="0xa0a0aa04" />
+		<Field data_type="integer" input="line_edit" name="通道10波特率值(bps)" offset="264" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道10校验选择寄存器" offset="268" size="8" value="0xa0a0aa00" />
+		<Field data_type="integer" input="combo_box" name="通道10校验选择" offset="276" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道11波特率寄存器" offset="280" size="8" value="0xa0a0ba04" />
+		<Field data_type="integer" input="line_edit" name="通道11波特率值(bps)" offset="288" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道11校验选择寄存器" offset="292" size="8" value="0xa0a0ba00" />
+		<Field data_type="integer" input="combo_box" name="通道11校验选择" offset="300" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道12波特率寄存器" offset="304" size="8" value="0xa0a0ca04" />
+		<Field data_type="integer" input="line_edit" name="通道12波特率值(bps)" offset="312" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道12校验选择寄存器" offset="316" size="8" value="0xa0a0ca00" />
+		<Field data_type="integer" input="combo_box" name="通道12校验选择" offset="324" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道13波特率寄存器" offset="328" size="8" value="0xa0a0da04" />
+		<Field data_type="integer" input="line_edit" name="通道13波特率值(bps)" offset="336" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道13校验选择寄存器" offset="340" size="8" value="0xa0a0da00" />
+		<Field data_type="integer" input="combo_box" name="通道13校验选择" offset="348" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道14波特率寄存器" offset="352" size="8" value="0xa0a0ea04" />
+		<Field data_type="integer" input="line_edit" name="通道14波特率值(bps)" offset="360" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道14校验选择寄存器" offset="364" size="8" value="0xa0a0ea00" />
+		<Field data_type="integer" input="combo_box" name="通道14校验选择" offset="372" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道15波特率寄存器" offset="376" size="8" value="0xa0a0fa04" />
+		<Field data_type="integer" input="line_edit" name="通道15波特率值(bps)" offset="384" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道15校验选择寄存器" offset="388" size="8" value="0xa0a0fa00" />
+		<Field data_type="integer" input="combo_box" name="通道15校验选择" offset="396" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000180 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="400" name="异步422_接收第0-15通道配置">
+		<Field data_type="integer" name="通道0波特率寄存器" offset="16" size="8" value="0xa0a00a14" />
+		<Field data_type="integer" input="line_edit" name="通道0波特率值(bps)" offset="24" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道0校验选择寄存器" offset="28" size="8" value="0xa0a00a10" />
+		<Field data_type="integer" input="combo_box" name="通道0校验选择" offset="36" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道1波特率寄存器" offset="40" size="8" value="0xa0a01a14" />
+		<Field data_type="integer" input="line_edit" name="通道1波特率值(bps)" offset="48" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道1校验选择寄存器" offset="52" size="8" value="0xa0a01a10" />
+		<Field data_type="integer" input="combo_box" name="通道1校验选择" offset="60" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道2波特率寄存器" offset="64" size="8" value="0xa0a02a14" />
+		<Field data_type="integer" input="line_edit" name="通道2波特率值(bps)" offset="72" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道2校验选择寄存器" offset="76" size="8" value="0xa0a02a10" />
+		<Field data_type="integer" input="combo_box" name="通道2校验选择" offset="84" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道3波特率寄存器" offset="88" size="8" value="0xa0a03a14" />
+		<Field data_type="integer" input="line_edit" name="通道3波特率值(bps)" offset="96" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道3校验选择寄存器" offset="100" size="8" value="0xa0a03a10" />
+		<Field data_type="integer" input="combo_box" name="通道3校验选择" offset="108" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道4波特率寄存器" offset="112" size="8" value="0xa0a04a14" />
+		<Field data_type="integer" input="line_edit" name="通道4波特率值(bps)" offset="120" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道4校验选择寄存器" offset="124" size="8" value="0xa0a04a10" />
+		<Field data_type="integer" input="combo_box" name="通道4校验选择" offset="132" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道5波特率寄存器" offset="136" size="8" value="0xa0a05a14" />
+		<Field data_type="integer" input="line_edit" name="通道5波特率值(bps)" offset="144" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道5校验选择寄存器" offset="148" size="8" value="0xa0a05a10" />
+		<Field data_type="integer" input="combo_box" name="通道5校验选择" offset="156" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道6波特率寄存器" offset="160" size="8" value="0xa0a06a14" />
+		<Field data_type="integer" input="line_edit" name="通道6波特率值(bps)" offset="168" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道6校验选择寄存器" offset="172" size="8" value="0xa0a06a10" />
+		<Field data_type="integer" input="combo_box" name="通道6校验选择" offset="180" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道7波特率寄存器" offset="184" size="8" value="0xa0a07a14" />
+		<Field data_type="integer" input="line_edit" name="通道7波特率值(bps)" offset="192" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道7校验选择寄存器" offset="196" size="8" value="0xa0a07a10" />
+		<Field data_type="integer" input="combo_box" name="通道7校验选择" offset="204" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道8波特率寄存器" offset="208" size="8" value="0xa0a08a14" />
+		<Field data_type="integer" input="line_edit" name="通道8波特率值(bps)" offset="216" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道8校验选择寄存器" offset="220" size="8" value="0xa0a08a10" />
+		<Field data_type="integer" input="combo_box" name="通道8校验选择" offset="228" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道9波特率寄存器" offset="232" size="8" value="0xa0a09a14" />
+		<Field data_type="integer" input="line_edit" name="通道9波特率值(bps)" offset="240" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道9校验选择寄存器" offset="244" size="8" value="0xa0a09a10" />
+		<Field data_type="integer" input="combo_box" name="通道9校验选择" offset="252" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道10波特率寄存器" offset="256" size="8" value="0xa0a0aa14" />
+		<Field data_type="integer" input="line_edit" name="通道10波特率值(bps)" offset="264" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道10校验选择寄存器" offset="268" size="8" value="0xa0a0aa10" />
+		<Field data_type="integer" input="combo_box" name="通道10校验选择" offset="276" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道11波特率寄存器" offset="280" size="8" value="0xa0a0ba14" />
+		<Field data_type="integer" input="line_edit" name="通道11波特率值(bps)" offset="288" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道11校验选择寄存器" offset="292" size="8" value="0xa0a0ba10" />
+		<Field data_type="integer" input="combo_box" name="通道11校验选择" offset="300" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道12波特率寄存器" offset="304" size="8" value="0xa0a0ca14" />
+		<Field data_type="integer" input="line_edit" name="通道12波特率值(bps)" offset="312" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道12校验选择寄存器" offset="316" size="8" value="0xa0a0ca10" />
+		<Field data_type="integer" input="combo_box" name="通道12校验选择" offset="324" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道13波特率寄存器" offset="328" size="8" value="0xa0a0da14" />
+		<Field data_type="integer" input="line_edit" name="通道13波特率值(bps)" offset="336" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道13校验选择寄存器" offset="340" size="8" value="0xa0a0da10" />
+		<Field data_type="integer" input="combo_box" name="通道13校验选择" offset="348" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道14波特率寄存器" offset="352" size="8" value="0xa0a0ea14" />
+		<Field data_type="integer" input="line_edit" name="通道14波特率值(bps)" offset="360" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道14校验选择寄存器" offset="364" size="8" value="0xa0a0ea10" />
+		<Field data_type="integer" input="combo_box" name="通道14校验选择" offset="372" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="通道15波特率寄存器" offset="376" size="8" value="0xa0a0fa14" />
+		<Field data_type="integer" input="line_edit" name="通道15波特率值(bps)" offset="384" size="4" tips="0x364:115200bps; 0x6d: 921600bps" value="0x364" />
+		<Field data_type="integer" name="通道15校验选择寄存器" offset="388" size="8" value="0xa0a0fa10" />
+		<Field data_type="integer" input="combo_box" name="通道15校验选择" offset="396" opt_text="偶校验;奇校验;无校验" opt_value="0x2;0x1;0x0" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 00000090 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="160" name="同步422_发送第0通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0100180" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0100180" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数1寄存器" offset="40" size="8" value="0xA0100104" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数1值" offset="48" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数2寄存器" offset="52" size="8" value="0xA0100140" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数2值" offset="60" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="64" size="8" value="0xA0100108" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="72" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="76" size="8" value="0xA0100114" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="84" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="88" size="8" value="0xA0100118" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="96" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="100" size="8" value="0xA010011C" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="108" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="正程寄存器" offset="112" size="8" value="0xA0100120" />
+		<Field data_type="integer" input="line_edit" name="正程" offset="120" size="4" value="1024" />
+		<Field data_type="integer" name="逆程寄存器" offset="124" size="8" value="0xA0100124" />
+		<Field data_type="integer" input="line_edit" name="逆程" offset="132" size="4" value="1024" />
+		<Field data_type="integer" name="阈值寄存器" offset="136" size="8" value="0xA0100128" />
+		<Field data_type="integer" input="line_edit" name="阈值" offset="144" size="4" value="1024" />
+		<Field data_type="integer" name="接口使能寄存器" offset="148" size="8" value="0xA0100100" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="156" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 00000090 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="160" name="同步422_发送第1通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0101180" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0101180" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数1寄存器" offset="40" size="8" value="0xA0101104" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数1值" offset="48" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数2寄存器" offset="52" size="8" value="0xA0101140" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数2值" offset="60" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="64" size="8" value="0xA0101108" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="72" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="76" size="8" value="0xA0101114" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="84" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="88" size="8" value="0xA0101118" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="96" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="100" size="8" value="0xA010111C" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="108" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="正程寄存器" offset="112" size="8" value="0xA0101120" />
+		<Field data_type="integer" input="line_edit" name="正程" offset="120" size="4" value="1024" />
+		<Field data_type="integer" name="逆程寄存器" offset="124" size="8" value="0xA0101124" />
+		<Field data_type="integer" input="line_edit" name="逆程" offset="132" size="4" value="1024" />
+		<Field data_type="integer" name="阈值寄存器" offset="136" size="8" value="0xA0101128" />
+		<Field data_type="integer" input="line_edit" name="阈值" offset="144" size="4" value="1024" />
+		<Field data_type="integer" name="接口使能寄存器" offset="148" size="8" value="0xA0101100" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="156" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 00000090 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="160" name="同步422_发送第2通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0102180" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0102180" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数1寄存器" offset="40" size="8" value="0xA0102104" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数1值" offset="48" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数2寄存器" offset="52" size="8" value="0xA0102140" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数2值" offset="60" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="64" size="8" value="0xA0102108" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="72" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="76" size="8" value="0xA0102114" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="84" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="88" size="8" value="0xA0102118" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="96" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="100" size="8" value="0xA010211C" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="108" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="正程寄存器" offset="112" size="8" value="0xA0102120" />
+		<Field data_type="integer" input="line_edit" name="正程" offset="120" size="4" value="1024" />
+		<Field data_type="integer" name="逆程寄存器" offset="124" size="8" value="0xA0102124" />
+		<Field data_type="integer" input="line_edit" name="逆程" offset="132" size="4" value="1024" />
+		<Field data_type="integer" name="阈值寄存器" offset="136" size="8" value="0xA0102128" />
+		<Field data_type="integer" input="line_edit" name="阈值" offset="144" size="4" value="1024" />
+		<Field data_type="integer" name="接口使能寄存器" offset="148" size="8" value="0xA0102100" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="156" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 00000090 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="160" name="同步422_发送第3通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0103180" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0103180" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数1寄存器" offset="40" size="8" value="0xA0103104" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数1值" offset="48" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数2寄存器" offset="52" size="8" value="0xA0103140" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数2值" offset="60" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="64" size="8" value="0xA0103108" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="72" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="76" size="8" value="0xA0103114" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="84" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="88" size="8" value="0xA0103118" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="96" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="100" size="8" value="0xA010311C" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="108" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="正程寄存器" offset="112" size="8" value="0xA0103120" />
+		<Field data_type="integer" input="line_edit" name="正程" offset="120" size="4" value="1024" />
+		<Field data_type="integer" name="逆程寄存器" offset="124" size="8" value="0xA0103124" />
+		<Field data_type="integer" input="line_edit" name="逆程" offset="132" size="4" value="1024" />
+		<Field data_type="integer" name="阈值寄存器" offset="136" size="8" value="0xA0103128" />
+		<Field data_type="integer" input="line_edit" name="阈值" offset="144" size="4" value="1024" />
+		<Field data_type="integer" name="接口使能寄存器" offset="148" size="8" value="0xA0103100" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="156" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 00000090 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="160" name="同步422_发送第4通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0104180" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0104180" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数1寄存器" offset="40" size="8" value="0xA0104104" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数1值" offset="48" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数2寄存器" offset="52" size="8" value="0xA0104140" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数2值" offset="60" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="64" size="8" value="0xA0104108" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="72" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="76" size="8" value="0xA0104114" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="84" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="88" size="8" value="0xA0104118" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="96" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="100" size="8" value="0xA010411C" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="108" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="正程寄存器" offset="112" size="8" value="0xA0104120" />
+		<Field data_type="integer" input="line_edit" name="正程" offset="120" size="4" value="1024" />
+		<Field data_type="integer" name="逆程寄存器" offset="124" size="8" value="0xA0104124" />
+		<Field data_type="integer" input="line_edit" name="逆程" offset="132" size="4" value="1024" />
+		<Field data_type="integer" name="阈值寄存器" offset="136" size="8" value="0xA0104128" />
+		<Field data_type="integer" input="line_edit" name="阈值" offset="144" size="4" value="1024" />
+		<Field data_type="integer" name="接口使能寄存器" offset="148" size="8" value="0xA0104100" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="156" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 00000090 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="160" name="同步422_发送第5通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0105180" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0105180" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数1寄存器" offset="40" size="8" value="0xA0105104" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数1值" offset="48" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数2寄存器" offset="52" size="8" value="0xA0105140" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数2值" offset="60" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="64" size="8" value="0xA0105108" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="72" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="76" size="8" value="0xA0105114" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="84" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="88" size="8" value="0xA0105118" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="96" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="100" size="8" value="0xA010511C" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="108" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="正程寄存器" offset="112" size="8" value="0xA0105120" />
+		<Field data_type="integer" input="line_edit" name="正程" offset="120" size="4" value="1024" />
+		<Field data_type="integer" name="逆程寄存器" offset="124" size="8" value="0xA0105124" />
+		<Field data_type="integer" input="line_edit" name="逆程" offset="132" size="4" value="1024" />
+		<Field data_type="integer" name="阈值寄存器" offset="136" size="8" value="0xA0105128" />
+		<Field data_type="integer" input="line_edit" name="阈值" offset="144" size="4" value="1024" />
+		<Field data_type="integer" name="接口使能寄存器" offset="148" size="8" value="0xA0105100" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="156" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 00000090 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="160" name="同步422_发送第6通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0106180" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="0" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0106180" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数1寄存器" offset="40" size="8" value="0xA0106104" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数1值" offset="48" size="4" value="50" />
+		<Field data_type="integer" name="时钟频率参数2寄存器" offset="52" size="8" value="0xA0106140" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数2值" offset="60" size="4" value="50" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="64" size="8" value="0xA0106108" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="72" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="2" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="76" size="8" value="0xA0106114" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="84" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="88" size="8" value="0xA0106118" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="96" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="100" size="8" value="0xA010611C" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="108" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="正程寄存器" offset="112" size="8" value="0xA0106120" />
+		<Field data_type="integer" input="line_edit" name="正程" offset="120" size="4" value="1024" />
+		<Field data_type="integer" name="逆程寄存器" offset="124" size="8" value="0xA0106124" />
+		<Field data_type="integer" input="line_edit" name="逆程" offset="132" size="4" value="1024" />
+		<Field data_type="integer" name="阈值寄存器" offset="136" size="8" value="0xA0106128" />
+		<Field data_type="integer" input="line_edit" name="阈值" offset="144" size="4" value="8192" />
+		<Field data_type="integer" name="接口使能寄存器" offset="148" size="8" value="0xA0106100" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="156" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 00000090 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="160" name="同步422_发送第7通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0107180" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="0" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0107180" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数1寄存器" offset="40" size="8" value="0xA0107104" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数1值" offset="48" size="4" value="6" />
+		<Field data_type="integer" name="时钟频率参数2寄存器" offset="52" size="8" value="0xA0107140" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数2值" offset="60" size="4" value="6" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="64" size="8" value="0xA0107108" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="72" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="76" size="8" value="0xA0107114" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="84" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="88" size="8" value="0xA0107118" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="96" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="100" size="8" value="0xA010711C" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="108" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="正程寄存器" offset="112" size="8" value="0xA0107120" />
+		<Field data_type="integer" input="line_edit" name="正程" offset="120" size="4" value="1024" />
+		<Field data_type="integer" name="逆程寄存器" offset="124" size="8" value="0xA0107124" />
+		<Field data_type="integer" input="line_edit" name="逆程" offset="132" size="4" value="1024" />
+		<Field data_type="integer" name="阈值寄存器" offset="136" size="8" value="0xA0107128" />
+		<Field data_type="integer" input="line_edit" name="阈值" offset="144" size="4" value="8192" />
+		<Field data_type="integer" name="接口使能寄存器" offset="148" size="8" value="0xA0107100" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="156" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 00000090 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="160" name="同步422_发送第8通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0108180" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="0" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0108180" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数1寄存器" offset="40" size="8" value="0xA0108104" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数1值" offset="48" size="4" value="50" />
+		<Field data_type="integer" name="时钟频率参数2寄存器" offset="52" size="8" value="0xA0108140" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数2值" offset="60" size="4" value="50" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="64" size="8" value="0xA0108108" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="72" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="76" size="8" value="0xA0108114" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="84" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="88" size="8" value="0xA0108118" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="96" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="100" size="8" value="0xA010811C" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="108" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="正程寄存器" offset="112" size="8" value="0xA0108120" />
+		<Field data_type="integer" input="line_edit" name="正程" offset="120" size="4" value="1024" />
+		<Field data_type="integer" name="逆程寄存器" offset="124" size="8" value="0xA0108124" />
+		<Field data_type="integer" input="line_edit" name="逆程" offset="132" size="4" value="1024" />
+		<Field data_type="integer" name="阈值寄存器" offset="136" size="8" value="0xA0108128" />
+		<Field data_type="integer" input="line_edit" name="阈值" offset="144" size="4" value="8192" />
+		<Field data_type="integer" name="接口使能寄存器" offset="148" size="8" value="0xA0108100" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="156" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 00000090 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="160" name="同步422_发送第9通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0109180" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="0" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0109180" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数1寄存器" offset="40" size="8" value="0xA0109104" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数1值" offset="48" size="4" value="6" />
+		<Field data_type="integer" name="时钟频率参数2寄存器" offset="52" size="8" value="0xA0109140" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数2值" offset="60" size="4" value="6" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="64" size="8" value="0xA0109108" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="72" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="76" size="8" value="0xA0109114" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="84" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="88" size="8" value="0xA0109118" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="96" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="100" size="8" value="0xA010911C" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="108" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="正程寄存器" offset="112" size="8" value="0xA0109120" />
+		<Field data_type="integer" input="line_edit" name="正程" offset="120" size="4" value="1024" />
+		<Field data_type="integer" name="逆程寄存器" offset="124" size="8" value="0xA0109124" />
+		<Field data_type="integer" input="line_edit" name="逆程" offset="132" size="4" value="1024" />
+		<Field data_type="integer" name="阈值寄存器" offset="136" size="8" value="0xA0109128" />
+		<Field data_type="integer" input="line_edit" name="阈值" offset="144" size="4" value="8192" />
+		<Field data_type="integer" name="接口使能寄存器" offset="148" size="8" value="0xA0109100" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="156" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 00000090 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="160" name="同步422_发送第10通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA010A180" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="0" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA010A180" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数1寄存器" offset="40" size="8" value="0xA010A104" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数1值" offset="48" size="4" value="50" />
+		<Field data_type="integer" name="时钟频率参数2寄存器" offset="52" size="8" value="0xA010A140" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数2值" offset="60" size="4" value="50" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="64" size="8" value="0xA010A108" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="72" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="76" size="8" value="0xA010A114" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="84" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="88" size="8" value="0xA010A118" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="96" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="100" size="8" value="0xA010A11C" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="108" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="正程寄存器" offset="112" size="8" value="0xA010A120" />
+		<Field data_type="integer" input="line_edit" name="正程" offset="120" size="4" value="1024" />
+		<Field data_type="integer" name="逆程寄存器" offset="124" size="8" value="0xA010A124" />
+		<Field data_type="integer" input="line_edit" name="逆程" offset="132" size="4" value="1024" />
+		<Field data_type="integer" name="阈值寄存器" offset="136" size="8" value="0xA010A128" />
+		<Field data_type="integer" input="line_edit" name="阈值" offset="144" size="4" value="8192" />
+		<Field data_type="integer" name="接口使能寄存器" offset="148" size="8" value="0xA010A100" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="156" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 00000090 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="160" name="同步422_发送第11通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA010B180" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="0" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA010B180" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数1寄存器" offset="40" size="8" value="0xA010B104" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数1值" offset="48" size="4" value="6" />
+		<Field data_type="integer" name="时钟频率参数2寄存器" offset="52" size="8" value="0xA010B140" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数2值" offset="60" size="4" value="6" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="64" size="8" value="0xA010B108" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="72" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="76" size="8" value="0xA010B114" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="84" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="88" size="8" value="0xA010B118" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="96" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="100" size="8" value="0xA010B11C" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="108" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="正程寄存器" offset="112" size="8" value="0xA010B120" />
+		<Field data_type="integer" input="line_edit" name="正程" offset="120" size="4" value="1024" />
+		<Field data_type="integer" name="逆程寄存器" offset="124" size="8" value="0xA010B124" />
+		<Field data_type="integer" input="line_edit" name="逆程" offset="132" size="4" value="1024" />
+		<Field data_type="integer" name="阈值寄存器" offset="136" size="8" value="0xA010B128" />
+		<Field data_type="integer" input="line_edit" name="阈值" offset="144" size="4" value="8192" />
+		<Field data_type="integer" name="接口使能寄存器" offset="148" size="8" value="0xA010B100" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="156" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 00000090 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="160" name="同步422_发送第12通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA010C180" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="0" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA010C180" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数1寄存器" offset="40" size="8" value="0xA010C104" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数1值" offset="48" size="4" value="50" />
+		<Field data_type="integer" name="时钟频率参数2寄存器" offset="52" size="8" value="0xA010C140" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数2值" offset="60" size="4" value="50" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="64" size="8" value="0xA010C108" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="72" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="76" size="8" value="0xA010C114" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="84" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="88" size="8" value="0xA010C118" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="96" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="100" size="8" value="0xA010C11C" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="108" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="正程寄存器" offset="112" size="8" value="0xA010C120" />
+		<Field data_type="integer" input="line_edit" name="正程" offset="120" size="4" value="1024" />
+		<Field data_type="integer" name="逆程寄存器" offset="124" size="8" value="0xA010C124" />
+		<Field data_type="integer" input="line_edit" name="逆程" offset="132" size="4" value="1024" />
+		<Field data_type="integer" name="阈值寄存器" offset="136" size="8" value="0xA010C128" />
+		<Field data_type="integer" input="line_edit" name="阈值" offset="144" size="4" value="8192" />
+		<Field data_type="integer" name="接口使能寄存器" offset="148" size="8" value="0xA010C100" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="156" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 00000090 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="160" name="同步422_发送第13通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA010D180" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="0" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA010D180" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数1寄存器" offset="40" size="8" value="0xA010D104" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数1值" offset="48" size="4" value="6" />
+		<Field data_type="integer" name="时钟频率参数2寄存器" offset="52" size="8" value="0xA010D140" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数2值" offset="60" size="4" value="6" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="64" size="8" value="0xA010D108" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="72" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="76" size="8" value="0xA010D114" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="84" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="88" size="8" value="0xA010D118" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="96" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="100" size="8" value="0xA010D11C" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="108" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="正程寄存器" offset="112" size="8" value="0xA010D120" />
+		<Field data_type="integer" input="line_edit" name="正程" offset="120" size="4" value="1024" />
+		<Field data_type="integer" name="逆程寄存器" offset="124" size="8" value="0xA010D124" />
+		<Field data_type="integer" input="line_edit" name="逆程" offset="132" size="4" value="1024" />
+		<Field data_type="integer" name="阈值寄存器" offset="136" size="8" value="0xA010D128" />
+		<Field data_type="integer" input="line_edit" name="阈值" offset="144" size="4" value="8192" />
+		<Field data_type="integer" name="接口使能寄存器" offset="148" size="8" value="0xA010D100" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="156" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 00000090 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="160" name="同步422_发送第14通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA010E180" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="0" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA010E180" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数1寄存器" offset="40" size="8" value="0xA010E104" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数1值" offset="48" size="4" value="50" />
+		<Field data_type="integer" name="时钟频率参数2寄存器" offset="52" size="8" value="0xA010E140" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数2值" offset="60" size="4" value="50" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="64" size="8" value="0xA010E108" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="72" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="76" size="8" value="0xA010E114" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="84" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="88" size="8" value="0xA010E118" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="96" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="100" size="8" value="0xA010E11C" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="108" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="正程寄存器" offset="112" size="8" value="0xA010E120" />
+		<Field data_type="integer" input="line_edit" name="正程" offset="120" size="4" value="1024" />
+		<Field data_type="integer" name="逆程寄存器" offset="124" size="8" value="0xA010E124" />
+		<Field data_type="integer" input="line_edit" name="逆程" offset="132" size="4" value="1024" />
+		<Field data_type="integer" name="阈值寄存器" offset="136" size="8" value="0xA010E128" />
+		<Field data_type="integer" input="line_edit" name="阈值" offset="144" size="4" value="8192" />
+		<Field data_type="integer" name="接口使能寄存器" offset="148" size="8" value="0xA010E100" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="156" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 00000090 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="160" name="同步422_发送第15通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA010F180" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="0" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA010F180" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="时钟频率参数1寄存器" offset="40" size="8" value="0xA010F104" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数1值" offset="48" size="4" value="6" />
+		<Field data_type="integer" name="时钟频率参数2寄存器" offset="52" size="8" value="0xA010F140" />
+		<Field data_type="integer" input="line_edit" name="时钟频率参数2值" offset="60" size="4" value="6" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="64" size="8" value="0xA010F108" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="72" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="76" size="8" value="0xA010F114" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="84" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="88" size="8" value="0xA010F118" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="96" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="100" size="8" value="0xA010F11C" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="108" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="正程寄存器" offset="112" size="8" value="0xA010F120" />
+		<Field data_type="integer" input="line_edit" name="正程" offset="120" size="4" value="1024" />
+		<Field data_type="integer" name="逆程寄存器" offset="124" size="8" value="0xA010F124" />
+		<Field data_type="integer" input="line_edit" name="逆程" offset="132" size="4" value="1024" />
+		<Field data_type="integer" name="阈值寄存器" offset="136" size="8" value="0xA010F128" />
+		<Field data_type="integer" input="line_edit" name="阈值" offset="144" size="4" value="8192" />
+		<Field data_type="integer" name="接口使能寄存器" offset="148" size="8" value="0xA010F100" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="156" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 000000A8 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="184" name="同步422_接收第0通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0200280" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0200280" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="40" size="8" value="0xa0200208" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="48" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="52" size="8" value="0xa0200214" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="60" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="64" size="8" value="0xa0200218" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="72" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="76" size="8" value="0xa020021c" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="84" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接口同步时序寄存器" offset="88" size="8" value="0xa020022c" />
+		<Field data_type="integer" input="combo_box" name="接口同步时序" offset="96" opt_text="有门控;无门控" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接收定时上传参数寄存器" offset="100" size="8" value="0xa0200230" />
+		<Field data_type="integer" input="line_edit" name="接收定时上传参数" offset="108" size="4" value="0x0000FFFF" />
+		<Field data_type="integer" name="接收通道标识寄存器" offset="112" size="8" value="0xa0200234" />
+		<Field data_type="integer" input="line_edit" name="接收通道标识" offset="120" size="4" value="0" />
+		<Field data_type="integer" name="接收组帧帧长寄存器" offset="124" size="8" value="0xa0200238" />
+		<Field data_type="integer" input="line_edit" name="接收组帧帧长" offset="132" size="4" value="960" />
+		<Field data_type="integer" name="帧同步模式寄存器" offset="136" size="8" value="0xa020023C" />
+		<Field data_type="integer" input="combo_box" name="帧同步模式" offset="144" opt_text="32bit对齐全采集;同步一次数据头;每帧同步;全采集" opt_value="0x0;0x2;0x3;0x4" size="4" value="4" />
+		<Field data_type="integer" name="帧同步帧长寄存器" offset="148" size="8" value="0xa0200240" />
+		<Field data_type="integer" input="line_edit" name="帧同步帧长" offset="156" size="4" value="256" />
+		<Field data_type="integer" name="帧同步头寄存器" offset="160" size="8" value="0xa0200244" />
+		<Field data_type="integer" input="line_edit" name="帧同步头" offset="168" size="4" value="0xEB90EB90" />
+		<Field data_type="integer" name="接口使能寄存器" offset="172" size="8" value="0xA0200200" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="180" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 000000A8 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="184" name="同步422_接收第1通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0201280" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0201280" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="40" size="8" value="0xa0201208" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="48" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="52" size="8" value="0xa0201214" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="60" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="64" size="8" value="0xa0201218" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="72" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="76" size="8" value="0xa020121c" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="84" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接口同步时序寄存器" offset="88" size="8" value="0xa020122c" />
+		<Field data_type="integer" input="combo_box" name="接口同步时序" offset="96" opt_text="有门控;无门控" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接收定时上传参数寄存器" offset="100" size="8" value="0xa0201230" />
+		<Field data_type="integer" input="line_edit" name="接收定时上传参数" offset="108" size="4" value="0x0000FFFF" />
+		<Field data_type="integer" name="接收通道标识寄存器" offset="112" size="8" value="0xa0201234" />
+		<Field data_type="integer" input="line_edit" name="接收通道标识" offset="120" size="4" value="1" />
+		<Field data_type="integer" name="接收组帧帧长寄存器" offset="124" size="8" value="0xa0201238" />
+		<Field data_type="integer" input="line_edit" name="接收组帧帧长" offset="132" size="4" value="960" />
+		<Field data_type="integer" name="帧同步模式寄存器" offset="136" size="8" value="0xa020123C" />
+		<Field data_type="integer" input="combo_box" name="帧同步模式" offset="144" opt_text="32bit对齐全采集;同步一次数据头;每帧同步;全采集" opt_value="0x0;0x2;0x3;0x4" size="4" value="4" />
+		<Field data_type="integer" name="帧同步帧长寄存器" offset="148" size="8" value="0xa0201240" />
+		<Field data_type="integer" input="line_edit" name="帧同步帧长" offset="156" size="4" value="256" />
+		<Field data_type="integer" name="帧同步头寄存器" offset="160" size="8" value="0xa0201244" />
+		<Field data_type="integer" input="line_edit" name="帧同步头" offset="168" size="4" value="0xEB90EB90" />
+		<Field data_type="integer" name="接口使能寄存器" offset="172" size="8" value="0xA0201200" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="180" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 000000A8 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="184" name="同步422_接收第2通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0202280" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0202280" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="40" size="8" value="0xa0202208" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="48" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="52" size="8" value="0xa0202214" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="60" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="64" size="8" value="0xa0202218" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="72" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="76" size="8" value="0xa020221c" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="84" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接口同步时序寄存器" offset="88" size="8" value="0xa020222c" />
+		<Field data_type="integer" input="combo_box" name="接口同步时序" offset="96" opt_text="有门控;无门控" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接收定时上传参数寄存器" offset="100" size="8" value="0xa0202230" />
+		<Field data_type="integer" input="line_edit" name="接收定时上传参数" offset="108" size="4" value="0x0000FFFF" />
+		<Field data_type="integer" name="接收通道标识寄存器" offset="112" size="8" value="0xa0202234" />
+		<Field data_type="integer" input="line_edit" name="接收通道标识" offset="120" size="4" value="2" />
+		<Field data_type="integer" name="接收组帧帧长寄存器" offset="124" size="8" value="0xa0202238" />
+		<Field data_type="integer" input="line_edit" name="接收组帧帧长" offset="132" size="4" value="960" />
+		<Field data_type="integer" name="帧同步模式寄存器" offset="136" size="8" value="0xa020223C" />
+		<Field data_type="integer" input="combo_box" name="帧同步模式" offset="144" opt_text="32bit对齐全采集;同步一次数据头;每帧同步;全采集" opt_value="0x0;0x2;0x3;0x4" size="4" value="4" />
+		<Field data_type="integer" name="帧同步帧长寄存器" offset="148" size="8" value="0xa0202240" />
+		<Field data_type="integer" input="line_edit" name="帧同步帧长" offset="156" size="4" value="256" />
+		<Field data_type="integer" name="帧同步头寄存器" offset="160" size="8" value="0xa0202244" />
+		<Field data_type="integer" input="line_edit" name="帧同步头" offset="168" size="4" value="0xEB90EB90" />
+		<Field data_type="integer" name="接口使能寄存器" offset="172" size="8" value="0xA0202200" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="180" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 000000A8 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="184" name="同步422_接收第3通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0203280" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0203280" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="40" size="8" value="0xa0203208" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="48" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="52" size="8" value="0xa0203214" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="60" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="64" size="8" value="0xa0203218" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="72" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="76" size="8" value="0xa020321c" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="84" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接口同步时序寄存器" offset="88" size="8" value="0xa020322c" />
+		<Field data_type="integer" input="combo_box" name="接口同步时序" offset="96" opt_text="有门控;无门控" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接收定时上传参数寄存器" offset="100" size="8" value="0xa0203230" />
+		<Field data_type="integer" input="line_edit" name="接收定时上传参数" offset="108" size="4" value="0x0000FFFF" />
+		<Field data_type="integer" name="接收通道标识寄存器" offset="112" size="8" value="0xa0203234" />
+		<Field data_type="integer" input="line_edit" name="接收通道标识" offset="120" size="4" value="3" />
+		<Field data_type="integer" name="接收组帧帧长寄存器" offset="124" size="8" value="0xa0203238" />
+		<Field data_type="integer" input="line_edit" name="接收组帧帧长" offset="132" size="4" value="960" />
+		<Field data_type="integer" name="帧同步模式寄存器" offset="136" size="8" value="0xa020323C" />
+		<Field data_type="integer" input="combo_box" name="帧同步模式" offset="144" opt_text="32bit对齐全采集;同步一次数据头;每帧同步;全采集" opt_value="0x0;0x2;0x3;0x4" size="4" value="4" />
+		<Field data_type="integer" name="帧同步帧长寄存器" offset="148" size="8" value="0xa0203240" />
+		<Field data_type="integer" input="line_edit" name="帧同步帧长" offset="156" size="4" value="256" />
+		<Field data_type="integer" name="帧同步头寄存器" offset="160" size="8" value="0xa0203244" />
+		<Field data_type="integer" input="line_edit" name="帧同步头" offset="168" size="4" value="0xEB90EB90" />
+		<Field data_type="integer" name="接口使能寄存器" offset="172" size="8" value="0xA0203200" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="180" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 000000A8 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="184" name="同步422_接收第4通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0204280" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0204280" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="40" size="8" value="0xa0204208" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="48" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="52" size="8" value="0xa0204214" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="60" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="64" size="8" value="0xa0204218" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="72" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="76" size="8" value="0xa020421c" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="84" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接口同步时序寄存器" offset="88" size="8" value="0xa020422c" />
+		<Field data_type="integer" input="combo_box" name="接口同步时序" offset="96" opt_text="有门控;无门控" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接收定时上传参数寄存器" offset="100" size="8" value="0xa0204230" />
+		<Field data_type="integer" input="line_edit" name="接收定时上传参数" offset="108" size="4" value="0x0000FFFF" />
+		<Field data_type="integer" name="接收通道标识寄存器" offset="112" size="8" value="0xa0204234" />
+		<Field data_type="integer" input="line_edit" name="接收通道标识" offset="120" size="4" value="4" />
+		<Field data_type="integer" name="接收组帧帧长寄存器" offset="124" size="8" value="0xa0204238" />
+		<Field data_type="integer" input="line_edit" name="接收组帧帧长" offset="132" size="4" value="960" />
+		<Field data_type="integer" name="帧同步模式寄存器" offset="136" size="8" value="0xa020423C" />
+		<Field data_type="integer" input="combo_box" name="帧同步模式" offset="144" opt_text="32bit对齐全采集;同步一次数据头;每帧同步;全采集" opt_value="0x0;0x2;0x3;0x4" size="4" value="4" />
+		<Field data_type="integer" name="帧同步帧长寄存器" offset="148" size="8" value="0xa0204240" />
+		<Field data_type="integer" input="line_edit" name="帧同步帧长" offset="156" size="4" value="256" />
+		<Field data_type="integer" name="帧同步头寄存器" offset="160" size="8" value="0xa0204244" />
+		<Field data_type="integer" input="line_edit" name="帧同步头" offset="168" size="4" value="0xEB90EB90" />
+		<Field data_type="integer" name="接口使能寄存器" offset="172" size="8" value="0xA0204200" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="180" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 000000A8 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="184" name="同步422_接收第5通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0205280" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0205280" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="40" size="8" value="0xa0205208" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="48" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="52" size="8" value="0xa0205214" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="60" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="64" size="8" value="0xa0205218" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="72" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="76" size="8" value="0xa020521c" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="84" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接口同步时序寄存器" offset="88" size="8" value="0xa020522c" />
+		<Field data_type="integer" input="combo_box" name="接口同步时序" offset="96" opt_text="有门控;无门控" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接收定时上传参数寄存器" offset="100" size="8" value="0xa0205230" />
+		<Field data_type="integer" input="line_edit" name="接收定时上传参数" offset="108" size="4" value="0x0000FFFF" />
+		<Field data_type="integer" name="接收通道标识寄存器" offset="112" size="8" value="0xa0205234" />
+		<Field data_type="integer" input="line_edit" name="接收通道标识" offset="120" size="4" value="5" />
+		<Field data_type="integer" name="接收组帧帧长寄存器" offset="124" size="8" value="0xa0205238" />
+		<Field data_type="integer" input="line_edit" name="接收组帧帧长" offset="132" size="4" value="960" />
+		<Field data_type="integer" name="帧同步模式寄存器" offset="136" size="8" value="0xa020523C" />
+		<Field data_type="integer" input="combo_box" name="帧同步模式" offset="144" opt_text="32bit对齐全采集;同步一次数据头;每帧同步;全采集" opt_value="0x0;0x2;0x3;0x4" size="4" value="4" />
+		<Field data_type="integer" name="帧同步帧长寄存器" offset="148" size="8" value="0xa0205240" />
+		<Field data_type="integer" input="line_edit" name="帧同步帧长" offset="156" size="4" value="256" />
+		<Field data_type="integer" name="帧同步头寄存器" offset="160" size="8" value="0xa0205244" />
+		<Field data_type="integer" input="line_edit" name="帧同步头" offset="168" size="4" value="0xEB90EB90" />
+		<Field data_type="integer" name="接口使能寄存器" offset="172" size="8" value="0xA0205200" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="180" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 000000A8 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="184" name="同步422_接收第6通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0206280" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0206280" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="40" size="8" value="0xa0206208" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="48" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="2" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="52" size="8" value="0xa0206214" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="60" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="64" size="8" value="0xa0206218" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="72" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="76" size="8" value="0xa020621c" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="84" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接口同步时序寄存器" offset="88" size="8" value="0xa020622c" />
+		<Field data_type="integer" input="combo_box" name="接口同步时序" offset="96" opt_text="有门控;无门控" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接收定时上传参数寄存器" offset="100" size="8" value="0xa0206230" />
+		<Field data_type="integer" input="line_edit" name="接收定时上传参数" offset="108" size="4" value="0x0000FFFF" />
+		<Field data_type="integer" name="接收通道标识寄存器" offset="112" size="8" value="0xa0206234" />
+		<Field data_type="integer" input="line_edit" name="接收通道标识" offset="120" size="4" value="6" />
+		<Field data_type="integer" name="接收组帧帧长寄存器" offset="124" size="8" value="0xa0206238" />
+		<Field data_type="integer" input="line_edit" name="接收组帧帧长" offset="132" size="4" value="960" />
+		<Field data_type="integer" name="帧同步模式寄存器" offset="136" size="8" value="0xa020623C" />
+		<Field data_type="integer" input="combo_box" name="帧同步模式" offset="144" opt_text="32bit对齐全采集;同步一次数据头;每帧同步;全采集" opt_value="0x0;0x2;0x3;0x4" size="4" value="4" />
+		<Field data_type="integer" name="帧同步帧长寄存器" offset="148" size="8" value="0xa0206240" />
+		<Field data_type="integer" input="line_edit" name="帧同步帧长" offset="156" size="4" value="256" />
+		<Field data_type="integer" name="帧同步头寄存器" offset="160" size="8" value="0xa0206244" />
+		<Field data_type="integer" input="line_edit" name="帧同步头" offset="168" size="4" value="0xEB90EB90" />
+		<Field data_type="integer" name="接口使能寄存器" offset="172" size="8" value="0xA0206200" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="180" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 000000A8 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="184" name="同步422_接收第7通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0207280" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0207280" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="40" size="8" value="0xa0207208" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="48" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="52" size="8" value="0xa0207214" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="60" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="64" size="8" value="0xa0207218" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="72" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="76" size="8" value="0xa020721c" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="84" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接口同步时序寄存器" offset="88" size="8" value="0xa020722c" />
+		<Field data_type="integer" input="combo_box" name="接口同步时序" offset="96" opt_text="有门控;无门控" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="接收定时上传参数寄存器" offset="100" size="8" value="0xa0207230" />
+		<Field data_type="integer" input="line_edit" name="接收定时上传参数" offset="108" size="4" value="0x0000FFFF" />
+		<Field data_type="integer" name="接收通道标识寄存器" offset="112" size="8" value="0xa0207234" />
+		<Field data_type="integer" input="line_edit" name="接收通道标识" offset="120" size="4" value="7" />
+		<Field data_type="integer" name="接收组帧帧长寄存器" offset="124" size="8" value="0xa0207238" />
+		<Field data_type="integer" input="line_edit" name="接收组帧帧长" offset="132" size="4" value="960" />
+		<Field data_type="integer" name="帧同步模式寄存器" offset="136" size="8" value="0xa020723C" />
+		<Field data_type="integer" input="combo_box" name="帧同步模式" offset="144" opt_text="32bit对齐全采集;同步一次数据头;每帧同步;全采集" opt_value="0x0;0x2;0x3;0x4" size="4" value="4" />
+		<Field data_type="integer" name="帧同步帧长寄存器" offset="148" size="8" value="0xa0207240" />
+		<Field data_type="integer" input="line_edit" name="帧同步帧长" offset="156" size="4" value="256" />
+		<Field data_type="integer" name="帧同步头寄存器" offset="160" size="8" value="0xa0207244" />
+		<Field data_type="integer" input="line_edit" name="帧同步头" offset="168" size="4" value="0xEB90EB90" />
+		<Field data_type="integer" name="接口使能寄存器" offset="172" size="8" value="0xA0207200" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="180" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 000000A8 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="184" name="同步422_接收第8通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0208280" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0208280" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="40" size="8" value="0xa0208208" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="48" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="52" size="8" value="0xa0208214" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="60" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="64" size="8" value="0xa0208218" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="72" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="76" size="8" value="0xa020821c" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="84" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接口同步时序寄存器" offset="88" size="8" value="0xa020822c" />
+		<Field data_type="integer" input="combo_box" name="接口同步时序" offset="96" opt_text="有门控;无门控" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="接收定时上传参数寄存器" offset="100" size="8" value="0xa0208230" />
+		<Field data_type="integer" input="line_edit" name="接收定时上传参数" offset="108" size="4" value="0x0000FFFF" />
+		<Field data_type="integer" name="接收通道标识寄存器" offset="112" size="8" value="0xa0208234" />
+		<Field data_type="integer" input="line_edit" name="接收通道标识" offset="120" size="4" value="8" />
+		<Field data_type="integer" name="接收组帧帧长寄存器" offset="124" size="8" value="0xa0208238" />
+		<Field data_type="integer" input="line_edit" name="接收组帧帧长" offset="132" size="4" value="960" />
+		<Field data_type="integer" name="帧同步模式寄存器" offset="136" size="8" value="0xa020823C" />
+		<Field data_type="integer" input="combo_box" name="帧同步模式" offset="144" opt_text="32bit对齐全采集;同步一次数据头;每帧同步;全采集" opt_value="0x0;0x2;0x3;0x4" size="4" value="4" />
+		<Field data_type="integer" name="帧同步帧长寄存器" offset="148" size="8" value="0xa0208240" />
+		<Field data_type="integer" input="line_edit" name="帧同步帧长" offset="156" size="4" value="256" />
+		<Field data_type="integer" name="帧同步头寄存器" offset="160" size="8" value="0xa0208244" />
+		<Field data_type="integer" input="line_edit" name="帧同步头" offset="168" size="4" value="0xEB90EB90" />
+		<Field data_type="integer" name="接口使能寄存器" offset="172" size="8" value="0xA0208200" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="180" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 000000A8 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="184" name="同步422_接收第9通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA0209280" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA0209280" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="40" size="8" value="0xa0209208" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="48" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="52" size="8" value="0xa0209214" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="60" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="64" size="8" value="0xa0209218" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="72" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="76" size="8" value="0xa020921c" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="84" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接口同步时序寄存器" offset="88" size="8" value="0xa020922c" />
+		<Field data_type="integer" input="combo_box" name="接口同步时序" offset="96" opt_text="有门控;无门控" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="接收定时上传参数寄存器" offset="100" size="8" value="0xa0209230" />
+		<Field data_type="integer" input="line_edit" name="接收定时上传参数" offset="108" size="4" value="0x0000FFFF" />
+		<Field data_type="integer" name="接收通道标识寄存器" offset="112" size="8" value="0xa0209234" />
+		<Field data_type="integer" input="line_edit" name="接收通道标识" offset="120" size="4" value="9" />
+		<Field data_type="integer" name="接收组帧帧长寄存器" offset="124" size="8" value="0xa0209238" />
+		<Field data_type="integer" input="line_edit" name="接收组帧帧长" offset="132" size="4" value="960" />
+		<Field data_type="integer" name="帧同步模式寄存器" offset="136" size="8" value="0xa020923C" />
+		<Field data_type="integer" input="combo_box" name="帧同步模式" offset="144" opt_text="32bit对齐全采集;同步一次数据头;每帧同步;全采集" opt_value="0x0;0x2;0x3;0x4" size="4" value="4" />
+		<Field data_type="integer" name="帧同步帧长寄存器" offset="148" size="8" value="0xa0209240" />
+		<Field data_type="integer" input="line_edit" name="帧同步帧长" offset="156" size="4" value="256" />
+		<Field data_type="integer" name="帧同步头寄存器" offset="160" size="8" value="0xa0209244" />
+		<Field data_type="integer" input="line_edit" name="帧同步头" offset="168" size="4" value="0xEB90EB90" />
+		<Field data_type="integer" name="接口使能寄存器" offset="172" size="8" value="0xA0209200" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="180" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 000000A8 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="184" name="同步422_接收第10通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA020A280" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA020A280" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="40" size="8" value="0xa020A208" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="48" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="52" size="8" value="0xa020A214" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="60" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="64" size="8" value="0xa020A218" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="72" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="76" size="8" value="0xa020A21c" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="84" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接口同步时序寄存器" offset="88" size="8" value="0xa020A22c" />
+		<Field data_type="integer" input="combo_box" name="接口同步时序" offset="96" opt_text="有门控;无门控" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="接收定时上传参数寄存器" offset="100" size="8" value="0xa020A230" />
+		<Field data_type="integer" input="line_edit" name="接收定时上传参数" offset="108" size="4" value="0x0000FFFF" />
+		<Field data_type="integer" name="接收通道标识寄存器" offset="112" size="8" value="0xa020A234" />
+		<Field data_type="integer" input="line_edit" name="接收通道标识" offset="120" size="4" value="10" />
+		<Field data_type="integer" name="接收组帧帧长寄存器" offset="124" size="8" value="0xa020A238" />
+		<Field data_type="integer" input="line_edit" name="接收组帧帧长" offset="132" size="4" value="960" />
+		<Field data_type="integer" name="帧同步模式寄存器" offset="136" size="8" value="0xa020A23C" />
+		<Field data_type="integer" input="combo_box" name="帧同步模式" offset="144" opt_text="32bit对齐全采集;同步一次数据头;每帧同步;全采集" opt_value="0x0;0x2;0x3;0x4" size="4" value="3" />
+		<Field data_type="integer" name="帧同步帧长寄存器" offset="148" size="8" value="0xa020A240" />
+		<Field data_type="integer" input="line_edit" name="帧同步帧长" offset="156" size="4" value="256" />
+		<Field data_type="integer" name="帧同步头寄存器" offset="160" size="8" value="0xa020A244" />
+		<Field data_type="integer" input="line_edit" name="帧同步头" offset="168" size="4" value="0xEB90EB90" />
+		<Field data_type="integer" name="接口使能寄存器" offset="172" size="8" value="0xA020A200" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="180" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 000000A8 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="184" name="同步422_接收第11通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA020B280" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA020B280" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="40" size="8" value="0xa020B208" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="48" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="52" size="8" value="0xa020B214" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="60" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="64" size="8" value="0xa020B218" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="72" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="76" size="8" value="0xa020B21c" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="84" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接口同步时序寄存器" offset="88" size="8" value="0xa020B22c" />
+		<Field data_type="integer" input="combo_box" name="接口同步时序" offset="96" opt_text="有门控;无门控" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="接收定时上传参数寄存器" offset="100" size="8" value="0xa020B230" />
+		<Field data_type="integer" input="line_edit" name="接收定时上传参数" offset="108" size="4" value="0x0000FFFF" />
+		<Field data_type="integer" name="接收通道标识寄存器" offset="112" size="8" value="0xa020B234" />
+		<Field data_type="integer" input="line_edit" name="接收通道标识" offset="120" size="4" value="11" />
+		<Field data_type="integer" name="接收组帧帧长寄存器" offset="124" size="8" value="0xa020B238" />
+		<Field data_type="integer" input="line_edit" name="接收组帧帧长" offset="132" size="4" value="960" />
+		<Field data_type="integer" name="帧同步模式寄存器" offset="136" size="8" value="0xa020B23C" />
+		<Field data_type="integer" input="combo_box" name="帧同步模式" offset="144" opt_text="32bit对齐全采集;同步一次数据头;每帧同步;全采集" opt_value="0x0;0x2;0x3;0x4" size="4" value="4" />
+		<Field data_type="integer" name="帧同步帧长寄存器" offset="148" size="8" value="0xa020B240" />
+		<Field data_type="integer" input="line_edit" name="帧同步帧长" offset="156" size="4" value="256" />
+		<Field data_type="integer" name="帧同步头寄存器" offset="160" size="8" value="0xa020B244" />
+		<Field data_type="integer" input="line_edit" name="帧同步头" offset="168" size="4" value="0xEB90EB90" />
+		<Field data_type="integer" name="接口使能寄存器" offset="172" size="8" value="0xA020B200" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="180" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 000000A8 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="184" name="同步422_接收第12通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA020C280" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA020C280" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="40" size="8" value="0xa020C208" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="48" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="52" size="8" value="0xa020C214" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="60" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="64" size="8" value="0xa020C218" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="72" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="76" size="8" value="0xa020C21c" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="84" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接口同步时序寄存器" offset="88" size="8" value="0xa020C22c" />
+		<Field data_type="integer" input="combo_box" name="接口同步时序" offset="96" opt_text="有门控;无门控" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="接收定时上传参数寄存器" offset="100" size="8" value="0xa020C230" />
+		<Field data_type="integer" input="line_edit" name="接收定时上传参数" offset="108" size="4" value="0x0000FFFF" />
+		<Field data_type="integer" name="接收通道标识寄存器" offset="112" size="8" value="0xa020C234" />
+		<Field data_type="integer" input="line_edit" name="接收通道标识" offset="120" size="4" value="12" />
+		<Field data_type="integer" name="接收组帧帧长寄存器" offset="124" size="8" value="0xa020C238" />
+		<Field data_type="integer" input="line_edit" name="接收组帧帧长" offset="132" size="4" value="960" />
+		<Field data_type="integer" name="帧同步模式寄存器" offset="136" size="8" value="0xa020C23C" />
+		<Field data_type="integer" input="combo_box" name="帧同步模式" offset="144" opt_text="32bit对齐全采集;同步一次数据头;每帧同步;全采集" opt_value="0x0;0x2;0x3;0x4" size="4" value="4" />
+		<Field data_type="integer" name="帧同步帧长寄存器" offset="148" size="8" value="0xa020C240" />
+		<Field data_type="integer" input="line_edit" name="帧同步帧长" offset="156" size="4" value="256" />
+		<Field data_type="integer" name="帧同步头寄存器" offset="160" size="8" value="0xa020C244" />
+		<Field data_type="integer" input="line_edit" name="帧同步头" offset="168" size="4" value="0xEB90EB90" />
+		<Field data_type="integer" name="接口使能寄存器" offset="172" size="8" value="0xA020C200" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="180" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 000000A8 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="184" name="同步422_接收第13通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA020D280" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA020D280" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="40" size="8" value="0xa020D208" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="48" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="52" size="8" value="0xa020D214" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="60" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="64" size="8" value="0xa020D218" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="72" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="76" size="8" value="0xa020D21c" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="84" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接口同步时序寄存器" offset="88" size="8" value="0xa020D22c" />
+		<Field data_type="integer" input="combo_box" name="接口同步时序" offset="96" opt_text="有门控;无门控" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="接收定时上传参数寄存器" offset="100" size="8" value="0xa020D230" />
+		<Field data_type="integer" input="line_edit" name="接收定时上传参数" offset="108" size="4" value="0x0000FFFF" />
+		<Field data_type="integer" name="接收通道标识寄存器" offset="112" size="8" value="0xa020D234" />
+		<Field data_type="integer" input="line_edit" name="接收通道标识" offset="120" size="4" value="13" />
+		<Field data_type="integer" name="接收组帧帧长寄存器" offset="124" size="8" value="0xa020D238" />
+		<Field data_type="integer" input="line_edit" name="接收组帧帧长" offset="132" size="4" value="960" />
+		<Field data_type="integer" name="帧同步模式寄存器" offset="136" size="8" value="0xa020D23C" />
+		<Field data_type="integer" input="combo_box" name="帧同步模式" offset="144" opt_text="32bit对齐全采集;同步一次数据头;每帧同步;全采集" opt_value="0x0;0x2;0x3;0x4" size="4" value="4" />
+		<Field data_type="integer" name="帧同步帧长寄存器" offset="148" size="8" value="0xa020D240" />
+		<Field data_type="integer" input="line_edit" name="帧同步帧长" offset="156" size="4" value="256" />
+		<Field data_type="integer" name="帧同步头寄存器" offset="160" size="8" value="0xa020D244" />
+		<Field data_type="integer" input="line_edit" name="帧同步头" offset="168" size="4" value="0xEB90EB90" />
+		<Field data_type="integer" name="接口使能寄存器" offset="172" size="8" value="0xA020D200" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="180" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 000000A8 0000FF00 aa55aa55" fill_with="0" flags="0x0400" max_size="184" name="同步422_接收第14通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA020E280" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA020E280" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="40" size="8" value="0xa020E208" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="48" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="52" size="8" value="0xa020E214" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="60" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="64" size="8" value="0xa020E218" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="72" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="76" size="8" value="0xa020E21c" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="84" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接口同步时序寄存器" offset="88" size="8" value="0xa020E22c" />
+		<Field data_type="integer" input="combo_box" name="接口同步时序" offset="96" opt_text="有门控;无门控" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="接收定时上传参数寄存器" offset="100" size="8" value="0xa020E230" />
+		<Field data_type="integer" input="line_edit" name="接收定时上传参数" offset="108" size="4" value="0x0000FFFF" />
+		<Field data_type="integer" name="接收通道标识寄存器" offset="112" size="8" value="0xa020E234" />
+		<Field data_type="integer" input="line_edit" name="接收通道标识" offset="120" size="4" value="14" />
+		<Field data_type="integer" name="接收组帧帧长寄存器" offset="124" size="8" value="0xa020E238" />
+		<Field data_type="integer" input="line_edit" name="接收组帧帧长" offset="132" size="4" value="960" />
+		<Field data_type="integer" name="帧同步模式寄存器" offset="136" size="8" value="0xa020E23C" />
+		<Field data_type="integer" input="combo_box" name="帧同步模式" offset="144" opt_text="32bit对齐全采集;同步一次数据头;每帧同步;全采集" opt_value="0x0;0x2;0x3;0x4" size="4" value="4" />
+		<Field data_type="integer" name="帧同步帧长寄存器" offset="148" size="8" value="0xa020E240" />
+		<Field data_type="integer" input="line_edit" name="帧同步帧长" offset="156" size="4" value="256" />
+		<Field data_type="integer" name="帧同步头寄存器" offset="160" size="8" value="0xa020E244" />
+		<Field data_type="integer" input="line_edit" name="帧同步头" offset="168" size="4" value="0xEB90EB90" />
+		<Field data_type="integer" name="接口使能寄存器" offset="172" size="8" value="0xA020E200" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="180" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 000000A8 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="184" name="同步422_接收第15通道配置">
+		<Field data_type="integer" name="接口复位寄存器" offset="16" size="8" value="0xA020F280" />
+		<Field data_type="integer" name="接口复位值" offset="24" size="4" value="1" />
+		<Field data_type="integer" name="接口复位寄存器" offset="28" size="8" value="0xA020F280" />
+		<Field data_type="integer" name="接口复位值" offset="36" size="4" value="1" />
+		<Field data_type="integer" name="接口数据位宽寄存器" offset="40" size="8" value="0xa020F208" />
+		<Field data_type="integer" input="combo_box" name="接口数据位宽" offset="48" opt_text="1bit;2bit;4bit;8bit" opt_value="0x1;0x2;0x4;0x8" size="4" value="1" />
+		<Field data_type="integer" name="门控电平极性寄存器" offset="52" size="8" value="0xa020F214" />
+		<Field data_type="integer" input="combo_box" name="门控电平极性" offset="60" opt_text="高有效;低有效" opt_value="0x1;0x0" size="4" value="0" />
+		<Field data_type="integer" name="时钟沿寄存器" offset="64" size="8" value="0xa020F218" />
+		<Field data_type="integer" input="combo_box" name="时钟沿" offset="72" opt_text="时钟下降沿发送;时钟上升沿发送" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="时钟常有寄存器" offset="76" size="8" value="0xa020F224" />
+		<Field data_type="integer" input="combo_box" name="时钟常有" offset="84" opt_text="时钟常有;时钟不常有" opt_value="0x1;0x0" size="4" value="6600" />
+		<Field data_type="integer" name="接口同步时序寄存器" offset="88" size="8" value="0xa020F22c" />
+		<Field data_type="integer" input="combo_box" name="接口同步时序" offset="96" opt_text="有门控;无门控" opt_value="0x1;0x0" size="4" value="1" />
+		<Field data_type="integer" name="接收定时上传参数寄存器" offset="100" size="8" value="0xa020F230" />
+		<Field data_type="integer" input="line_edit" name="接收定时上传参数" offset="108" size="4" value="0xFFFFFFFF" />
+		<Field data_type="integer" name="接收通道标识寄存器" offset="112" size="8" value="0xa020F234" />
+		<Field data_type="integer" input="line_edit" name="接收通道标识" offset="120" size="4" value="15" />
+		<Field data_type="integer" name="接收组帧帧长寄存器" offset="124" size="8" value="0xa020F238" />
+		<Field data_type="integer" input="line_edit" name="接收组帧帧长" offset="132" size="4" value="960" />
+		<Field data_type="integer" name="帧同步模式寄存器" offset="136" size="8" value="0xa020F23C" />
+		<Field data_type="integer" input="combo_box" name="帧同步模式" offset="144" opt_text="32bit对齐全采集;同步一次数据头;每帧同步;全采集" opt_value="0x0;0x2;0x3;0x4" size="4" value="4" />
+		<Field data_type="integer" name="帧同步帧长寄存器" offset="148" size="8" value="0xa020F240" />
+		<Field data_type="integer" input="line_edit" name="帧同步帧长" offset="156" size="4" value="256" />
+		<Field data_type="integer" name="帧同步头寄存器" offset="160" size="8" value="0xa020F244" />
+		<Field data_type="integer" input="line_edit" name="帧同步头" offset="168" size="4" value="0xEB90EB90" />
+		<Field data_type="integer" name="接口使能寄存器" offset="172" size="8" value="0xA020F200" />
+		<Field data_type="integer" input="combo_box" name="接口使能值" offset="180" opt_text="使能;不使能" opt_value="0x1;0x0" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="发送禁能第0通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0100100" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="发送禁能第1通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0101100" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="发送禁能第2通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0102100" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="发送禁能第3通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0103100" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="发送禁能第4通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0104100" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="发送禁能第5通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0105100" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="发送禁能第6通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0100100" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="发送禁能第7通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0101100" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="发送禁能第8通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0102100" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="发送禁能第9通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0103100" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="发送禁能第10通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0104100" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="发送禁能第11通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0105100" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="发送禁能第12通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0100100" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="发送禁能第13通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0101100" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="发送禁能第14通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0102100" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="发送禁能第15通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0103100" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="接收禁能第0通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0200200" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="接收禁能第1通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0201200" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="接收禁能第2通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0202200" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="接收禁能第3通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0203200" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="接收禁能第4通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0204200" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="接收禁能第5通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0205200" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="接收禁能第6通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0206200" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="接收禁能第7通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0207200" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="接收禁能第8通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0208200" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="接收禁能第9通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0209200" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="接收禁能第10通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA020A200" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="接收禁能第11通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0206200" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="接收禁能第12通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0207200" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="接收禁能第13通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0208200" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="接收禁能第14通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA0209200" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0200" max_size="28" name="接收禁能第15通道">
+		<Field data_type="integer" name="接口使能寄存器" offset="16" size="8" value="0xA020A200" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位0_第0通道">
+		<Field data_type="integer" name="接口使能第0通道寄存器" offset="16" size="8" value="0xa0100180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位0_第1通道">
+		<Field data_type="integer" name="接口使能第0通道寄存器" offset="16" size="8" value="0xa0101180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位0_第2通道">
+		<Field data_type="integer" name="接口使能第0通道寄存器" offset="16" size="8" value="0xa0102180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位0_第3通道">
+		<Field data_type="integer" name="接口使能第0通道寄存器" offset="16" size="8" value="0xa0103180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位0_第4通道">
+		<Field data_type="integer" name="接口使能第0通道寄存器" offset="16" size="8" value="0xa0104180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位0_第5通道">
+		<Field data_type="integer" name="接口使能第0通道寄存器" offset="16" size="8" value="0xa0105180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位0_第6通道">
+		<Field data_type="integer" name="接口使能第0通道寄存器" offset="16" size="8" value="0xa0106180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位0_第7通道">
+		<Field data_type="integer" name="接口使能第0通道寄存器" offset="16" size="8" value="0xa0107180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位0_第8通道">
+		<Field data_type="integer" name="接口使能第0通道寄存器" offset="16" size="8" value="0xa0108180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位0_第9通道">
+		<Field data_type="integer" name="接口使能第0通道寄存器" offset="16" size="8" value="0xa0109180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位0_第10通道">
+		<Field data_type="integer" name="接口使能第0通道寄存器" offset="16" size="8" value="0xa010a180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位0_第11通道">
+		<Field data_type="integer" name="接口使能第0通道寄存器" offset="16" size="8" value="0xa010b180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位0_第12通道">
+		<Field data_type="integer" name="接口使能第0通道寄存器" offset="16" size="8" value="0xa010c180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位0_第13通道">
+		<Field data_type="integer" name="接口使能第0通道寄存器" offset="16" size="8" value="0xa010d180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位0_第14通道">
+		<Field data_type="integer" name="接口使能第0通道寄存器" offset="16" size="8" value="0xa010e180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位0_第15通道">
+		<Field data_type="integer" name="接口使能第0通道寄存器" offset="16" size="8" value="0xa010f180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位1_第0通道">
+		<Field data_type="integer" name="接口使能第0通道寄存器" offset="16" size="8" value="0xa0100180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位1_第1通道">
+		<Field data_type="integer" name="接口使能第1通道寄存器" offset="16" size="8" value="0xa0101180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位1_第2通道">
+		<Field data_type="integer" name="接口使能第2通道寄存器" offset="16" size="8" value="0xa0102180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位1_第3通道">
+		<Field data_type="integer" name="接口使能第3通道寄存器" offset="16" size="8" value="0xa0103180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位1_第4通道">
+		<Field data_type="integer" name="接口使能第4通道寄存器" offset="16" size="8" value="0xa0104180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位1_第5通道">
+		<Field data_type="integer" name="接口使能第5通道寄存器" offset="16" size="8" value="0xa0105180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位1_第6通道">
+		<Field data_type="integer" name="接口使能第6通道寄存器" offset="16" size="8" value="0xa0106180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位1_第7通道">
+		<Field data_type="integer" name="接口使能第7通道寄存器" offset="16" size="8" value="0xa0107180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位1_第8通道">
+		<Field data_type="integer" name="接口使能第8通道寄存器" offset="16" size="8" value="0xa0108180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位1_第9通道">
+		<Field data_type="integer" name="接口使能第9通道寄存器" offset="16" size="8" value="0xa0109180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位1_第10通道">
+		<Field data_type="integer" name="接口使能第10通道寄存器" offset="16" size="8" value="0xa010a180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位1_第11通道">
+		<Field data_type="integer" name="接口使能第11通道寄存器" offset="16" size="8" value="0xa010b180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位1_第12通道">
+		<Field data_type="integer" name="接口使能第12通道寄存器" offset="16" size="8" value="0xa010c180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位1_第13通道">
+		<Field data_type="integer" name="接口使能第13通道寄存器" offset="16" size="8" value="0xa010d180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位1_第14通道">
+		<Field data_type="integer" name="接口使能第14通道寄存器" offset="16" size="8" value="0xa010e180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="发送复位1_第15通道">
+		<Field data_type="integer" name="接口使能第15通道寄存器" offset="16" size="8" value="0xa010f180" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="1" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="接收复位0_第0通道">
+		<Field data_type="integer" name="接口使能第0通道寄存器" offset="16" size="8" value="0xa0200280" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="接收复位0_第1通道">
+		<Field data_type="integer" name="接口使能第1通道寄存器" offset="16" size="8" value="0xa0201280" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="接收复位0_第2通道">
+		<Field data_type="integer" name="接口使能第2通道寄存器" offset="16" size="8" value="0xa0202280" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="接收复位0_第3通道">
+		<Field data_type="integer" name="接口使能第3通道寄存器" offset="16" size="8" value="0xa0203280" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="接收复位0_第4通道">
+		<Field data_type="integer" name="接口使能第4通道寄存器" offset="16" size="8" value="0xa0204280" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="接收复位0_第5通道">
+		<Field data_type="integer" name="接口使能第5通道寄存器" offset="16" size="8" value="0xa0205280" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="接收复位0_第6通道">
+		<Field data_type="integer" name="接口使能第6通道寄存器" offset="16" size="8" value="0xa0206280" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="接收复位0_第7通道">
+		<Field data_type="integer" name="接口使能第7通道寄存器" offset="16" size="8" value="0xa0207280" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="接收复位0_第8通道">
+		<Field data_type="integer" name="接口使能第8通道寄存器" offset="16" size="8" value="0xa0208280" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="接收复位0_第9通道">
+		<Field data_type="integer" name="接口使能第9通道寄存器" offset="16" size="8" value="0xa0209280" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="接收复位0_第10通道">
+		<Field data_type="integer" name="接口使能第10通道寄存器" offset="16" size="8" value="0xa020a280" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="接收复位0_第11通道">
+		<Field data_type="integer" name="接口使能第11通道寄存器" offset="16" size="8" value="0xa020b280" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="接收复位0_第12通道">
+		<Field data_type="integer" name="接口使能第12通道寄存器" offset="16" size="8" value="0xa020c280" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="接收复位0_第13通道">
+		<Field data_type="integer" name="接口使能第13通道寄存器" offset="16" size="8" value="0xa020d280" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="接收复位0_第14通道">
+		<Field data_type="integer" name="接口使能第14通道寄存器" offset="16" size="8" value="0xa020e280" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Fields content="03ccf0ff 0000000C 0000FF00 aa55aa55" fill_with="0" flags="0x0000" max_size="28" name="接收复位0_第15通道">
+		<Field data_type="integer" name="接口使能第15通道寄存器" offset="16" size="8" value="0xa020f280" />
+		<Field data_type="integer" name="接口使能" offset="24" size="4" value="0" />
+	</Fields>
+	<Group name="init">
+		<Item name="系统开启" />
+		<Item name="采集开启" />
+		<Item name="异步422_发送第0-15通道配置" />
+		<Item name="异步422_接收第0-15通道配置" />
+		<Item name="发送复位0_第0通道" />
+		<Item name="发送复位0_第1通道" />
+		<Item name="发送复位0_第2通道" />
+		<Item name="发送复位0_第3通道" />
+		<Item name="发送复位0_第4通道" />
+		<Item name="发送复位0_第5通道" />
+		<Item name="发送复位0_第6通道" />
+		<Item name="发送复位0_第7通道" />
+		<Item name="发送复位0_第8通道" />
+		<Item name="发送复位0_第9通道" />
+		<Item name="发送复位0_第10通道" />
+		<Item name="发送复位0_第11通道" />
+		<Item name="发送复位0_第12通道" />
+		<Item name="发送复位0_第13通道" />
+		<Item name="发送复位0_第14通道" />
+		<Item name="发送复位0_第15通道" />
+		<Item name="接收复位0_第0通道" />
+		<Item name="接收复位0_第1通道" />
+		<Item name="接收复位0_第2通道" />
+		<Item name="接收复位0_第3通道" />
+		<Item name="接收复位0_第4通道" />
+		<Item name="接收复位0_第5通道" />
+		<Item name="接收复位0_第6通道" />
+		<Item name="接收复位0_第7通道" />
+		<Item name="接收复位0_第8通道" />
+		<Item name="接收复位0_第9通道" />
+		<Item name="接收复位0_第10通道" />
+		<Item name="接收复位0_第11通道" />
+		<Item name="接收复位0_第12通道" />
+		<Item name="接收复位0_第13通道" />
+		<Item name="接收复位0_第14通道" />
+		<Item name="接收复位0_第15通道" />
+		<Item name="同步422_发送第0通道配置" />
+		<Item name="同步422_发送第1通道配置" />
+		<Item name="同步422_发送第2通道配置" />
+		<Item name="同步422_发送第3通道配置" />
+		<Item name="同步422_发送第4通道配置" />
+		<Item name="同步422_发送第5通道配置" />
+		<Item name="同步422_发送第6通道配置" />
+		<Item name="同步422_发送第7通道配置" />
+		<Item name="同步422_发送第8通道配置" />
+		<Item name="同步422_发送第9通道配置" />
+		<Item name="同步422_发送第10通道配置" />
+		<Item name="同步422_发送第11通道配置" />
+		<Item name="同步422_发送第12通道配置" />
+		<Item name="同步422_发送第13通道配置" />
+		<Item name="同步422_发送第14通道配置" />
+		<Item name="同步422_发送第15通道配置" />
+		<Item name="同步422_接收第0通道配置" />
+		<Item name="同步422_接收第1通道配置" />
+		<Item name="同步422_接收第2通道配置" />
+		<Item name="同步422_接收第3通道配置" />
+		<Item name="同步422_接收第4通道配置" />
+		<Item name="同步422_接收第5通道配置" />
+		<Item name="同步422_接收第6通道配置" />
+		<Item name="同步422_接收第7通道配置" />
+		<Item name="同步422_接收第8通道配置" />
+		<Item name="同步422_接收第9通道配置" />
+		<Item name="同步422_接收第10通道配置" />
+		<Item name="同步422_接收第11通道配置" />
+		<Item name="同步422_接收第12通道配置" />
+		<Item name="同步422_接收第13通道配置" />
+		<Item name="同步422_接收第14通道配置" />
+		<Item name="同步422_接收第15通道配置" />
+	</Group>
+	<Group name="finit">
+		<Item name="系统停止" />
+		<Item name="采集停止" />
+	</Group>
+</config>

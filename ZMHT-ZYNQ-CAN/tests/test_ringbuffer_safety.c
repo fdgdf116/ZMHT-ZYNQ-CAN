@@ -67,7 +67,7 @@ int main(void) {
         assert(live == 0);
         assert(set.channels == NULL && set.max_channel == 0 && set.buf_capacity == 0);
         expect_invalid(&set, 0, 32);
-        ringbuffer_32ch_destory(&set, 32);
+        ringbuffer_32ch_destroy(&set, 32);
     }
     fail_at = -1;
     for (int cycle = 0; cycle < 100; ++cycle) {
@@ -87,8 +87,8 @@ int main(void) {
             }
             assert(ringbuffer_32ch_avail(&set, ch, 32) == 8);
         }
-        ringbuffer_32ch_destory(&set, 32);
-        ringbuffer_32ch_destory(&set, 32);
+        ringbuffer_32ch_destroy(&set, 32);
+        ringbuffer_32ch_destroy(&set, 32);
         expect_invalid(&set, 0, 32);
         assert(live == 0);
     }

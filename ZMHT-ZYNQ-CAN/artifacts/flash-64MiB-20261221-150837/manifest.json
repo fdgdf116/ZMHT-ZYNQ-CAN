@@ -1,0 +1,48 @@
+{
+  "board": "Zynq control box / 7z045 / 64 MiB NOR",
+  "partitions": [
+    {
+      "name": "boot",
+      "offset": "0x0",
+      "capacity": 16777216,
+      "filename": "BOOT.BIN",
+      "bytes": 13954492,
+      "sha256": "226144abbcff2b64ff502e4fd967e52ce8125f074577a40f5f68e6ea9fa69e8f"
+    },
+    {
+      "name": "bootenv",
+      "offset": "0x1000000",
+      "capacity": 1048576,
+      "filename": "bootenv.bin",
+      "bytes": 1048576,
+      "sha256": "b75dba6e666ea1a3adfee01e581d24e6b1019f1f207b3fe9b300cb1950b11fa3"
+    },
+    {
+      "name": "pl",
+      "offset": "0x1100000",
+      "capacity": 16777216,
+      "filename": "ZYNQ_CTRL_BOX_TOP.bit",
+      "bytes": 13321525,
+      "sha256": "7cafefc1343e355fa08930626ace724acc314427419423ca6806a4a9da6118e6"
+    },
+    {
+      "name": "kernel",
+      "offset": "0x2100000",
+      "capacity": 16777216,
+      "filename": "image.ub",
+      "bytes": 10682816,
+      "sha256": "ae1fc0391bdc57b7c47069c5639e1e15b2fea0badaac327a2aab7ecef13ee56d"
+    },
+    {
+      "name": "app",
+      "offset": "0x3100000",
+      "capacity": 15728640,
+      "filename": "app.bin",
+      "bytes": 15728640,
+      "sha256": "2054b19201bf57a106eb5c6f71c7606fc7333cba80bdca80ac0077d3ecb885c7"
+    }
+  ],
+  "full_image_sha256": "a065ee2647b398ca13a9b48cccdfac1b87e5dd8ed7c6b78a473cd7f609d5d6de",
+  "note": "Factory image overwrites all 64 MiB, including saved environment and applications.",
+  "wrmem_sha256": "074335206d6d82d9cda7a59e29059716032cc7bf281c8d30e18c9c395b3e9788"
+}

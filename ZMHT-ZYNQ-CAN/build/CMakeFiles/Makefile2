@@ -63,7 +63,9 @@ CMAKE_BINARY_DIR = /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build
 # Directory level rules for the build root directory
 
 # The main recursive "all" target.
+all: CMakeFiles/rs422_objects.dir/all
 all: CMakeFiles/tcp_server_can.dir/all
+all: CMakeFiles/zynq-upgrade-confirm.dir/all
 .PHONY : all
 
 # The main recursive "preinstall" target.
@@ -71,22 +73,50 @@ preinstall:
 .PHONY : preinstall
 
 # The main recursive "clean" target.
+clean: CMakeFiles/rs422_objects.dir/clean
 clean: CMakeFiles/tcp_server_can.dir/clean
+clean: CMakeFiles/zynq-upgrade-confirm.dir/clean
 .PHONY : clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/rs422_objects.dir
+
+# All Build rule for target.
+CMakeFiles/rs422_objects.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 "Built target rs422_objects"
+.PHONY : CMakeFiles/rs422_objects.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/rs422_objects.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles 16
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/rs422_objects.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles 0
+.PHONY : CMakeFiles/rs422_objects.dir/rule
+
+# Convenience name for target.
+rs422_objects: CMakeFiles/rs422_objects.dir/rule
+.PHONY : rs422_objects
+
+# clean rule for target.
+CMakeFiles/rs422_objects.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rs422_objects.dir/build.make CMakeFiles/rs422_objects.dir/clean
+.PHONY : CMakeFiles/rs422_objects.dir/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/tcp_server_can.dir
 
 # All Build rule for target.
-CMakeFiles/tcp_server_can.dir/all:
+CMakeFiles/tcp_server_can.dir/all: CMakeFiles/rs422_objects.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=1,2,3,4,5 "Built target tcp_server_can"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42 "Built target tcp_server_can"
 .PHONY : CMakeFiles/tcp_server_can.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/tcp_server_can.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles 5
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles 42
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/tcp_server_can.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles 0
 .PHONY : CMakeFiles/tcp_server_can.dir/rule
@@ -99,6 +129,32 @@ tcp_server_can: CMakeFiles/tcp_server_can.dir/rule
 CMakeFiles/tcp_server_can.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_server_can.dir/build.make CMakeFiles/tcp_server_can.dir/clean
 .PHONY : CMakeFiles/tcp_server_can.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/zynq-upgrade-confirm.dir
+
+# All Build rule for target.
+CMakeFiles/zynq-upgrade-confirm.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zynq-upgrade-confirm.dir/build.make CMakeFiles/zynq-upgrade-confirm.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zynq-upgrade-confirm.dir/build.make CMakeFiles/zynq-upgrade-confirm.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles --progress-num=43,44,45,46,47 "Built target zynq-upgrade-confirm"
+.PHONY : CMakeFiles/zynq-upgrade-confirm.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/zynq-upgrade-confirm.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles 5
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/zynq-upgrade-confirm.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/wang/ZMHT-Project/ZMHT-ZYNQ-地检/ZMHT-ZYNQ-CAN/build/CMakeFiles 0
+.PHONY : CMakeFiles/zynq-upgrade-confirm.dir/rule
+
+# Convenience name for target.
+zynq-upgrade-confirm: CMakeFiles/zynq-upgrade-confirm.dir/rule
+.PHONY : zynq-upgrade-confirm
+
+# clean rule for target.
+CMakeFiles/zynq-upgrade-confirm.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zynq-upgrade-confirm.dir/build.make CMakeFiles/zynq-upgrade-confirm.dir/clean
+.PHONY : CMakeFiles/zynq-upgrade-confirm.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

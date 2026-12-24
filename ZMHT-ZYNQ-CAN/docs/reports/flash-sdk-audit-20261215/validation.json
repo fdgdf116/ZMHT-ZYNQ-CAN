@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-15",
+  "code_changes": "No application or SDK configuration changes in this analysis.",
+  "docker": {
+    "image": "petalinux-2019.1:ubuntu18.04",
+    "network": "none",
+    "source_mount": "read-only",
+    "build_directory": "/tmp/zmht-sdk-audit.qkofXA/build",
+    "compiler": "arm-linux-gnueabihf-gcc 7.2.1",
+    "cmake_version": "3.10.2",
+    "build_type": "Release",
+    "skip_rpath": true,
+    "build_exit_code": 0
+  },
+  "host_tests": {
+    "directory": "/tmp/zmht-host-tests.KMiodV",
+    "sanitizers": [
+      "ASan",
+      "UBSan"
+    ],
+    "passed": [
+      "app_layout",
+      "command_stream",
+      "download_stream",
+      "broadcast_concurrency",
+      "can_info_query",
+      "report_concurrency",
+      "ringbuffer_safety",
+      "network_channel",
+      "network_reconnect",
+      "upgrade_manager",
+      "upgrade_restart",
+      "upgrade_confirm",
+      "upgrade_retry",
+      "upgrade_backend"
+    ],
+    "count": 14,
+    "exit_code": 0
+  },
+  "attachment_sha256": "b416fd61944ff14241233adad8b88e917595fe4d2a72c71c8e97e2f728fbd7e5",
+  "binaries": {
+    "tcp_server_can": {
+      "bytes": 102776,
+      "sha256": "7e735b8c7a957a6c03556ec16a095b98b7943c09c5ebf21cb0800bfa4ce48b46"
+    },
+    "zynq-upgrade-confirm": {
+      "bytes": 24540,
+      "sha256": "06e84d23aced3ab64ffde1cdce77e72dc14fa89094a885ec1d3cf33681b93b25"
+    }
+  },
+  "not_performed": [
+    "Full PetaLinux rebuild",
+    "SDK overlay installation",
+    "MTD writes",
+    "U-Boot environment writes",
+    "SD formatting",
+    "Board reboot",
+    "Hardware health validation"
+  ]
+}

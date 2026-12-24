@@ -1,3 +1,9 @@
+/*
+ * PPS内核模块：提供PL到PS中断计数及poll通知，不编入用户态主程序。
+ * PPS kernel module: expose PL-to-PS IRQ counts/poll notifications, not app code.
+ * 由内核工程单独构建，需匹配目标内核和设备树。
+ * Build separately against the target kernel and device tree.
+ */
 #include <linux/kernel.h>
 #include <linux/wait.h>
 #include <linux/spinlock_types.h>

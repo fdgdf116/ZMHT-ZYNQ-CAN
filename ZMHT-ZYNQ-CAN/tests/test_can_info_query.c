@@ -1,7 +1,5 @@
 /* Exercise the actual information-query reply over local sockets. */
-#define main can_application_main
-#include "../src/main18.c"
-#undef main
+#include "app/app_internal.h"
 #include <assert.h>
 
 static uint32_t reference_xor(const uint8_t *bytes, size_t count) {
@@ -31,7 +29,7 @@ int main(void) {
     int commands[2], upload[2];
     assert(socketpair(AF_UNIX, SOCK_STREAM, 0, commands) == 0);
     assert(socketpair(AF_UNIX, SOCK_STREAM, 0, upload) == 0);
-    data_upload_socket = upload[0];
+    assert(net_channel_attach(&net_response_channel, upload[0], NET_RESPONSE_PORT) == 0);
     for (uint8_t ch = 0; ch < AXICAN_MAX; ++ch) {
         can_configs[ch].can_id = ch;
         can_configs[ch].baud_rate = 125000U * (ch + 1);
@@ -49,7 +47,7 @@ int main(void) {
             can_configs[3].baud_rate = 1000000;
             can_configs[3].mode = 3;
         }
-        handle_can_info_query(commands[0], request);
+        app_command_can_info(commands[0], request);
         uint8_t packet[sizeof(CAN_Send_Response_r) + AXICAN_MAX * sizeof(CanConfigParam)];
         read_exact(upload[1], packet, sizeof(packet));
         CAN_Send_Response_r *reply = (CAN_Send_Response_r *)packet;
@@ -73,7 +71,7 @@ int main(void) {
         read_exact(commands[1], ack, sizeof(ack));
         assert(memcmp(ack, expected, sizeof(ack)) == 0);
     }
-    data_upload_socket = -1;
+    net_channel_detach(&net_response_channel, upload[0]);
     close(commands[0]); close(commands[1]);
     close(upload[0]); close(upload[1]);
     puts("CAN information query regression passed");

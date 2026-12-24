@@ -43,5 +43,7 @@ set(CMAKE_MAKEFILE_PRODUCTS
 
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
+  "CMakeFiles/rs422_objects.dir/DependInfo.cmake"
   "CMakeFiles/tcp_server_can.dir/DependInfo.cmake"
+  "CMakeFiles/zynq-upgrade-confirm.dir/DependInfo.cmake"
   )

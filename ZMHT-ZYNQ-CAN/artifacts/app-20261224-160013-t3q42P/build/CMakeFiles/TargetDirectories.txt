@@ -1,0 +1,9 @@
+/build/CMakeFiles/install/strip.dir
+/build/CMakeFiles/install/local.dir
+/build/CMakeFiles/install.dir
+/build/CMakeFiles/tcp_server_can.dir
+/build/CMakeFiles/list_install_components.dir
+/build/CMakeFiles/zynq-upgrade-confirm.dir
+/build/CMakeFiles/rs422_objects.dir
+/build/CMakeFiles/edit_cache.dir
+/build/CMakeFiles/rebuild_cache.dir

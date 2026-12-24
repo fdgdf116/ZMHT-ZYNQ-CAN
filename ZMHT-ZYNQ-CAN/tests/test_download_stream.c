@@ -1,7 +1,5 @@
 /* Production 9012 parser and connection lifecycle; no CAN hardware needed. */
-#define main can_application_main
-#include "../src/main18.c"
-#undef main
+#include "app/app_internal.h"
 #include <assert.h>
 
 static size_t packet_make(uint8_t *out, uint16_t command, const void *data, size_t size) {
@@ -19,7 +17,7 @@ static void feed(DownloadStream *stream, const uint8_t *data, size_t size) {
     assert(size <= sizeof(stream->bytes) - stream->used);
     memcpy(stream->bytes + stream->used, data, size);
     stream->used += size;
-    process_download_data_batch(stream);
+    app_download_parse(stream);
 }
 
 static void expect_frame(uint32_t id) {
@@ -44,13 +42,11 @@ static pthread_t start_client(int *pair) {
     assert(fd);
     *fd = pair[1];
     pthread_t tid;
-    assert(pthread_create(&tid, NULL, tcp_client_handler_9012, fd) == 0);
-    /* Wait for registration without unsynchronized global socket reads. */
+    assert(pthread_create(&tid, NULL, net_client_handle_download, fd) == 0);
+    /* Wait for publication through the channel interface. */
     int registered = 0;
     for (int i = 0; i < 3000; ++i) {
-        pthread_mutex_lock(&data_download_mutex);
-        registered = data_download_socket == pair[1];
-        pthread_mutex_unlock(&data_download_mutex);
+        registered = net_channel_is_current(&net_download_channel, pair[1], NET_DOWNLOAD_PORT);
         if (registered) break;
         usleep(1000);
     }
@@ -92,7 +88,7 @@ int main(void) {
     maximum.checksum = calculate_xor_checksum((uint8_t *)&maximum, 12);
     memcpy(stream->bytes, &maximum, sizeof(maximum));
     stream->used = sizeof(stream->bytes) - 1;
-    process_download_data_batch(stream);
+    app_download_parse(stream);
     assert(stream->used == sizeof(stream->bytes) - 1);
     const uint8_t last = 0;
     feed(stream, &last, 1);
@@ -188,15 +184,15 @@ int main(void) {
     shutdown(second[0], SHUT_WR);
     assert(pthread_join(current, NULL) == 0);
     expect_frame(0x123);
-    assert(data_download_socket == -1);
+    assert(net_channel_send_begin(&net_download_channel) == -1);
     close(first[0]);
     close(second[0]);
     free(stream);
     free(other);
-    ringbuffer_32ch_destory(&g_data_buf_set, 32);
-    ringbuffer_32ch_destory(&g_simulator_buf_set, 32);
-    ringbuffer_32ch_destory(&g_pulse_buf_set, 32);
-    ringbuffer_32ch_destory(&g_bcast_group_buf_set, 6);
+    ringbuffer_32ch_destroy(&g_data_buf_set, 32);
+    ringbuffer_32ch_destroy(&g_simulator_buf_set, 32);
+    ringbuffer_32ch_destroy(&g_pulse_buf_set, 32);
+    ringbuffer_32ch_destroy(&g_bcast_group_buf_set, 6);
     puts("9012 download stream regression passed");
     return 0;
 }

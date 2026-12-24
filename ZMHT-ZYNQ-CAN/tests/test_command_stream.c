@@ -1,9 +1,7 @@
 /* Host regression: exercise the production parser and 9009 connection thread.
  * No CAN device is opened; version replies use a local socket pair.
  */
-#define main can_application_main
-#include "../src/main18.c"
-#undef main
+#include "app/app_internal.h"
 #include <assert.h>
 
 static size_t make_packet(uint8_t *buffer, uint16_t command, uint32_t length) {
@@ -58,29 +56,29 @@ int main(void) {
     make_packet(packet, CMD_VERSION_QUERY, 4);
     uint32_t query = htonl(VERSION_QUERY_ARM);
     memcpy(packet + sizeof(ReqPacket), &query, sizeof(query));
-    ReqPacket *parsed;
+    size_t frame_size;
     for (size_t n = 0; n < sizeof(packet); ++n) {
-        assert(parse_request_packet(packet, n, &parsed) == PARSE_NEED_MORE);
-        assert(parsed == NULL);
+        assert(net_frame_peek(packet, n, BUFFER_SIZE, REQ_SYNC_WORD, &frame_size) == 0);
     }
-    assert(parse_request_packet(packet, sizeof(packet), &parsed) == PARSE_SUCCESS);
+    assert(net_frame_peek(packet, sizeof(packet), BUFFER_SIZE, REQ_SYNC_WORD, &frame_size) == 1);
+    assert(frame_size == sizeof(packet));
     uint8_t bad[sizeof(ReqPacket)];
     make_packet(bad, CMD_CAN_CONFIG, UINT32_MAX);
-    assert(parse_request_packet(bad, sizeof(bad), &parsed) == PARSE_ERR_LEN);
+    assert(net_frame_peek(bad, sizeof(bad), BUFFER_SIZE, REQ_SYNC_WORD, &frame_size) == -3);
     bad[12] ^= 1;
-    assert(parse_request_packet(bad, sizeof(bad), &parsed) == PARSE_ERR_CHECKSUM);
+    assert(net_frame_peek(bad, sizeof(bad), BUFFER_SIZE, REQ_SYNC_WORD, &frame_size) == -2);
     for (uint16_t cmd = CMD_CAN_BUF_QUERY; cmd <= CMD_CAN_BROADCAST_CONFIG; ++cmd)
         assert(command_min_payload_size(cmd) > 0);
 
     int commands[2], replies[2];
     assert(socketpair(AF_UNIX, SOCK_STREAM, 0, commands) == 0);
     assert(socketpair(AF_UNIX, SOCK_STREAM, 0, replies) == 0);
-    data_upload_socket = replies[0];
+    assert(net_channel_attach(&net_response_channel, replies[0], NET_RESPONSE_PORT) == 0);
     int *fd = malloc(sizeof(*fd));
     assert(fd);
     *fd = commands[1];
     pthread_t thread;
-    assert(pthread_create(&thread, NULL, tcp_client_handler_9009, fd) == 0);
+    assert(pthread_create(&thread, NULL, net_client_handle_command, fd) == 0);
 
     /* Every possible split, with no response until the remaining bytes arrive. */
     for (size_t split = 1; split < sizeof(packet); ++split) {
@@ -131,9 +129,9 @@ int main(void) {
     assert(recv(replies[1], &extra, 1, MSG_DONTWAIT) == -1);
     assert(errno == EAGAIN || errno == EWOULDBLOCK);
     close(commands[0]);
+    net_channel_detach(&net_response_channel, replies[0]);
     close(replies[0]);
     close(replies[1]);
-    data_upload_socket = -1;
     puts("9009 command stream regression passed");
     return 0;
 }

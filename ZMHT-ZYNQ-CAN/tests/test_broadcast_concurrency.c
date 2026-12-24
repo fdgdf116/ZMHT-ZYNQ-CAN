@@ -1,7 +1,5 @@
 /* Host test for broadcast queue transactions; no device or network access. */
-#define main can_application_main
-#include "../src/main18.c"
-#undef main
+#include "app/app_internal.h"
 #include <assert.h>
 
 static void reset_state(void) {
@@ -124,7 +122,7 @@ int main(void) {
         pthread_mutex_destroy(&g_bcast_wake[ch].mutex);
         pthread_cond_destroy(&g_bcast_wake[ch].cond);
     }
-    ringbuffer_32ch_destory(&g_bcast_group_buf_set, AXICAN_MAX);
+    ringbuffer_32ch_destroy(&g_bcast_group_buf_set, AXICAN_MAX);
     puts("broadcast concurrency regression passed");
     return 0;
 }

@@ -1,56 +1,45 @@
-9009 命令流回归测试使用生产代码中的解析函数和连接线程，不打开 CAN 设备。通过本地 socketpair 验证逐位置拆包、粘包、超过接收缓冲区的连续报文、错误同步字、超限长度、错误校验、过短载荷及断开时残留半包。
+# 主机回归测试
 
-在仓库根目录执行：
-
-```sh
-gcc -D_GNU_SOURCE -fno-common -g -fsanitize=address,undefined -pthread \
-  -I ZMHT-ZYNQ-CAN/src -I ZMHT-ZYNQ-CAN/src/axican \
-  ZMHT-ZYNQ-CAN/tests/test_command_stream.c \
-  ZMHT-ZYNQ-CAN/src/ringbuffer_channels.c \
-  ZMHT-ZYNQ-CAN/src/axican/axican.c \
-  -o /tmp/zynq-command-stream-test
-ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1 /tmp/zynq-command-stream-test
-```
-
-`-fno-common` 检查全局变量是否被重复定义。旧链表队列已退出应用构建，测试也不再链接该模块。环境须允许本地 socket 收发；受限沙箱可能返回 `Operation not permitted`。测试不加入 ARM 应用构建，不验证 CAN 硬件行为。当前环境不支持 LeakSanitizer，因此运行命令关闭泄漏检测。
-
-9012 下载流回归测试：将上述编译命令中的 `test_command_stream.c` 替换为 `test_download_stream.c`，输出文件改为 `/tmp/zynq-download-stream-test`，然后执行：
+在 ZMHT-ZYNQ-CAN 目录执行：
 
 ```sh
-ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1 timeout 20 /tmp/zynq-download-stream-test
+sh tests/run_host_tests.sh
 ```
 
-覆盖普通 CAN 的全部拆包位置、粘包、最大外层包边界、错位同步、错误包头、超限长度、旧 CAN 内层长度、模拟数据发送长度和通道、秒脉冲、广播组入队，以及两条真实连接替换时的半包隔离。测试保留旧命令分流；不启动 CAN 发送或 PPS 线程。
+脚本使用系统 gcc 构建本地主机程序，启用 AddressSanitizer、UndefinedBehaviorSanitizer 和 -fno-common；日志及测试程序保存至独立 /tmp/zmht-host-tests.* 目录，不覆盖 ARM 构建产物。常规单项运行限时30秒，C擦写及重试测试限时90秒；LeakSanitizer因当前环境不支持而关闭。
 
-广播并发回归：将编译命令中的测试源替换为 `test_broadcast_concurrency.c`，输出文件改为 `/tmp/zynq-broadcast_concurrency-test`，执行：
+|测试|覆盖|
+|---|---|
+|test_app_layout.c|固定原协议尺寸与关键字段偏移，检查共享状态初值及单点定义|
+|test_command_stream.c|9009真实生产组包与分发：逐位置拆包、粘包、超接收缓冲区连续流、错同步、超限长度、错误校验、短载荷、断连半包及版本查询|
+|test_download_stream.c|9012全部拆包位置、最大包、同步恢复、内层检查、模拟通道和长度、秒脉冲、广播组及连接替换半包隔离|
+|test_broadcast_concurrency.c|广播满队列、每次唤醒一组、重置、轮询、AB交替和六线程并发入队/出队/PPS/容量查询|
+|test_can_info_query.c|六路不同波特率和模式、逐路校验、通道计数及配置更新后的再次查询|
+|test_ringbuffer_safety.c|容量溢出、访问边界、分配故障注入及销毁回滚|
+|test_report_concurrency.c|六通道并发回包：不同模式类型隔离、逐通道计数及校验|
+|test_network_channel.c|不透明通道接口：发送事务、对端检查失败释放锁、旧连接撤下不影响新连接、描述符所有权及9010/9011共用生命周期|
+|test_network_reconnect.c|200次TCP连接替换、对端不读时新连接恢复、立即重绑定原端口、描述符计数、发现字段及两种FIFO容量格式|
+|test_upgrade_ports.c / .py|回环端口映射、UDP 发现、升级端口冲突降级、CAN 隔离、真实 TCP 分包和重连、BIT 校验、自动暂停、停机失败拒绝写入、重复执行保护、模拟重启应答。可设置 ZMHT_TEST_BIT 为本机 7z045 BIT 路径，默认使用合成文件。配套设置 ZMHT_TEST_ENV 指向 bootenv.bin，可同时验证重启核验代码对该烧录包的兼容性。|
+|test_upgrade_manager.c|分包CRC、整文件SHA、重复包、冲突包、控制者、异步执行、取消、失败恢复、跨进程生命周期查询及健康确认|
+|test_upgrade_restart.c|同启动不确认、错任务健康凭据、检查失败与重试、后续启动查询、凭据丢失、各阶段中断、设备身份、损坏记录及tmpfs能力降级|
+|test_upgrade_confirm.c|实际健康工具调用、同启动拒绝、检查失败与超时保留备份、设备身份、互斥检查、通过后清理及幂等清理|
+|test_upgrade_retry.c|生产C擦写编排：擦除/写入/回读失败各三次、第三次成功、首次成功及进度持久化失败|
+|test_upgrade_backend.c|内置C后端完整流程：临时文件模拟MTD、三次失败恢复、启动环境恢复、应用替换与恢复、坏备份拒绝恢复、落盘失败、锁、DMA及布局/挂载检查|
 
-```sh
-ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1 timeout 20 /tmp/zynq-broadcast_concurrency-test
-```
+新增网络及升级模块以 -Wall -Wextra -Werror 编译。升级测试只使用临时文件及显式注入的C模拟板端适配器，不访问真实MTD、不运行真实flash_erase/fw_setenv工具，不执行重启。网络测试使用 loopback 或 socketpair，不打开 CAN 设备。
 
-覆盖满队列、每次唤醒一组、重置关闭接收窗口、旧唤醒不能领取新组、轮询和 A/B 交替，以及六个线程并行进行两路入队/出队、PPS/重置和容量查询（每线程 10000 次循环）。不访问网络或硬件。当前环境运行 ThreadSanitizer 报 `unexpected memory mapping`，因此尚未完成 TSan 检查。
+2026-12-08接口整理后，测试通过net_channel公共接口发布/撤下连接，不直接读写内部socket或mutex。新增接口测试检查既有锁定与关闭责任不变；回归仍检查原协议字段、校验、容量布局和PPS队列规则。
 
-广播重置只清理尚未出队的组；已经取到发送线程本地的组按原行为继续发送。状态锁不覆盖 CAN write 或网络应答。该测试不验证板上 PPS 时序，也不覆盖其他模块的共享状态竞争。
+After the API cleanup, tests use public channel APIs rather than private socket/lock state. Contract tests retain existing lock scopes and close ownership; protocol/report/PPS regressions remain unchanged in intent.
 
-缓冲区边界与分配失败回滚测试：
+主程序拆分后，原业务测试通过app/app_internal.h获取内部测试接口，并链接独立应用.c模块，不再include main18.c。只调整入口封装、声明边界和链接方式，原测试场景及断言保持；新增test_app_layout.c固定旧协议尺寸、偏移与初值。应用源文件显式列入CMake及主机测试列表，避免遗漏或重复定义。
 
-```sh
-gcc -g -fsanitize=address,undefined \
-  ZMHT-ZYNQ-CAN/tests/test_ringbuffer_safety.c \
-  -o /tmp/zynq-ringbuffer-safety-test
-ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1 /tmp/zynq-ringbuffer-safety-test
-```
+After the main split, business tests include app/app_internal.h and link independent application objects instead of including main18.c. Existing scenarios/assertions remain, with a new layout/initial-state regression. Explicit CMake/test source lists prevent missing or duplicate definitions.
 
-测试直接包含生产缓冲区源码，以替换分配/释放函数进行故障注入。覆盖空集合、销毁后访问、调用方通道数大于实际分配数、容量计算溢出、六通道初始化的全部 13 个分配失败位置、正常满队列顺序读取及 100 次创建/销毁。分配跟踪检查每次回滚的未释放块数为零，无需 LeakSanitizer。不测试已有实例的重复初始化或并发销毁；调用方仍须保证初始化及销毁期间无并发访问。
+test_upgrade_manager.c另注入任务目录变为普通文件的存储故障，确认擦写前无法持久化时拒绝执行并撤销持久能力。跨启动测试使用合成boot_id，不在开发主机执行重启。健康工具测试只在临时目录中调用/bin/true、/bin/false与限时sleep；它们不是生产板端健康检查方案。
 
-CAN 信息查询回归：将第一条编译命令中的测试源替换为 `test_can_info_query.c`，输出文件改为 `/tmp/zynq-can-info-test`，运行：
+生产协议及模块调用关系见 ../docs/network-upgrade.md。ThreadSanitizer及板上驱动、PPS时序、真实Flash、断网和断电恢复不属于本地主机测试结论。
 
-```sh
-ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1 timeout 20 /tmp/zynq-can-info-test
-```
+## 融合版稳定性回归
 
-通过本地 socketpair 调用生产信息查询处理函数，检查六路不同波特率/模式、逐路内层校验和、通道计数，以及配置更改后的再次查询。外层长度字段、字节序和 9009 文本确认保留原行为。本批未调整外层校验范围及全局计数器的并发策略。
-
-版本查询回归同时检查 ARM 版本号和 ARM 程序类型。当前固件固定为普通 CAN 版本，
-`0xAC` 查询返回 `0x00000001`。CAN FD 版本需要将源码中的 `ARM_PROGRAM_TYPE`
-改为 `ARM_PROGRAM_CANFD` 后单独构建。
+从工程根目录执行 `sh tests/run_host_tests.sh`（包含 CAN 模式切换、配置失败和模拟批量处理）以及 `sh tests/run_ringbuffer_concurrency_test.sh`。依次执行 `src/rs422/tests/run_*_test.sh`，每个脚本用 sh 启动，避免并行争用测试端口。DMA 停机测试包含模拟单分配驱动的偏移、越界拒绝和释放顺序。混合上传测试使用本机 TCP，硬件采集与 CMA 分配仍需实板验证。
