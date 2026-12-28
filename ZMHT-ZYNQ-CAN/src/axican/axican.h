@@ -29,8 +29,11 @@ struct axican {
     struct axican_fd f_wr;
     struct axican_frame rx_frame;
     struct axican_frame tx_frame;
-    int count ;
-    int w_count ;
+    /* Application counters only. The 24-byte driver frame ABI is unchanged. */
+    unsigned long long count;
+    unsigned long long w_count;
+    unsigned int rx_report_drops;
+    unsigned int tx_report_drops;
 };
 
 /* 按flags无限等待读或写就绪；返回0就绪，-1失败。

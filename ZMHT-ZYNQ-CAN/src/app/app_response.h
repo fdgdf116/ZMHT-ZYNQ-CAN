@@ -19,7 +19,12 @@
 void app_event_send(EventLevel level, EventID id, int32_t error_code, const char *msg);
 void app_response_send_can_config(uint8_t can_id, uint32_t status);
 void app_response_send_can_info(CanConfigParam *devices, uint8_t total_count);
-void app_response_send_can_tx(uint8_t can_id,uint8_t type, uint8_t status,struct axican_frame *frame);
+/* Start before report producers. Stop after shutting down TCP, before joining producers. */
+int can_upload_start(void);
+void can_upload_stop(void);
+void can_upload_log_pressure(void);
+void app_response_send_can_tx(uint8_t can_id, uint8_t type, uint8_t status,
+                              const struct axican_frame *frame);
 void app_command_buffer_query(int sock, ReqPacket *req);
 void app_response_send_start_stop(uint8_t status);
 void app_response_send_broadcast_config(uint8_t status);

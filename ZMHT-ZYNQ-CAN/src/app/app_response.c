@@ -1,6 +1,6 @@
 /*
- * 应答反馈：保留事件、CAN回包及容量反馈的原有布局和锁范围。
- * Responses: retain event/CAN/capacity layouts and original lock scopes.
+ * 应答反馈：事件、控制应答及容量反馈。CAN 数据上报见 can_upload.c。
+ * Responses: events, control replies and buffer capacity. See can_upload.c for data.
  */
 #include "app_internal.h"
 
@@ -11,7 +11,6 @@
 static void app_response_send_status(CAN_Send_Response *response);
 static void app_buffer_snapshot(uint8_t ch, uint32_t values[6], void *context);
 static void app_build_buffer_report(MultiChannelBufResponse *report, int periodic);
-static void app_response_send_can_rx(int can_id, const struct axican_frame* frame);
 
 void app_event_send(EventLevel level, EventID id, int32_t error_code, const char *msg) {
     (void)error_code;
@@ -158,52 +157,6 @@ static void app_response_send_status(CAN_Send_Response *response) {
     net_channel_send_end(&net_response_channel);
 }
 
-void app_response_send_can_tx(uint8_t can_id,uint8_t type, uint8_t status,struct axican_frame *frame) {
-    if (net_channel_send_begin(&net_response_channel) != 0) {
-        printf("No data client connected, cannot send transmit response\n");
-        return;
-    }
-
-    ARM_PC_STATUS_DATA response;
-    memset(&response, 0, sizeof(response));
-
-    response.PC_arm_head = PC_ARM_STATUS_WORD;
-    response.PC_arm_length = reverse_4bytes(sizeof(ARM_PC_STATUS_DATA)-20);
-    response.PC_arm_conter=0;
-    response.PC_arm_commond=0;
-    response.pc_arm_check = 0;
-    response.pc_arm_chind =reverse_4bytes(can_id);
-
-
-    response.head = PC_STATUS_HEAD;
-    response.direction = 1;
-    response.type = type;
-    response.length = 0x30;
-    response.ch_id = can_id;
-    response.total_count = app_counter_peek_next();
-    response.ch_count = __atomic_add_fetch(&channel_frame_count[response.ch_id], 1, __ATOMIC_RELAXED);
-    response.idr=frame->can_id;
-    response.drcr=frame->can_dlc;
-    response.dw1r =frame->data[0];
-    response.dw2r = frame->data[1];
-    response.states = status;
-    response.xor_states = status ;
-    response.reserved2 = 0;
-
-    struct timespec ts;
-    clock_gettime(CLOCK_REALTIME, &ts);
-    response.timestamp = (uint64_t)ts.tv_sec * 1000000 + ts.tv_nsec / 1000;
-    response.xor_checksum=calculate_xor_checksum((uint8_t *)&response, sizeof(ARM_PC_STATUS_DATA) - 4);
-
-    ssize_t sent = net_channel_send_locked(&net_response_channel, &response, sizeof(response));
-    if (sent != sizeof(response)) {
-        perror("Failed to send transmit response");
-    } else {
-    }
-
-    net_channel_send_end(&net_response_channel);
-}
-
 static void app_buffer_snapshot(uint8_t ch, uint32_t values[6], void *context) {
     (void)context;
     values[0] = ringbuffer_32ch_avail(&g_data_buf_set, ch, 32);
@@ -314,180 +267,6 @@ void app_response_send_version(uint16_t req_counter, uint32_t version) {
     }
 
     net_channel_send_end(&net_response_channel);
-}
-
-static void app_response_send_can_rx(int can_id, const struct axican_frame* frame) {
-    // 1. 初始化响应结构体（避免脏数据）
-    CAN_ARM_PC_DATA can_resp = {0};
-    can_resp.PC_ARM_DATE_HEAD = PC_ARM_STATUS_WORD;
-    can_resp.PC_ARM_DATE_LENGTH = reverse_4bytes(sizeof(CAN_ARM_PC_DATA)-20);
-    can_resp.PC_ARM_DATE_COUNTER =0;
-    can_resp.PC_ARM_DATE_COMMAND = 0;
-    can_resp.PC_ARM_CHIND =reverse_4bytes( can_id);
-
-    can_resp.head = PC_STATUS_HEAD;
-    can_resp.direction = 0x1;
-    can_resp.type = 0x81;
-    can_resp.length = 0x30;  // 固定长度（需确认是否与上位机协议一致）
-    can_resp.ch_id = can_id;
-    can_resp.total_count = app_counter_next();
-
-    // 从struct axican_frame中获取CAN ID和数据长度
-    can_resp.idr = frame->can_id;
-    can_resp.drcr = frame->can_dlc;
-
-    // 2. 更新通道帧计数（处理溢出）
-    can_resp.ch_count = __atomic_add_fetch(&channel_frame_count[can_id], 1, __ATOMIC_RELAXED);
-    can_resp.idr=frame->can_id;
-    can_resp.drcr= frame->can_dlc>>28;
-
-    // 3. 填充数据（从struct axican_frame的data字段获取）
-    can_resp.dw1r = frame->data[0];  // 协议：仅取data[0]作为dw1r
-    can_resp.dw2r = frame->data[1];
-
-    // 4. 使用传入的时间戳
-    can_resp.timestamp = frame->timestamp;
-
-    // 计算校验和
-    const size_t checksum_len = sizeof(CAN_ARM_PC_DATA) - sizeof(can_resp.xor_checksum);
-    can_resp.xor_checksum = calculate_xor_checksum((uint8_t *)&can_resp, checksum_len);
-
-    // 5. 发送给上位机（加锁保护socket资源）
-    if (net_channel_send_begin(&net_response_channel) != 0) {
-        printf("[CAN%d(NORMAL)] 警告：无上位机连接（端口%d),跳过发送\n", can_id, TCP_PORT2);
-        return;
-    }
-
-    // 发送响应（检查send返回值，处理部分发送场景）
-    const ssize_t sent_len = net_channel_send_locked(&net_response_channel, &can_resp, sizeof(can_resp));
-    if (sent_len < 0) {
-        fprintf(stderr, "[CAN%d(NORMAL)] 错误：发送上位机失败: %s\n", can_id, strerror(errno));
-    } else if (sent_len != sizeof(can_resp)) {
-        printf("[CAN%d(NORMAL)] 错误：发送长度不完整（发送：%zd字节,期望：%zu字节)\n",
-               can_id, sent_len, sizeof(can_resp));
-    } else {
-    }
-    net_channel_send_end(&net_response_channel);
-}
-
-void* can_tx_report_run(void* parameter) {
-    if (!parameter)
-    {
-        printf("[出队线程] 无效参数，线程退出\n");
-        return NULL;
-    }
-
-    // 获取CAN通道ID并释放参数内存
-    int can_id = *(int*)parameter;
-    free(parameter);
-
-    can_use_normal_sched(can_id, "TX REPORT", 0);
-
-    // 批量处理配置
-    struct axican_frame dequeue_batch[DEQUEUE_BATCH_SIZE];  // 从缓冲区读取的帧数组
-    int actual_count = 0;                                   // 实际读取帧数
-    uint32_t get_result;
-    uint8_t report_type = 0;
-
-
-    while (running)
-    {
-
-        actual_count = 0;
-        // 最多读取DEQUEUE_BATCH_SIZE帧，但不超过缓冲区中实际存在的帧数
-        uint32_t queued_frames = ringbuffer_32ch_len(&g_poll_buf_set, can_id, 6);
-        uint32_t read_count = (queued_frames < DEQUEUE_BATCH_SIZE) ?
-                             queued_frames : DEQUEUE_BATCH_SIZE;
-
-        for (uint32_t i = 0; i < read_count; i++)
-        {
-            // 从指定通道读取一帧数据
-            get_result = ringbuffer_32ch_get(&g_poll_buf_set, can_id,&dequeue_batch[i],6);
-            if (get_result == 1)
-            {
-                actual_count++;  // 读取成功，计数+1
-            }
-            else
-            {
-                // 读取失败（通常是缓冲区已空），退出循环
-                break;
-            }
-        }
-        uint8_t data_mode = __atomic_load_n(&can_configs[can_id].can_type, __ATOMIC_ACQUIRE);
-        if(data_mode == ALONG_MODE)
-        {
-            //82是CAN在单机模式情况下，收到的数据
-            report_type=0x82;
-        }
-        else if(data_mode == NORMAL_MODE)
-        {
-            //80是正常情况下，收到的数据
-            report_type=0x80;
-        }
-        /* ---- 3. 处理读取到的帧数据 ---- */
-        if (actual_count > 0)
-        {
-            /* 遍历处理每帧数据 */
-            for (int i = 0; i < actual_count; i++)
-            {
-                struct axican_frame *can_frame = &dequeue_batch[i];
-                app_response_send_can_tx(can_id, report_type,1, can_frame);
-            }
-        }
-        else
-        {
-            /* 缓冲区为空，短暂休眠减少CPU占用 */
-            usleep(1000);
-        }
-    } /* end while(running) */
-
-    printf("[CAN%d] 处理线程退出\n", can_id);
-    return NULL;
-}
-
-void* can_rx_report_run(void* parameter) {
-    if (!parameter)
-    {
-        printf("[出队线程] 无效参数，线程退出\n");
-        return NULL;
-    }
-
-    // 获取CAN通道ID并释放参数内存
-    int can_id = *(int*)parameter;
-    free(parameter);
-
-    can_use_normal_sched(can_id, "RX REPORT", 0);
-
-    // 批量处理配置
-    struct axican_frame dequeue_batch[DEQUEUE_BATCH_SIZE];  // 从缓冲区读取的帧数组
-    int actual_count = 0;                                   // 实际读取帧数
-    while (running)
-    {
-        /* 模式检查与出队是一个事务，避免切入单机模式后继续抢占RX帧。
-         * Check mode and dequeue together so ALONG has sole RX ownership after a switch.
-         */
-        actual_count = can_rx_take_frames(can_id, NORMAL_MODE,
-                                          dequeue_batch, DEQUEUE_BATCH_SIZE);
-        /* ---- 3. 处理读取到的帧数据 ---- */
-        if (actual_count > 0)
-        {
-            /* 遍历处理每帧数据 */
-            for (int i = 0; i < actual_count; i++)
-            {
-                struct axican_frame *can_frame = &dequeue_batch[i];
-
-                app_response_send_can_rx(can_id, can_frame);
-            }
-        }
-        else
-        {
-            /* 缓冲区为空，短暂休眠减少CPU占用 */
-            usleep(1000);
-        }
-    } /* end while(running) */
-
-    printf("[CAN%d] 处理线程退出\n", can_id);
-    return NULL;
 }
 
 void *net_buffer_report_run(void *arg) {

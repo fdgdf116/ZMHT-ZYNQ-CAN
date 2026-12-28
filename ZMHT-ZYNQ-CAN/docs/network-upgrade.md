@@ -52,6 +52,10 @@ flowchart TD
     TCP --> DATA[9012 app_download_parse 原数据解析]
     DATA --> QUEUE[原 CAN 模拟及广播队列]
     QUEUE --> CANWORK[原 CAN 工作线程]
+    CANWORK --> RINGS[各通道 RX 和 TX 反馈环形队列]
+    RINGS --> PENDING[各通道 9010 待发送队列]
+    PENDING --> SENDER[can_9010_tx 轮询批量发送]
+    SENDER --> CHANNEL
     SNAPSHOT[app_buffer_snapshot 读取各类余量] --> REPORT[can_buffer_report_build]
     REPORT --> PERIODIC[9012 周期容量上报]
     REPORT --> QUERY[9010 容量查询应答]
@@ -91,7 +95,8 @@ The former main18.c is now a 10-line entry point. Application modules compile in
 |src/app/app_common.c / app_common.h|计数、字节序、原异或校验和调度设置|app_counter_* / reverse_* / calculate_xor_checksum|
 |src/app/app_commands.c / app_commands.h|CAN配置、查询、启停及版本命令|app_command_can_* / app_command_version_query|
 |src/app/app_download.c / app_download.h|9012连接、半包缓存、验证及原入队流程|net_client_handle_download / app_download_parse|
-|src/app/app_response.c / app_response.h|CAN回包、事件、容量反馈和反馈线程|app_response_send_* / app_event_send|
+|src/app/app_response.c / app_response.h|控制回包、事件和容量反馈|app_response_send_* / app_event_send|
+|src/app/can_upload.c|CAN 数据上报出队、分通道缓存、9010 批量发送和压力统计|can_rx_report_run / can_tx_report_run / can_upload_start / can_upload_stop|
 |src/app/app_network.c / app_network.h|连接现有网络和升级服务，路由原命令|app_network_start / net_client_handle_command|
 |src/app/can_io.c / can_io.h|CAN读取、普通发送、发送反馈监控|can_rx_run / can_tx_run / can_tx_monitor_run|
 |src/app/can_simulator.c / can_simulator.h|原模拟匹配、等待及响应发送|can_simulator_run|
@@ -144,11 +149,13 @@ Do not call another locking API on the same channel within a send scope. Constru
 
 内置化减少部署组件，但升级线程与业务进程共享生命周期；进程崩溃会中断C升级流程，不能代替独立恢复引导或A/B分区。遇到崩溃、掉电或系统不能启动时，仍按后述未知结果及人工恢复边界处理，不承诺自动恢复。
 
-清理了未调用的链表队列、旧网络空模块、旧升级示例头、未使用的flashcp实现及主文件中的旧缓冲管理和模拟路径。保留src/zmuav_pl2ps_irq.c，这是板端内核模块源码，不能因未编入用户态程序而删除。工作区已有的单帧500微秒间隔保留。
+清理了未调用的链表队列、旧网络空模块、旧升级示例头、未使用的flashcp实现及主文件中的旧缓冲管理和模拟路径。保留src/zmuav_pl2ps_irq.c，这是板端内核模块源码，不能因未编入用户态程序而删除。普通 CAN 有数据时连续发送，未加固定帧间延时。
 
 ## 原协议兼容边界
 
 9009、9010、9011、9012端口保持原用途。9012下载数据仍使用原20字节外层头和原内层协议。普通发送、多包收齐发送、模拟匹配、广播组队列及PPS调度沿用原业务路径。
+
+9010 一次可连续发送多条独立的 68 字节 CAN 上报。上位机须按协议头和长度解析 TCP 字节流。队列容量、断线行为和板端验证见 [CAN 与 422 并发审查](can-422-concurrency.md)。
 
 FIFO容量报文仍为816字节，单通道记录25字节、共32路。周期报文仍从9012发送，启动延迟约5秒、间隔500微秒；六路有效CAN通道读取原缓冲容量，26路未支持通道填原0xFFFFFFFF标记。原0x0100主动查询仍从9010回复，并保留其原来的零外层头及其余通道零填充。周期与查询历史格式不同，当前没有擅自统一线上的格式。
 

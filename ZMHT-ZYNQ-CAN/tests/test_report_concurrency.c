@@ -7,6 +7,7 @@ int main(void)
     assert(ringbuffer_32ch_init(&g_poll_buf_set, sizeof(struct axican_frame), 128, AXICAN_MAX) == 0);
     int pair[2]; assert(socketpair(AF_UNIX, SOCK_STREAM, 0, pair) == 0);
     assert(net_channel_attach(&net_response_channel, pair[0], NET_RESPONSE_PORT) == 0);
+    assert(can_upload_start() == 0);
     pthread_t threads[AXICAN_MAX];
     for (int ch = 0; ch < AXICAN_MAX; ++ch) {
         can_configs[ch].can_type = ch % 2 ? ALONG_MODE : NORMAL_MODE;
@@ -36,6 +37,7 @@ int main(void)
     for (unsigned ch = 0; ch < AXICAN_MAX; ++ch) {
         pthread_join(threads[ch], NULL); assert(counts[ch] == FRAMES);
     }
+    can_upload_stop();
     net_channel_detach(&net_response_channel, pair[0]);
     close(pair[0]); close(pair[1]);
     ringbuffer_32ch_destroy(&g_poll_buf_set, AXICAN_MAX);

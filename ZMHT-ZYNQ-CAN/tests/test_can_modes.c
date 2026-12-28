@@ -164,6 +164,7 @@ static void test_simulator_batch_tail(void) {
     axican_test[0].id = 0;
     axican_test[0].f_wr.fd = 1; /* All rules have send_len=0; no device writes. */
     __atomic_store_n(&can_configs[0].can_type, ALONG_MODE, __ATOMIC_RELEASE);
+    assert(can_upload_start() == 0);
     pthread_t simulator;
     assert(pthread_create(&simulator, NULL, can_simulator_run, &axican_test[0]) == 0);
 
@@ -176,6 +177,7 @@ static void test_simulator_batch_tail(void) {
     }
     assert(ringbuffer_32ch_len(&g_can_buf_set, 0, AXICAN_MAX) == 0);
     running = 0;
+    can_upload_stop();
     assert(pthread_join(simulator, NULL) == 0);
     running = 1;
     net_channel_detach(&net_response_channel, replies[0]);

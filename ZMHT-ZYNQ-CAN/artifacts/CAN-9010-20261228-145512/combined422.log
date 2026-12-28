@@ -1,0 +1,6 @@
+create data server success......
+new thread:131450384934464;policy:0;priority:0
+[NET 9014] sender ready, DMA payload limit: 1048576 bytes
+[422] accept fd=5 peer=127.0.0.1:41160
+[NET 9014] connected fd=5 pending_fifo=0 pending_dma=0
+PASS continuous 9014: cpu=0 policy=SCHED_OTHER duration=15s fifo_channels=16 fifo_frames=130384 dma_blocks=4075 dma_bytes=8545894400 fifo_backpressure=15251056 dma_backpressure=11228

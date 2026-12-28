@@ -9,7 +9,7 @@ CC=${CC:-gcc}
 flags='-D_GNU_SOURCE -fno-common -g -fsanitize=address,undefined -pthread -I src -I src/axican'
 network='src/network/net_protocol.c src/network/net_tcp.c src/network/net_channel.c src/network/net_discovery.c src/network/can_buffer_report.c'
 upgrade='src/upgrade/upgrade_manager.c src/upgrade/upgrade_store.c src/upgrade/upgrade_backend.c src/upgrade/upgrade_retry.c src/upgrade/upgrade_io.c'
-application='src/upgrade/upgrade_network.c src/app/app_runtime.c src/app/app_state.c src/app/app_common.c src/app/app_commands.c src/app/app_download.c src/app/app_response.c src/app/app_network.c src/app/can_io.c src/app/can_simulator.c src/app/can_broadcast.c'
+application='src/upgrade/upgrade_network.c src/app/app_runtime.c src/app/app_state.c src/app/app_common.c src/app/app_commands.c src/app/app_download.c src/app/app_response.c src/app/can_upload.c src/app/app_network.c src/app/can_io.c src/app/can_simulator.c src/app/can_broadcast.c'
 export ASAN_OPTIONS=detect_leaks=0
 export UBSAN_OPTIONS=halt_on_error=1
 $CC -D_GNU_SOURCE -std=c11 -Wall -Wextra -Werror -pthread -I src \
@@ -33,6 +33,12 @@ for test in app_layout command_stream download_stream broadcast_concurrency can_
     timeout 30 "$out/$test" > "$out/$test.log" 2>&1 || { cat "$out/$test.log"; exit 1; }
     echo "PASS $test"
 done
+$CC $flags tests/test_can_upload_mixed.c $application src/ringbuffer_channels.c src/axican/axican.c $network $upgrade \
+    -Wl,--wrap=net_tcp_send_all -o "$out/can_upload_mixed"
+timeout 45 "$out/can_upload_mixed" > "$out/can_upload_mixed.log" 2>&1 || {
+    cat "$out/can_upload_mixed.log"; exit 1;
+}
+grep '^PASS' "$out/can_upload_mixed.log"
 $CC $flags tests/test_can_modes.c $application src/ringbuffer_channels.c src/axican/axican.c $network $upgrade \
     -Wl,--wrap=axican_set_baud -Wl,--wrap=axican_set_mode -o "$out/can_modes" 2> "$out/can_modes.build.log"
 timeout 30 "$out/can_modes" > "$out/can_modes.log" 2>&1 || { cat "$out/can_modes.log"; exit 1; }

@@ -48,8 +48,9 @@ int app_run(void) {
     pthread_t along_data_tid[AXICAN_MAX];
     pthread_t bcast_send_tid[AXICAN_MAX];
     pthread_t pps_tid;
-    pthread_t dequeue_tid_1[AXICAN_MAX];   /* 第一组出队线程 */
-    pthread_t dequeue_tid_2[AXICAN_MAX];   /* 第二组出队线程 */
+    pthread_t report_workers[2 * AXICAN_MAX];
+    unsigned worker_count = 0;
+    int report_error = 0;
     unsigned int baud, mode;
     int pps_thread_started = 0;
     int report_thread_started = 0;
@@ -202,7 +203,13 @@ int app_run(void) {
         }
     }
 
+    ret = can_upload_start();
+    if (ret != 0) {
+        fprintf(stderr, "CAN 9010 upload thread: %s\n", strerror(ret));
+        return -1;
+    }
     if (app_network_start() != 0) {
+        can_upload_stop();
         perror("start application network");
         return -1;
     }
@@ -217,26 +224,33 @@ int app_run(void) {
     } else {
         pps_thread_started = 1;
     }
-    //创建监控线程线程将读取队列发送给上位机
-    for (int i = 0; i < AXICAN_MAX; ++i) {
-        int *arg = malloc(sizeof(int));
-        *arg = i;
-        pthread_create(&dequeue_tid_1[i], NULL, can_tx_report_run, arg);
-    }
-
-    /* 第二组：can_rx_report_run */
-    for (int i = 0; i < AXICAN_MAX; ++i) {
-        int *arg = malloc(sizeof(int));
-        *arg = i;
-        pthread_create(&dequeue_tid_2[i], NULL, can_rx_report_run, arg);
+    /* Never run silently with an unserviced RX or feedback queue. */
+    for (unsigned i = 0; i < 2 * AXICAN_MAX; ++i) {
+        int *arg = malloc(sizeof(*arg));
+        if (arg) {
+            *arg = i % AXICAN_MAX;
+            report_error = pthread_create(&report_workers[i], NULL,
+                i < AXICAN_MAX ? can_tx_report_run : can_rx_report_run, arg);
+        } else {
+            report_error = ENOMEM;
+        }
+        if (report_error) {
+            free(arg);
+            fprintf(stderr, "CAN 9010 report worker %u: %s\n", i, strerror(report_error));
+            running = 0;
+            break;
+        }
+        ++worker_count;
     }
 
     while (running) {
         sleep(1);
+        can_upload_log_pressure();
     }
 
     upgrade_network_stop();
     net_tcp_stop();
+    can_upload_stop();
     net_discovery_stop();
     upgrade_manager_stop();
     if (report_thread_started) pthread_join(report_tid, NULL);
@@ -272,10 +286,8 @@ int app_run(void) {
         }
     printf("All CAN threads exited and devices closed\n");
     /* 2. 等待两组出队线程 */
-    for (int i = 0; i < AXICAN_MAX; ++i) {
-        pthread_join(dequeue_tid_1[i], NULL);
-        pthread_join(dequeue_tid_2[i], NULL);
-    }
+    for (unsigned i = 0; i < worker_count; ++i)
+        pthread_join(report_workers[i], NULL);
 
 
     if (pps_thread_started) {
@@ -296,6 +308,6 @@ int app_run(void) {
         pthread_cond_destroy(&g_bcast_wake[i].cond);
     }
 
-    printf("All resources released, exit successfully\n");
-    return 0;
+    printf("All resources released\n");
+    return report_error ? -1 : 0;
 }

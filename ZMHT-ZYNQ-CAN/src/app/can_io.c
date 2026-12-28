@@ -87,11 +87,8 @@ static int axican_read_data_t(int fd, int flags, int id, struct axican_frame *te
 
         // 将数据写入环形缓冲区（指定通道为id）
         put_result = ringbuffer_32ch_put(&g_poll_buf_set, id, tecv_frame, max_channel);
-        if (put_result == 0) {
-            printf("[CAN%d] 警告: 缓冲区满，监控线程，第%d帧写入失败\n", id, i);
-            // 可根据需求选择继续或退出
-            // break;
-        }
+        if (!put_result)
+            __atomic_fetch_add(&axican_test[id].tx_report_drops, 1u, __ATOMIC_RELAXED);
     }
 
     return frame_count;
@@ -133,11 +130,8 @@ static int axican_read_data(int fd, int flags, int id, struct axican_frame *recv
 
         // 将数据写入环形缓冲区（指定通道为id）
         put_result = ringbuffer_32ch_put(&g_can_buf_set, id, recv_frame, max_channel);
-        if (put_result == 0) {
-            printf("[CAN%d] 警告: 缓冲区满，第%d帧写入失败\n", id, i);
-            // 可根据需求选择继续或退出
-            // break;
-        }
+        if (!put_result)
+            __atomic_fetch_add(&axican_test[id].rx_report_drops, 1u, __ATOMIC_RELAXED);
     }
 
     return frame_count;

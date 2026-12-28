@@ -1,0 +1,6 @@
+write out of bounds! offset+len=0x2000001 > map_size=0x2000000
+read out of bounds! offset+len=0x1 > map_size=0x2000000
+8.bind errno=98:Address already in use!!!!!!8.bind errno=98:Address already in use!!!!!!PASS TCP send: short writes, EINTR/EAGAIN, deadline, invalid state, bind cleanup
+PASS 9016: complete sync records, split reads, FIFO interleave, disconnect 6
+PASS 9016 -> UART -> 9014: 16 channels, one header per request including 545 bytes
+Mixed tests passed: DMA/FIFO routing, wire formats, 16 channels, 1553 invalid requests, capacity reports, reconnect and active-client shutdown

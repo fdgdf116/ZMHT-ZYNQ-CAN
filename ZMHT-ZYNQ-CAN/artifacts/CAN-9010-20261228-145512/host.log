@@ -1,0 +1,25 @@
+Test artifacts: /tmp/zmht-host-tests.0lrZcZ
+PASS integration_supervisor
+PASS can_poll
+PASS capacity_cadence
+Upgrade TCP 9007: Address already in use
+Upgrade listeners unavailable; CAN remains enabled
+[BIT] CAN writes paused, 422/DMA stopped
+PASS isolated CAN, BIT READY, pause failure, duplicate APPLY, mock reboot ACK: 4134
+PASS app_layout
+PASS command_stream
+PASS download_stream
+PASS broadcast_concurrency
+PASS can_info_query
+PASS report_concurrency
+PASS CAN duplex 798720 reports, 6241 batches, max 128
+PASS 9010 reconnect with pending reports
+PASS can_modes
+PASS ringbuffer_safety
+PASS network_channel
+PASS network_reconnect
+PASS upgrade_manager
+PASS upgrade_restart
+PASS upgrade_confirm
+PASS upgrade_retry
+PASS upgrade_backend

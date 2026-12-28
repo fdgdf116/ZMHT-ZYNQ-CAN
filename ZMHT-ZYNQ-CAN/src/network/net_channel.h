@@ -27,6 +27,9 @@ void net_channel_detach(net_channel *channel, int socket_fd);
  * Check channel and listener ownership; nonzero means current.
  */
 int net_channel_is_current(net_channel *channel, int socket_fd, uint16_t port);
+/* Lock-free snapshot for queued output. Zero means disconnected. Check again
+ * inside the send scope so an fd reused after reconnect cannot receive old data. */
+uint32_t net_channel_session(const net_channel *channel);
 
 /* 发布上行通道，忽略输入直至断开后撤下；调用者负责最终close。
  * Publish an output channel, drain input until disconnect, then detach.

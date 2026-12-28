@@ -51,6 +51,7 @@ set(DIR_SRCS
     src/app/app_commands.c
     src/app/app_download.c
     src/app/app_response.c
+    src/app/can_upload.c
     src/app/app_network.c
     src/app/can_io.c
     src/app/can_simulator.c

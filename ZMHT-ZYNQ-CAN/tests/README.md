@@ -17,6 +17,7 @@ sh tests/run_host_tests.sh
 |test_can_info_query.c|六路不同波特率和模式、逐路校验、通道计数及配置更新后的再次查询|
 |test_ringbuffer_safety.c|容量溢出、访问边界、分配故障注入及销毁回滚|
 |test_report_concurrency.c|六通道并发回包：不同模式类型隔离、逐通道计数及校验|
+|test_can_upload_mixed.c|使用生产代码 src/app/can_upload.c，六路同时接收和发送反馈，验证网络锁占用时仍可出队、慢读恢复、满队列、批次上限、顺序、校验和旧连接待发数据隔离|
 |test_network_channel.c|不透明通道接口：发送事务、对端检查失败释放锁、旧连接撤下不影响新连接、描述符所有权及9010/9011共用生命周期|
 |test_network_reconnect.c|200次TCP连接替换、对端不读时新连接恢复、立即重绑定原端口、描述符计数、发现字段及两种FIFO容量格式|
 |test_upgrade_ports.c / .py|回环端口映射、UDP 发现、升级端口冲突降级、CAN 隔离、真实 TCP 分包和重连、BIT 校验、自动暂停、停机失败拒绝写入、重复执行保护、模拟重启应答。可设置 ZMHT_TEST_BIT 为本机 7z045 BIT 路径，默认使用合成文件。配套设置 ZMHT_TEST_ENV 指向 bootenv.bin，可同时验证重启核验代码对该烧录包的兼容性。|
