@@ -1,4 +1,4 @@
-/* Production 9012 parser and connection lifecycle; no CAN hardware needed. */
+/* Production 9012 parser, normal TX and connection lifecycle; no CAN hardware needed. */
 #define main can_application_main
 #include "../src/main18.c"
 #undef main
@@ -56,6 +56,49 @@ static pthread_t start_client(int *pair) {
     }
     assert(registered);
     return tid;
+}
+
+static void expect_driver_write(int fd, unsigned index) {
+    struct pollfd pfd = {.fd = fd, .events = POLLIN};
+    assert(poll(&pfd, 1, 1000) == 1);
+    struct axican_frame out;
+    assert(recv(fd, &out, sizeof(out), MSG_TRUNC) == sizeof(out));
+    assert(out.can_id == 0x120 + index && out.can_dlc == (8u << 28));
+    assert(out.data[0] == index && out.data[1] == ~index);
+}
+
+static void check_normal_tx(DownloadStream *stream) {
+    /* One datagram per driver write. Do not supply frame 1 until frame 0 arrives. */
+    int pair[2];
+    assert(socketpair(AF_UNIX, SOCK_DGRAM, 0, pair) == 0);
+    assert(pthread_mutex_init(&can_write_mutex[0], NULL) == 0);
+    struct axican device = {.id = 0, .f_wr.fd = pair[0]};
+    can_configs[0].state = CAN_STATE_OPENED;
+    pthread_t sender_tid;
+    assert(pthread_create(&sender_tid, NULL, axican_data_send_thread, &device) == 0);
+
+    const uint16_t fields[][2] = {
+        {44, 0}, {44, 1}, {44, 43}, {44, 43}, {300, 299}, {0, 0}, {1, 0}
+    };
+    const unsigned count = sizeof(fields) / sizeof(fields[0]);
+    uint8_t packet[128];
+    for (unsigned i = 0; i < count; i++) {
+        PC_ARM_DATA_DATA f = {.head = PC_STATUS_HEAD, .type = 1, .length = sizeof(f),
+            .ch_id = 0, .idr = 0x120 + i, .drcr = 8u << 28,
+            .dw1r = htonl(i), .dw2r = htonl(~i),
+            .packets_sum = fields[i][0], .packets_no = fields[i][1]};
+        f.xor_checksum = calculate_xor_checksum((uint8_t *)&f, sizeof(f) - 4);
+        feed(stream, packet, packet_make(packet, 1, &f, sizeof(f)));
+        if (i == 0) expect_driver_write(pair[1], 0);
+    }
+    for (unsigned i = 1; i < count; i++) expect_driver_write(pair[1], i);
+    running = 0;
+    assert(pthread_join(sender_tid, NULL) == 0);
+    assert(device.w_count == count);
+    assert(ringbuffer_32ch_len(&g_data_buf_set, 0, 32) == 0);
+    pthread_mutex_destroy(&can_write_mutex[0]);
+    close(pair[0]);
+    close(pair[1]);
 }
 
 int main(void) {
@@ -191,6 +234,7 @@ int main(void) {
     assert(data_download_socket == -1);
     close(first[0]);
     close(second[0]);
+    check_normal_tx(stream);
     free(stream);
     free(other);
     ringbuffer_32ch_destory(&g_data_buf_set, 32);

@@ -20,7 +20,9 @@ ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1 /tmp/zynq-command-stre
 ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1 timeout 20 /tmp/zynq-download-stream-test
 ```
 
-覆盖普通 CAN 的全部拆包位置、粘包、最大外层包边界、错位同步、错误包头、超限长度、旧 CAN 内层长度、模拟数据发送长度和通道、秒脉冲、广播组入队，以及两条真实连接替换时的半包隔离。测试保留旧命令分流；不启动 CAN 发送或 PPS 线程。
+覆盖普通 CAN 的全部拆包位置、粘包、最大外层包边界、错位同步、错误包头、超限长度、旧 CAN 内层长度、模拟数据发送长度和通道、秒脉冲、广播组入队，以及两条真实连接替换时的半包隔离。
+
+普通 CAN 发送测试启动实际发送线程，用本地数据报套接字模拟驱动。仅下发总数标为 44 的首帧，确认该帧直接写出后再下发其余帧。覆盖跳号、重复序号、总数超过 255 和总数为 0 的情况，逐帧核对写入顺序、CAN ID、DLC 和数据。测试不启动 PPS 线程。
 
 广播并发回归：将编译命令中的测试源替换为 `test_broadcast_concurrency.c`，输出文件改为 `/tmp/zynq-broadcast_concurrency-test`，执行：
 
@@ -54,3 +56,34 @@ ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1 timeout 20 /tmp/zynq-c
 版本查询回归同时检查 ARM 版本号和 ARM 程序类型。当前固件固定为普通 CAN 版本，
 `0xAC` 查询返回 `0x00000001`。CAN FD 版本需要将源码中的 `ARM_PROGRAM_TYPE`
 改为 `ARM_PROGRAM_CANFD` 后单独构建。
+
+### 9010 六路双向上传与环形队列并发测试
+
+每路接收和发送反馈共享 2 MiB 上报数据区，当前每条记录占 32 字节，可容纳 65,536 条。测试阻塞网络发送，每路分别注入 32,768 条接收和 32,768 条反馈，检查六路均可入队。发送线程最多已取走一批 128 条。恢复发送后首轮按 1 MiB 分块读取，保留不足 68 字节的尾部并与下一块拼接。后续轮次按 61 条一组读取，逐条核对报文。
+
+启动日志的 `nice` 为实际值。9010 发送线程申请 -3，驱动接收和发送反馈监控申请 -2，接收和反馈上报线程申请 -1。主线程、普通发送、单机模拟和广播使用 0，PPS 及 TCP 监听、连接和 9012 余量反馈线程继承主线程的设置。
+
+在 `ZMHT-ZYNQ-CAN` 目录使用主机 GCC 执行以下命令。测试使用本地 socketpair 和模拟驱动，不需要 CAN 板卡。
+
+```sh
+(
+  set -eu
+  out=$(mktemp -d)
+  trap 'rm -rf "$out"' EXIT
+  export ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1
+  gcc -D_GNU_SOURCE -g -fno-common -pthread -fsanitize=address,undefined \
+    -Isrc -Isrc/axican tests/test_can_upload_mixed.c \
+    src/ringbuffer_channels.c src/axican/axican.c \
+    -Wl,--wrap=send,--wrap=axican_get_frame_count,--wrap=axican_read -o "$out/upload"
+  timeout 60 "$out/upload" 2>"$out/upload.log" || { cat "$out/upload.log"; exit 1; }
+  cat "$out/upload.log"
+  test "$(grep -c '^\[CAN ring full\]' "$out/upload.log")" -eq 1
+  test "$(grep -c '^\[CAN 9010\].*upload_peak=58983/65536' "$out/upload.log")" -eq 1
+  test "$(grep -c 'upload_peak=' "$out/upload.log")" -eq 2
+  gcc -g -pthread -fsanitize=address,undefined -Isrc \
+    tests/test_ringbuffer_concurrency.c src/ringbuffer_channels.c -o "$out/ring"
+  timeout 40 "$out/ring"
+)
+```
+
+上传测试先故意填满两个软件环，验证接收和发送反馈各 1024 次入队失败只生成一条汇总。随后验证 90% 水位、六路收发反馈报文的顺序、校验和、短写续传、慢读及重连隔离。断开对端和停止读取会触发预期的发送错误。主机无权提高线程优先级时按默认优先级运行。环形队列测试覆盖并发读写、容量查询和 32 位索引回绕。

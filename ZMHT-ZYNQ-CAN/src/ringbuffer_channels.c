@@ -125,22 +125,16 @@ static void ringbuffer_copy_in(ring_buffer_t *rb, const void *src, uint32_t len,
 	memcpy(rb->data + off_bytes, src, first_copy);
 	memcpy(rb->data, (const uint8_t*)src + first_copy, copy_bytes - first_copy);
 
-	// 4. 内存屏障：确保数据写入完成后再更新指针（多线程安全）
-	__sync_synchronize();
-}
-
-/**
- * @brief 内部函数：计算缓冲区未使用的元素个数
- */
-static inline unsigned int ringbuffer_unused(ring_buffer_t *rb)
-{
-	return (rb->mask + 1) - (rb->in - rb->out);
+	// 调用方完整拷贝后通过 release 发布索引。
+	// The caller publishes the index with release ordering after this copy.
 }
 
 uint32_t ringbuffer_put(ring_buffer_t *rb, const void *buf, uint32_t len)
 {
     uint32_t unused_elem = 0;
 	uint32_t put_elem = 0;  // 实际写入的元素个数
+	uint32_t in;
+	uint32_t out;
 
 	// 1. 校验参数
 	if (rb == NULL || buf == NULL || len == 0) {
@@ -156,14 +150,16 @@ uint32_t ringbuffer_put(ring_buffer_t *rb, const void *buf, uint32_t len)
 	}
 
 	// 3. 检查缓冲区剩余空间
-	unused_elem = ringbuffer_unused(rb);
+	in = __atomic_load_n(&rb->in, __ATOMIC_RELAXED);
+	out = __atomic_load_n(&rb->out, __ATOMIC_ACQUIRE);
+	unused_elem = in - out >= rb->mask + 1 ? 0 : (rb->mask + 1) - (in - out);
 	if (put_elem > unused_elem) {
 		return 0;  // 空间不足，写入失败
 	}
 
 	// 4. 拷贝数据并更新写入指针
-	ringbuffer_copy_in(rb, buf, put_elem, rb->in);
-	rb->in += put_elem;
+	ringbuffer_copy_in(rb, buf, put_elem, in);
+	__atomic_store_n(&rb->in, in + put_elem, __ATOMIC_RELEASE);
 
 	return put_elem;
 }
@@ -190,14 +186,14 @@ static void ringbuffer_copy_out(ring_buffer_t *rb, void *dst, uint32_t len, uint
 	memcpy(dst, rb->data + off_bytes, first_copy);
 	memcpy((uint8_t*)dst + first_copy, rb->data, copy_bytes - first_copy);
 
-	// 4. 内存屏障：确保数据读取完成后再更新指针（多线程安全）
-	__sync_synchronize();
+	// 调用方完整拷贝后通过 release 归还槽位。
+	// The caller releases the slot only after the complete element is copied.
 }
 
 /**
  * @brief 内部函数：预览缓冲区数据（不移动读取指针）
  */
-static uint32_t ringbuffer_out_peek(ring_buffer_t *rb, void *buf, uint32_t len)
+static uint32_t ringbuffer_out_peek(ring_buffer_t *rb, void *buf, uint32_t len, uint32_t out)
 {
 	uint32_t used_elem = 0;  // 已使用元素个数
 	uint32_t peek_elem = 0;  // 预览元素个数
@@ -207,20 +203,21 @@ static uint32_t ringbuffer_out_peek(ring_buffer_t *rb, void *buf, uint32_t len)
 	}
 
 	// 1. 计算可预览的元素个数
-	used_elem = rb->in - rb->out;
+	used_elem = __atomic_load_n(&rb->in, __ATOMIC_ACQUIRE) - out;
 	peek_elem = rb_min(len, used_elem);
 	if (peek_elem == 0) {
 		return 0;
 	}
 
 	// 2. 拷贝数据（不更新指针）
-	ringbuffer_copy_out(rb, buf, peek_elem, rb->out);
+	ringbuffer_copy_out(rb, buf, peek_elem, out);
 	return peek_elem;
 }
 
 uint32_t ringbuffer_get(ring_buffer_t *rb, void *buf, uint32_t len)
 {
 	uint32_t get_elem = 0;  // 实际读取的元素个数
+	uint32_t out;
 
 	// 1. 校验参数
 	if (rb == NULL || buf == NULL || len == 0) {
@@ -236,9 +233,10 @@ uint32_t ringbuffer_get(ring_buffer_t *rb, void *buf, uint32_t len)
 	}
 
 	// 3. 读取数据并更新读取指针
-	get_elem = ringbuffer_out_peek(rb, buf, get_elem);
+	out = __atomic_load_n(&rb->out, __ATOMIC_RELAXED);
+	get_elem = ringbuffer_out_peek(rb, buf, get_elem, out);
 	if (get_elem > 0) {
-		rb->out += get_elem;
+		__atomic_store_n(&rb->out, out + get_elem, __ATOMIC_RELEASE);
 	}
 
 	return get_elem;
@@ -246,10 +244,20 @@ uint32_t ringbuffer_get(ring_buffer_t *rb, void *buf, uint32_t len)
 
 uint32_t ringbuffer_len(ring_buffer_t *rb)
 {
+    uint32_t in;
+    uint32_t out;
+    uint32_t used;
     if (rb == NULL) {
         return 0;
     }
-    return rb->in - rb->out;
+    /* Capacity observers own neither index; retry a changing snapshot.
+     * 容量反馈线程不拥有任何索引，重试被消费者更新打断的快照。 */
+    do {
+        out = __atomic_load_n(&rb->out, __ATOMIC_ACQUIRE);
+        in = __atomic_load_n(&rb->in, __ATOMIC_ACQUIRE);
+    } while (out != __atomic_load_n(&rb->out, __ATOMIC_ACQUIRE));
+    used = in - out;
+    return used > rb->mask + 1 ? rb->mask + 1 : used;
 }
 
 uint32_t ringbuffer_cap(ring_buffer_t *rb)
@@ -281,15 +289,16 @@ bool ringbuffer_is_empty(ring_buffer_t *rb)
     if (rb == NULL) {
         return true;
     }
-    return rb->in == rb->out;
+    return ringbuffer_len(rb) == 0;
 }
 
 void ringbuffer_reset(ring_buffer_t *rb)
 {
 	if (rb != NULL) {
-		// 多线程环境下应考虑加锁保护
-		rb->in = 0;
-		rb->out = 0;
+		// 调用方仍须排除并发读写；原子存储不能代替重置锁。
+		// Callers must exclude concurrent access; atomic stores do not provide a reset lock.
+		__atomic_store_n(&rb->in, 0, __ATOMIC_RELAXED);
+		__atomic_store_n(&rb->out, 0, __ATOMIC_RELAXED);
 	}
 }
 

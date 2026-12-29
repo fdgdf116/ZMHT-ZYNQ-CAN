@@ -91,15 +91,9 @@
 #define CAN_FIFO_TWO_FRAME_SIZE (16)
 #define CAN_FIFO_THR_FRAME_SIZE  (4)
 #define DEQUEUE_BATCH_SIZE 32
-#define DEQUEUE_BATCH_SIZE_1 10
 #define POLL_TIMEOUT_MS -1
 #define CAN_FRAME_DATA_LEN 16
-//用于分包校验是否连续，如果不连续则丢弃，连续则发送
-// 定义最大分包数量
-#define MAX_PACKETS 32
-// 分包超时时间(毫秒)
-#define PACKET_TIMEOUT 1000
-//增加一个线程定时往9010端口上传数据，且保证数据安全，线程上锁
+// 9012 缓冲余量反馈与 9010 数据上传分开运行。
 static pthread_t buf_report_tid;
 
 int Can_Byte=0;
@@ -113,16 +107,24 @@ static int event_socket = -1;
 static uint16_t event_counter = 0;
 static pthread_mutex_t data_upload_mutex = PTHREAD_MUTEX_INITIALIZER;
 static int data_upload_socket = -1;
+// 9010 报文计数在 data_upload_mutex 内按实际发送顺序分配。
 static uint16_t data_counter = 0;
-static pthread_mutex_t data_counter_mutex = PTHREAD_MUTEX_INITIALIZER;
 static uint16_t ch_counter = 0;
 static pthread_mutex_t common_data_mutex = PTHREAD_MUTEX_INITIALIZER;
 static int common_data = -1; 
 
 uint32_t channel_frame_count[6] = {0};
-static volatile int running = 1;
+static _Atomic int running = 1;
 
-/* 普通分时调度；TX 监控用 nice=-2 稍微提高 CPU 权重，避免实时线程饿死网络。 */
+/* SCHED_OTHER 下 nice 越小，竞争 CPU 时权重越高。单个 9010 线程服务六路。
+ * 主线程的默认值由 PPS、9012 余量反馈及 TCP 监听/连接线程继承。 */
+enum {
+    CAN_NICE_UPLOAD = -3,
+    CAN_NICE_DRIVER_READ = -2,
+    CAN_NICE_REPORT = -1,
+    CAN_NICE_DEFAULT = 0
+};
+
 static void can_use_normal_sched(int can_id, const char *name, int nice_value)
 {
     struct sched_param param = {0};
@@ -143,13 +145,18 @@ static void can_use_normal_sched(int can_id, const char *name, int nice_value)
     }
 
     /* Linux 的 nice 按线程生效，使用内核 TID，不能使用 pthread_self()。 */
-    if (setpriority(PRIO_PROCESS, (id_t)tid, nice_value) != 0) {
-        fprintf(stderr, "[%s] TID=%ld SCHED_OTHER active, set nice=%d failed: %s\n",
+    int set_error = setpriority(PRIO_PROCESS, (id_t)tid, nice_value) == 0 ? 0 : errno;
+    errno = 0;  // -1 也是合法的 nice 值。
+    int actual = getpriority(PRIO_PROCESS, (id_t)tid);
+    if (actual == -1 && errno != 0) {
+        fprintf(stderr, "[%s] TID=%ld requested nice=%d, getpriority failed: %s\n",
                 label, (long)tid, nice_value, strerror(errno));
-        return;
+    } else if (set_error) {
+        fprintf(stderr, "[%s] TID=%ld SCHED_OTHER nice=%d, requested=%d failed: %s\n",
+                label, (long)tid, actual, nice_value, strerror(set_error));
+    } else {
+        printf("[%s] TID=%ld SCHED_OTHER nice=%d\n", label, (long)tid, actual);
     }
-
-    printf("[%s] TID=%ld SCHED_OTHER nice=%d\n", label, (long)tid, nice_value);
 }
 
 /*
@@ -208,12 +215,6 @@ static uint32_t along_more_int_couter=0;
 //9012端口互斥锁
 static pthread_mutex_t data_download_mutex = PTHREAD_MUTEX_INITIALIZER;
 static int data_download_socket = -1;
-//分包互斥锁
-
-// 分包缓冲区互斥锁
-static pthread_mutex_t packet_mutex = PTHREAD_MUTEX_INITIALIZER;
-
-
 
 // 事件ID枚举
 typedef enum {
@@ -343,9 +344,9 @@ typedef struct {
     uint8_t can_id;       //can id
     uint32_t baud_rate;   //波特率
     uint8_t mode;         //模式正常还是回环
-    uint8_t can_type;     //正常数据流还是单机模拟
+    _Atomic uint8_t can_type;     //正常数据流还是单机模拟
     uint8_t valid;        //是否配置有效
-    CanState state;       //设备是否开启
+    _Atomic CanState state;       //设备是否开启
 } CanDeviceConfig;
 
 // CAN信息查询请求结构
@@ -480,6 +481,7 @@ typedef struct {
     uint32_t drcr;
     uint32_t dw1r;
     uint32_t dw2r;
+    // 保留协议字段和校验范围，普通 CAN 发送不依赖分包信息。
     uint16_t packets_sum;
     uint16_t packets_no;
     uint64_t timestamp;
@@ -720,22 +722,13 @@ typedef enum {
 typedef struct {
     uint32_t bytes[4];  // 存储4字节数据
 } CanFourByteStruct;
-//用于分包校验是否连续，如果不连续则丢弃，连续则发送
-typedef struct {
-    PC_ARM_DATA_DATA frames[DEQUEUE_BATCH_SIZE_1];  // 存储多包数据
-    uint8_t total_packets;                      // 总包数
-    uint8_t received_packets;                   // 已接收包数
-    bool is_active;                             // 缓冲区是否激活（等待多包数据）
-    time_t last_receive_time;                   // 最后一包接收时间（超时判断）
-} PacketBuffer;
-
-
 // 全局变量初始化
 static BufferManager g_buf_mgr; //全局管理器实例（程序唯一）
 CanDeviceConfig can_configs[AXICAN_MAX] = {0};
+static pthread_mutex_t rx_mode_lock = PTHREAD_MUTEX_INITIALIZER;
 CanQueryResp resp[AXICAN_MAX];
 CanBufferState can_buffers[MAX_CHANNELS][DATA_TYPE_MAX];
-static PacketBuffer packet_buffers[AXICAN_MAX] = {0};
+
 
 /* 每条下载连接独占半包缓存；保持原来的最大缓存容量。 */
 typedef struct {
@@ -744,7 +737,7 @@ typedef struct {
 } DownloadStream;
 /* 串行化连接替换与入队，旧连接只允许完成替换之前的当前批次。 */
 static pthread_mutex_t download_process_mutex = PTHREAD_MUTEX_INITIALIZER;
-uint8_t  can_data_type=0;            
+
 
 static uint32_t g_tcp_buffer_total = BUFFER_SIZE_1;  // 初始值为BUFFER_SIZE
 static uint32_t g_tcp_buffer_used = 0;
@@ -778,7 +771,7 @@ static void process_download_data(const uint8_t *buffer, size_t len);
 static uint32_t calculate_xor_checksum(const uint8_t *data, uint32_t len);
 static void send_received_can_frame_to_pc(uint8_t can_id, const struct axican_frame *recv_frame);
 static void process_simulator_mode_data(uint8_t can_id, PC_ARM_SIMULATOR_DATA *data);
-static void handle_normal_mode(int can_id, const struct axican_frame* frame);
+
 static void handle_broadcast_config(int sock, ReqPacket *req);
 static void handle_version_query(int sock, ReqPacket *req);
 static int process_9012_can_payload_frames(const uint8_t *payload, size_t payload_len, uint32_t packet_channel);
@@ -923,6 +916,251 @@ uint32_t swap_endian_32bit(uint32_t value) {
 
 
 
+typedef struct {
+    struct axican_frame frame;
+    uint8_t channel, type, status;
+} PendingReport;
+
+/* 每通道 2 MiB 存放 RX 和 TX 反馈，68 字节网络报文在发送时构造。 */
+enum {
+    UPLOAD_BYTES_PER_CHANNEL = 2 * 1024 * 1024,
+    UPLOAD_DEPTH = UPLOAD_BYTES_PER_CHANNEL / sizeof(PendingReport),
+    UPLOAD_WARN_LEVEL = (UPLOAD_DEPTH * 90 + 99) / 100,
+    UPLOAD_BATCH = 128,
+    UPLOAD_QUANTUM = 16
+};
+
+typedef struct {
+    PendingReport items[UPLOAD_DEPTH];
+    unsigned head, count, peak;
+} UploadQueue;
+
+static UploadQueue queues[AXICAN_MAX];
+static pthread_mutex_t queue_lock = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t ready = PTHREAD_COND_INITIALIZER;
+static pthread_cond_t space = PTHREAD_COND_INITIALIZER;
+static pthread_t sender;
+static bool upload_active;
+static unsigned pending, next_channel;
+static uint32_t queue_session;
+static unsigned rx_drops[AXICAN_MAX], tx_drops[AXICAN_MAX];
+static uint64_t monotonic_ms(void);
+
+static uint32_t upload_session(void)
+{
+    return __atomic_load_n(&queue_session, __ATOMIC_ACQUIRE);
+}
+
+/* 调用方持有 data_upload_mutex。只允许网络锁 -> 队列锁，生产者不拿网络锁。
+ * 旧连接的待发批次不能进新连接，即使系统复用了同一个 fd。 */
+static void upload_connect_locked(int fd)
+{
+    static uint32_t generation;
+    if (data_upload_socket >= 0) shutdown(data_upload_socket, SHUT_RDWR);
+    data_upload_socket = fd;
+    if (fd >= 0 && ++generation == 0) ++generation;  // 0 表示未连接
+    pthread_mutex_lock(&queue_lock);
+    __atomic_store_n(&queue_session, fd < 0 ? 0 : generation, __ATOMIC_RELEASE);
+    for (unsigned ch = 0; ch < AXICAN_MAX; ++ch)
+        queues[ch].head = queues[ch].count = queues[ch].peak = 0;
+    pending = 0;
+    pthread_cond_broadcast(&space);
+    pthread_mutex_unlock(&queue_lock);
+}
+
+/* 9010 控制回复和 CAN 批次共用此发送路径。短写只续发尚未提交的字节。 */
+static ssize_t upload_send_locked(const void *data, size_t length)
+{
+    size_t sent = 0;
+    const uint64_t start = monotonic_ms();
+    while (sent < length) {
+        uint64_t elapsed = monotonic_ms() - start;
+        if (elapsed >= 3000) { errno = ETIMEDOUT; break; }
+        ssize_t n = send(data_upload_socket, (const uint8_t *)data + sent,
+                         length - sent, MSG_DONTWAIT | MSG_NOSIGNAL);
+        if (n > 0) { sent += (size_t)n; continue; }
+        if (n == 0) { errno = EPIPE; break; }
+        if (errno == EINTR) continue;
+        if (errno != EAGAIN && errno != EWOULDBLOCK) break;
+        struct pollfd pfd = {.fd = data_upload_socket, .events = POLLOUT};
+        int rc = poll(&pfd, 1, (int)(3000 - elapsed));
+        if (rc < 0 && errno == EINTR) continue;
+        if (rc < 0) break;
+        if (rc == 0) { errno = ETIMEDOUT; break; }
+        if (pfd.revents & (POLLERR | POLLHUP | POLLNVAL)) { errno = EPIPE; break; }
+    }
+    if (sent == length) return (ssize_t)sent;
+    int saved = errno;
+    upload_connect_locked(-1);
+    errno = saved;
+    return -1;
+}
+
+/* Called once per second by the main loop. Never print in the driver readers
+ * or with a queue/socket lock held. Drop counters cover software ring puts only. */
+static void can_upload_log_pressure(void)
+{
+    unsigned peaks[AXICAN_MAX], current[AXICAN_MAX];
+    pthread_mutex_lock(&queue_lock);
+    for (unsigned ch = 0; ch < AXICAN_MAX; ++ch) {
+        current[ch] = queues[ch].count;
+        peaks[ch] = queues[ch].peak;
+        queues[ch].peak = queues[ch].count;
+    }
+    pthread_mutex_unlock(&queue_lock);
+    for (unsigned ch = 0; ch < AXICAN_MAX; ++ch) {
+        unsigned rx = __atomic_exchange_n(&rx_drops[ch], 0, __ATOMIC_RELAXED);
+        unsigned tx = __atomic_exchange_n(&tx_drops[ch], 0, __ATOMIC_RELAXED);
+        if (current[ch] < UPLOAD_WARN_LEVEL && !rx && !tx) continue;
+        fprintf(stderr, "[CAN %s] ch=%u upload_peak=%u/%u rx_pending=%u tx_pending=%u "
+                "rx_ring_drops=%u tx_ring_drops=%u\n", current[ch] >= UPLOAD_WARN_LEVEL ? "9010" : "ring full",
+                ch, peaks[ch], UPLOAD_DEPTH,
+                ringbuffer_32ch_len(&g_can_buf_set, ch, AXICAN_MAX),
+                ringbuffer_32ch_len(&g_poll_buf_set, ch, AXICAN_MAX), rx, tx);
+    }
+}
+
+static void enqueue_reports(uint32_t session, uint8_t ch, uint8_t type, uint8_t status,
+                            const struct axican_frame *frames, unsigned count)
+{
+    if (!session || !count || count > UPLOAD_DEPTH || ch >= AXICAN_MAX) return;
+    UploadQueue *q = &queues[ch];
+    pthread_mutex_lock(&queue_lock);
+    while (upload_active && session == upload_session()) {
+        if (UPLOAD_DEPTH - q->count >= count) {
+            for (unsigned i = 0; i < count; ++i) {
+                unsigned tail = (q->head + q->count) % UPLOAD_DEPTH;
+                q->items[tail] = (PendingReport){frames[i], ch, type, status};
+                ++q->count;
+            }
+            if (q->count > q->peak) q->peak = q->count;
+            if (!pending) pthread_cond_signal(&ready);
+            pending += count;
+            break;
+        }
+        /* Only this channel is full. Release the queue lock and retain this
+         * batch locally. Driver readers continue to use the original rings. */
+        pthread_cond_wait(&space, &queue_lock);
+    }
+    pthread_mutex_unlock(&queue_lock);
+}
+
+/* Simulator responses and failed writes use the same ordered stream. */
+static void send_can_transmit_response(uint8_t ch, uint8_t type, uint8_t status,
+                                       const struct axican_frame *frame)
+{
+    enqueue_reports(upload_session(), ch, type, status, frame, 1);
+}
+
+static unsigned take_batch(PendingReport *batch, uint32_t *session)
+{
+    unsigned n = 0;
+    pthread_mutex_lock(&queue_lock);
+    while (upload_active && !pending) pthread_cond_wait(&ready, &queue_lock);
+    *session = upload_session();
+    while (upload_active && pending && n < UPLOAD_BATCH) {
+        UploadQueue *q = &queues[next_channel];
+        next_channel = (next_channel + 1) % AXICAN_MAX;
+        for (unsigned i = 0; i < UPLOAD_QUANTUM && q->count && n < UPLOAD_BATCH; ++i) {
+            batch[n++] = q->items[q->head];
+            q->head = (q->head + 1) % UPLOAD_DEPTH;
+            --q->count;
+            --pending;
+        }
+    }
+    pthread_cond_broadcast(&space);
+    pthread_mutex_unlock(&queue_lock);
+    return n;
+}
+
+/* Both legacy layouts are 20-byte headers followed by 48-byte CAN records.
+ * RX uses a decoded DLC and the hardware timestamp. TX retains the raw DLC,
+ * status bytes and host timestamp. Assign counters in actual wire order.
+ */
+_Static_assert(sizeof(ARM_PC_STATUS_DATA) == 68 && sizeof(CAN_ARM_PC_DATA) == 68,
+               "CAN 9010 wire size");
+static void encode_report(ARM_PC_STATUS_DATA *out, const PendingReport *item)
+{
+    const struct axican_frame *frame = &item->frame;
+    bool rx = item->type == 0x81;
+    *out = (ARM_PC_STATUS_DATA){
+        .PC_arm_head = PC_ARM_STATUS_WORD,
+        .PC_arm_length = reverse_4bytes(sizeof(*out) - 20),
+        .pc_arm_chind = reverse_4bytes(item->channel),
+        .head = PC_STATUS_HEAD,
+        .direction = 1,
+        .type = item->type,
+        .length = 0x30,
+        .ch_id = item->channel,
+        .total_count = (uint32_t)data_counter + 1,
+        .ch_count = ++channel_frame_count[item->channel],
+        .idr = frame->can_id,
+        .drcr = rx ? frame->can_dlc >> 28 : frame->can_dlc,
+        .dw1r = frame->data[0],
+        .dw2r = frame->data[1],
+        .states = item->status,
+        .xor_states = item->status,
+        .timestamp = frame->timestamp
+    };
+    if (rx) {
+        ++data_counter;
+    } else {
+        struct timespec ts;
+        clock_gettime(CLOCK_REALTIME, &ts);
+        out->timestamp = (uint64_t)ts.tv_sec * 1000000 + ts.tv_nsec / 1000;
+    }
+    out->xor_checksum = calculate_xor_checksum((const uint8_t *)out, sizeof(*out) - 4);
+}
+
+static void *upload_run(void *unused)
+{
+    (void)unused;
+    pthread_setname_np(pthread_self(), "can_9010_tx");
+    can_use_normal_sched(-1, "CAN 9010 TX", CAN_NICE_UPLOAD);
+    PendingReport batch[UPLOAD_BATCH];
+    ARM_PC_STATUS_DATA wire[UPLOAD_BATCH];
+    uint32_t session;
+    unsigned count;
+    while ((count = take_batch(batch, &session)) != 0) {
+        pthread_mutex_lock(&data_upload_mutex);
+        /* Check after acquiring the send lock, including when an fd was reused. */
+        if (session && session == upload_session()) {
+            for (unsigned i = 0; i < count; ++i) encode_report(&wire[i], &batch[i]);
+            if (upload_send_locked(wire, count * sizeof(*wire)) < 0)
+                perror("[CAN 9010] batch send");
+        }
+        pthread_mutex_unlock(&data_upload_mutex);
+    }
+    return NULL;
+}
+
+static int can_upload_start(void)
+{
+    pthread_mutex_lock(&queue_lock);
+    if (upload_active) {
+        pthread_mutex_unlock(&queue_lock);
+        return EALREADY;
+    }
+    int rc = pthread_create(&sender, NULL, upload_run, NULL);
+    upload_active = (rc == 0);
+    pthread_mutex_unlock(&queue_lock);
+    return rc;
+}
+
+static void can_upload_stop(void)
+{
+    pthread_mutex_lock(&queue_lock);
+    bool join = upload_active;
+    upload_active = false;
+    pthread_cond_broadcast(&space);
+    pthread_cond_signal(&ready);
+    pthread_mutex_unlock(&queue_lock);
+    if (join) pthread_join(sender, NULL);
+    pthread_mutex_lock(&data_upload_mutex);
+    upload_connect_locked(-1);
+    pthread_mutex_unlock(&data_upload_mutex);
+}
+
 // 通过9010端口上传接收应答帧
 static void send_received_can_frame_to_pc(uint8_t can_id, const struct axican_frame *recv_frame) {
     pthread_mutex_lock(&data_upload_mutex);
@@ -972,11 +1210,9 @@ static void send_received_can_frame_to_pc(uint8_t can_id, const struct axican_fr
         sizeof(ARM_PC_STATUS_DATA) - sizeof(can_recv_frame.xor_checksum)
     );
     
-    ssize_t sent_len = send(data_upload_socket, &can_recv_frame, sizeof(can_recv_frame), 0);
+    ssize_t sent_len = upload_send_locked(&can_recv_frame, sizeof(can_recv_frame));
     if (sent_len != sizeof(can_recv_frame)) {
         perror("Failed to send received CAN frame to PC (port 9010)");
-        shutdown(data_upload_socket, SHUT_RDWR);
-        data_upload_socket = -1;
         send_event(EVENT_LEVEL_ERROR,EVENT_CAN_SENT_FAILE,errno,"Send CAN frame to PC failed (port 9010), close invalid socket" );
     } else {
         printf("Sent received CAN frame to PC (port %d): CAN%d, ID=0x%08X, DLC=%d\n",
@@ -1016,11 +1252,9 @@ static void send_can_config_response(uint8_t can_id, uint32_t status) {
     // printf("receive config checksum response:0x%08x\n\r",response.CAN_DATA_RE_Checksum);
     // printf("receive config status response:0x%08x\n\r",response.CAN_DATA_RE_STATUS);
     
-    ssize_t sent = send(data_upload_socket, &response, sizeof(response), 0);
+    ssize_t sent = upload_send_locked(&response, sizeof(response));
     if (sent != sizeof(response)) {
         perror("Failed to send CAN config response");
-        shutdown(data_upload_socket, SHUT_RDWR);
-        data_upload_socket = -1;
     } else {
         printf("Sent CAN config response via port %d: CAN ID=%d, Status=%d\n",
                TCP_PORT2, can_id, status);
@@ -1053,11 +1287,16 @@ static void send_can_info_response(CanConfigParam *devices, uint8_t total_count)
     // 填充公共头
     response->CAN_DATA_RE_HEAD = reverse_4bytes(ACK_SYNC_WORD);
     response->CAN_DATA_RE_LENGTH = reverse_4bytes(response_size);
-    
-    pthread_mutex_lock(&data_counter_mutex);
+    for (unsigned i = 0; i < total_count; ++i) {
+        CanConfigParam *row = &devices[i];
+        row->total_count = (uint32_t)data_counter + 1;
+        row->ch_count = ++channel_frame_count[row->ch_id];
+        row->xor_checksum = calculate_xor_checksum((const uint8_t *)row, sizeof(*row) - 4);
+    }
+
     data_counter++;
     response->CAN_DATA_RE_COUNT = data_counter;
-    pthread_mutex_unlock(&data_counter_mutex);
+
     
     response->CAN_DATA_RE_COMMOND = reverse_2bytes(0x0102);
     // 使用实际数量复制数据，避免越界
@@ -1080,15 +1319,11 @@ static void send_can_info_response(CanConfigParam *devices, uint8_t total_count)
     printf("========================\n");
     
     // 修正发送数据 - 使用正确的缓冲区指针和大小
-    ssize_t sent = send(data_upload_socket, response, response_size, 0);
+    ssize_t sent = upload_send_locked(response, response_size);
     if (sent == -1) {
         perror("Failed to send CAN info response frame");
-        shutdown(data_upload_socket, SHUT_RDWR);
-        data_upload_socket = -1;
     } else if (sent != response_size) {
         fprintf(stderr, "Incomplete send: %zd of %zu bytes sent\n", sent, response_size);
-        shutdown(data_upload_socket, SHUT_RDWR);
-        data_upload_socket = -1;
     } else {
         printf("Sent CAN info response with %d devices via port %d\n", total_count, TCP_PORT2);
     }  
@@ -1108,12 +1343,17 @@ static void send_can_send_response(CAN_Send_Response *response) {
     }
     
     uint32_t total_len = sizeof(CAN_Send_Response);
+    // 沿用启停应答先取值后递增、广播配置应答先递增后取值的协议。
+    if (ntohs(response->CAN_DATA_RE_COMMOND) == 0x0103)
+        response->CAN_DATA_RE_COUNT = data_counter++;
+    else
+        response->CAN_DATA_RE_COUNT = ++data_counter;
+    response->CAN_DATA_RE_Checksum = calculate_xor_checksum(
+        (const uint8_t *)response, total_len - sizeof(response->CAN_DATA_RE_Checksum));
     
-    ssize_t sent = send(data_upload_socket, response, total_len, 0);
+    ssize_t sent = upload_send_locked(response, total_len);
     if (sent != total_len) {
         perror("Failed to send CAN send response");
-        shutdown(data_upload_socket, SHUT_RDWR);
-        data_upload_socket = -1;
     } else {
         printf("Sent CAN send response via port %d: Status=%d, Command=0x%X\n",
                TCP_PORT2, response->CAN_DATA_RE_STATUS, response->CAN_DATA_RE_COMMOND);
@@ -1122,58 +1362,6 @@ static void send_can_send_response(CAN_Send_Response *response) {
     pthread_mutex_unlock(&data_upload_mutex);
 }
 
-// 下位机返回给上位机状态函数
-static void send_can_transmit_response(uint8_t can_id,uint8_t type, uint8_t status,struct axican_frame *frame) {
-    pthread_mutex_lock(&data_upload_mutex);
-    //判断9010端口是否还在链接
-    if (data_upload_socket == -1) {
-        pthread_mutex_unlock(&data_upload_mutex);
-        printf("No data client connected, cannot send transmit response\n");
-        return;
-    }
-    
-    ARM_PC_STATUS_DATA response;
-    memset(&response, 0, sizeof(response));
-    
-    response.PC_arm_head = PC_ARM_STATUS_WORD;
-    response.PC_arm_length = reverse_4bytes(sizeof(ARM_PC_STATUS_DATA)-20);
-    response.PC_arm_conter=0;
-    response.PC_arm_commond=0;
-    response.pc_arm_check = 0;
-    response.pc_arm_chind =reverse_4bytes(can_id);
-
-
-    response.head = PC_STATUS_HEAD;
-    response.direction = 1;
-    response.type = type;
-    response.length = 0x30;
-    response.ch_id = can_id;
-    response.total_count = (data_counter == 0xFFFFFFFF) ? 0 : data_counter + 1;
-    channel_frame_count[response.ch_id] = (channel_frame_count[response.ch_id] == 0xFFFFFFFF) ? 0 : channel_frame_count[response.ch_id] + 1;
-    response.ch_count = channel_frame_count[response.ch_id];
-    response.idr=frame->can_id;
-    response.drcr=frame->can_dlc;
-    response.dw1r =frame->data[0];
-    response.dw2r = frame->data[1];
-    response.states = status;
-    response.xor_states = status ;
-    response.reserved2 = 0;
-    
-    struct timespec ts;
-    clock_gettime(CLOCK_REALTIME, &ts);
-    response.timestamp = (uint64_t)ts.tv_sec * 1000000 + ts.tv_nsec / 1000;
-    response.xor_checksum=calculate_xor_checksum((uint8_t *)&response, sizeof(ARM_PC_STATUS_DATA) - 4);
-    
-    ssize_t sent = send(data_upload_socket, &response, sizeof(response), 0);
-    if (sent != sizeof(response)) {
-        perror("Failed to send transmit response");
-        shutdown(data_upload_socket, SHUT_RDWR);
-        data_upload_socket = -1;
-    } else {
-    }
-    
-    pthread_mutex_unlock(&data_upload_mutex);
-}
 void destroy_all_ring_buffers(void) {
     // 销毁核心数据环形缓冲区
     ringbuffer_32ch_destory(&g_data_buf_set, 32);
@@ -1225,7 +1413,9 @@ static void handle_can_config(int sock, ReqPacket *req) {
     
     can_configs[param->ch_id].can_id = param->ch_id;
     can_configs[param->ch_id].valid = 1;
+    pthread_mutex_lock(&rx_mode_lock);
     can_configs[param->ch_id].can_type = param->CAN_DATA_MODE;
+    pthread_mutex_unlock(&rx_mode_lock);
     printf(" CAN %d CAN TYPE CAN_DATA_MODE:0x%02x\n",param->ch_id,param->CAN_DATA_MODE);
     switch(param->CAN_DATA_MODE){
         case ALONG_MODE :
@@ -1395,9 +1585,6 @@ static void handle_can_info_query(int sock, ReqPacket *req) {
         can_mage_return_t->type = curr_cfg->can_type;
         can_mage_return_t->length = 0x30;
         can_mage_return_t->ch_id = curr_cfg->can_id;
-        can_mage_return_t->total_count = (data_counter == 0xFFFFFFFF) ? 0 : data_counter + 1;
-        channel_frame_count[curr_cfg->can_id] = (channel_frame_count[curr_cfg->can_id] == 0xFFFFFFFF) ? 0 : channel_frame_count[curr_cfg->can_id] + 1;
-        can_mage_return_t->ch_count = channel_frame_count[curr_cfg->can_id];
         can_mage_return_t->baud_rate = curr_cfg->baud_rate;
         can_mage_return_t->mode = curr_cfg->mode;
         can_mage_return_t->auto_send = 0x1;
@@ -1408,7 +1595,7 @@ static void handle_can_info_query(int sock, ReqPacket *req) {
         struct timespec ts;
         clock_gettime(CLOCK_REALTIME, &ts);
         can_mage_return_t->timestamp = (uint64_t)ts.tv_sec * 1000000 + ts.tv_nsec / 1000;
-        can_mage_return_t->xor_checksum = calculate_xor_checksum((const uint8_t *)can_mage_return_t, sizeof(*can_mage_return_t) - sizeof(can_mage_return_t->xor_checksum));
+
     }
     
     send_can_info_response(can_responses, AXICAN_MAX);
@@ -1472,12 +1659,10 @@ static void handle_can_buf_query(int sock, ReqPacket *req) {
         return;
     }
     
-    ssize_t sent = send(data_upload_socket, &multi_response, sizeof(multi_response), 0);
+    ssize_t sent = upload_send_locked(&multi_response, sizeof(multi_response));
     //发送数据给上位机应答帧
     if (sent != sizeof(multi_response)) {
         perror("Failed to send buffer query response");
-        shutdown(data_upload_socket, SHUT_RDWR);
-        data_upload_socket = -1;
     } else {
          printf("通道 | 正常数据缓冲区 | 秒脉冲数据缓冲区 | 单机模拟器数据缓冲区\n");
         printf("------------------------------------------------------------\n");
@@ -1498,16 +1683,8 @@ static void send_start_stop_response(uint8_t status) {
     uint32_t req_sync_length = reverse_4bytes(sizeof(response));
     response.CAN_DATA_RE_HEAD = reverse_4bytes(ACK_SYNC_WORD);
     response.CAN_DATA_RE_LENGTH = req_sync_length;
-    response.CAN_DATA_RE_COUNT = data_counter++;  // 注意：多线程环境下需要加锁保护
     response.CAN_DATA_RE_COMMOND =htons(0x0103);
     response.CAN_DATA_RE_STATUS = status;
-    
-    // 先设置所有字段再计算校验和（原代码顺序有误，会导致校验和不准确）
-    response.CAN_DATA_RE_Checksum = calculate_xor_checksum(
-        (const uint8_t*)&response, 
-        sizeof(response) - sizeof(response.CAN_DATA_RE_Checksum)
-    );
-    
     send_can_send_response(&response);
 }
 
@@ -1517,17 +1694,9 @@ static void send_broadcast_config_response(uint8_t status) {
 
     response.CAN_DATA_RE_HEAD = reverse_4bytes(ACK_SYNC_WORD);
     response.CAN_DATA_RE_LENGTH = reverse_4bytes(sizeof(response));
-    pthread_mutex_lock(&data_counter_mutex);
-    data_counter++;
-    response.CAN_DATA_RE_COUNT = data_counter;
-    pthread_mutex_unlock(&data_counter_mutex);
+
     response.CAN_DATA_RE_COMMOND = htons(CMD_CAN_BROADCAST_CONFIG);
     response.CAN_DATA_RE_STATUS = status;
-    response.CAN_DATA_RE_Checksum = calculate_xor_checksum(
-        (const uint8_t *)&response,
-        sizeof(response) - sizeof(response.CAN_DATA_RE_Checksum)
-    );
-
     send_can_send_response(&response);
 }
 
@@ -1553,11 +1722,9 @@ static void send_version_query_response(uint16_t req_counter, uint32_t version) 
     );
     response.version = reverse_4bytes(version);
 
-    ssize_t sent = send(data_upload_socket, &response, sizeof(response), 0);
+    ssize_t sent = upload_send_locked(&response, sizeof(response));
     if (sent != sizeof(response)) {
         perror("Failed to send version query response");
-        shutdown(data_upload_socket, SHUT_RDWR);
-        data_upload_socket = -1;
     } else {
         printf("Sent version query response via port %d: result=0x%08X\n", TCP_PORT2, version);
     }
@@ -1848,7 +2015,7 @@ int axican_read_data_t(int fd, int flags, int id, struct axican_frame *tecv_fram
                __func__, fd, (void*)tecv_frame, (void*)buf_set);
         return -1;
     }
-    if (id < 0 || id >= max_channel) {
+    if (id < 0 || id >= max_channel || id >= AXICAN_MAX) {
         printf("[%s] 错误: 通道号无效 (id=%d, 最大通道数=%d)\n", 
                __func__, id, max_channel);
         return -1;
@@ -1858,10 +2025,6 @@ int axican_read_data_t(int fd, int flags, int id, struct axican_frame *tecv_fram
     frame_count = axican_get_frame_count(fd);
     if (frame_count <= 0) {
         return 0;
-    }
-    if(frame_count>=1024)
-    {
-        printf("frame_count>=1024,frame_count%d",frame_count);
     }
     uint32_t put_result;
 
@@ -1879,12 +2042,8 @@ int axican_read_data_t(int fd, int flags, int id, struct axican_frame *tecv_fram
         }
 
         // 将数据写入环形缓冲区（指定通道为id）
-        put_result = ringbuffer_32ch_put(&g_poll_buf_set, id, tecv_frame, max_channel);
-        if (put_result == 0) {
-            printf("[CAN%d] 警告: 缓冲区满，监控线程，第%d帧写入失败\n", id, i);
-            // 可根据需求选择继续或退出
-            // break;
-        }
+        put_result = ringbuffer_32ch_put(buf_set, id, tecv_frame, max_channel);
+        if (!put_result) __atomic_fetch_add(&tx_drops[id], 1u, __ATOMIC_RELAXED);
     }
 
     return frame_count;
@@ -1899,7 +2058,7 @@ int axican_read_data(int fd, int flags, int id, struct axican_frame *recv_frame,
                __func__, fd, (void*)recv_frame, (void*)buf_set);
         return -1;
     }
-    if (id < 0 || id >= max_channel) {
+    if (id < 0 || id >= max_channel || id >= AXICAN_MAX) {
         printf("[%s] 错误: 通道号无效 (id=%d, 最大通道数=%d)\n", 
                __func__, id, max_channel);
         return -1;
@@ -1926,13 +2085,9 @@ int axican_read_data(int fd, int flags, int id, struct axican_frame *recv_frame,
         }
 
         // 将数据写入环形缓冲区（指定通道为id）
-        put_result = ringbuffer_32ch_put(&g_can_buf_set, id, recv_frame, max_channel);
+        put_result = ringbuffer_32ch_put(buf_set, id, recv_frame, max_channel);
         //printf("[CAN%d接收线程] #压入缓冲区帧数：%d\n", id, i+1);
-        if (put_result == 0) {
-            printf("[CAN%d] 警告: 缓冲区满，第%d帧写入失败\n", id, i);
-            // 可根据需求选择继续或退出
-            // break;
-        }
+        if (!put_result) __atomic_fetch_add(&rx_drops[id], 1u, __ATOMIC_RELAXED);
     }
 
     return frame_count;
@@ -1941,13 +2096,15 @@ int axican_read_data(int fd, int flags, int id, struct axican_frame *recv_frame,
 void send_can_tx_status(uint8_t ch_id,uint32_t data_array[],uint8_t status,uint8_t type)
 {
 
-    CAN_ARM_PC_DATA status_frame;
+    if (ch_id >= AXICAN_MAX) return;
+    pthread_mutex_lock(&data_upload_mutex);
+    CAN_ARM_PC_DATA status_frame = {0};
     status_frame.head=0x499602D2;
     status_frame.direction=0x01;
     status_frame.type= type;
     status_frame.length=0x30;
     status_frame.ch_id = ch_id;
-    status_frame.total_count = (data_counter == 0xFFFFFFFF) ? 0 : data_counter + 1;
+    status_frame.total_count = (uint32_t)data_counter + 1;
     channel_frame_count[status_frame.ch_id] = (channel_frame_count[status_frame.ch_id] == 0xFFFFFFFF) ? 0 : channel_frame_count[status_frame.ch_id] + 1;
     status_frame.ch_count = channel_frame_count[status_frame.ch_id];
     status_frame.idr=data_array[0];
@@ -1962,17 +2119,14 @@ void send_can_tx_status(uint8_t ch_id,uint32_t data_array[],uint8_t status,uint8
     status_frame.timestamp=(uint64_t)ts.tv_sec * 1000000 + ts.tv_nsec / 1000;
     status_frame.xor_checksum=calculate_xor_checksum((uint8_t *)&status_frame, sizeof(CAN_ARM_PC_DATA) - 4);
     //通过上传数据端口发送给9010端口
-    pthread_mutex_lock(&data_upload_mutex);
     if (data_upload_socket == -1) {
         pthread_mutex_unlock(&data_upload_mutex);
         printf("No data client connected, cannot send transmit response\n");
         return;
     }
-    ssize_t sent = send(data_upload_socket, &status_frame, sizeof(status_frame), 0);
+    ssize_t sent = upload_send_locked(&status_frame, sizeof(status_frame));
     if (sent != sizeof(status_frame)) {
         perror("Failed to send transmit response");
-        shutdown(data_upload_socket, SHUT_RDWR);
-        data_upload_socket = -1;
     } else {
         printf("Sent transmit response for CAN %d: status=%d\n",
                ch_id, status);
@@ -2028,7 +2182,7 @@ static void print_can_frame_detail(const struct axican_frame *frame) {
     printf("=== Received CAN Frame Detail ===\n");
     printf("CAN ID:    0x%08X (decimal: %u)\n", frame->can_id, frame->can_id);
     printf("DLC:       0x%08x bytes (0~8 legal)\n", frame->can_dlc);
-    printf("Timestamp: %u ms (since start)\n", frame->timestamp);  // 假设timestamp单位是ms
+    printf("Timestamp: %lld ms (since start)\n", frame->timestamp);  // 假设timestamp单位是ms
 
     // 2. 打印数据内容（按字节十六进制+十进制显示，便于核对）
     printf("Data:      ");
@@ -2040,33 +2194,6 @@ static void print_can_frame_detail(const struct axican_frame *frame) {
         printf("(empty frame)");
     }
 }
-//初始化一个临时缓冲区
-// static void init_packet_buffer(int can_id) {
-//     pthread_mutex_lock(&packet_mutex);
-//     packet_buffers[can_id].can_id = can_id;
-//     packet_buffers[can_id].total_packets = 0;
-//     packet_buffers[can_id].received_packets = 0;
-//     packet_buffers[can_id].last_receive_time = time(NULL);
-//     packet_buffers[can_id].is_active = false;
-//     memset(packet_buffers[can_id].frames, 0, sizeof(GenericDataFrame) * MAX_PACKETS);
-//     pthread_mutex_unlock(&packet_mutex);
-// }
-//比较是否连续
-// 检查分包是否连续完整
-// static bool check_packets_complete(PacketBuffer *buf) {
-//     if (buf->received_packets != buf->total_packets) {
-//         return false;
-//     }
-    
-//     // 检查序列连续性
-//     for (int i = 0; i < buf->total_packets; i++) {
-//         // 假设序列包数存储在frame的sequence字段
-//         if (buf->frames[i].data.can_msg.packets_no!= i) {
-//             return false;
-//         }
-//     }
-//     return true;
-// }
 //CAN正常接收数据进行处理(单机模式)
 static void handle_along_mode(int can_id, struct axican *axican_info, 
                              CanFourByteStruct fourByteFrames[], 
@@ -2165,7 +2292,7 @@ static void handle_along_mode(int can_id, struct axican *axican_info,
                 printf("[CAN%d(ALONG)] 错误:发送CAN失败(写入:%zd字节,期望：%zu字节,err:%d)\n", 
                        can_id, write_ret, fourByteFramesSize, errno);  // 打印实际大小
             } else {
-                printf("[CAN%d(ALONG)] 发送CAN成功(帧数：%zu)\n", 
+                printf("[CAN%d(ALONG)] 发送CAN成功(帧数：%d)\n",
                        can_id, CAN_FIFO_THR_FRAME_SIZE);
                 send_can_tx_status(can_id, (uint32_t*)fourByteFrames[0].bytes, 1, 0x82);
             }
@@ -2175,74 +2302,6 @@ static void handle_along_mode(int can_id, struct axican *axican_info,
     pthread_mutex_unlock(&buffer_mutex);
 }
 //CAN正常接收数据进行处理(正常模式)
-static void handle_normal_mode(int can_id, const struct axican_frame* frame) {
-    // 1. 初始化响应结构体（避免脏数据）
-    CAN_ARM_PC_DATA can_resp = {0};
-    can_resp.PC_ARM_DATE_HEAD = PC_ARM_STATUS_WORD;
-    can_resp.PC_ARM_DATE_LENGTH = reverse_4bytes(sizeof(CAN_ARM_PC_DATA)-20);
-    can_resp.PC_ARM_DATE_COUNTER =0;
-    can_resp.PC_ARM_DATE_COMMAND = 0;
-    can_resp.PC_ARM_CHIND =reverse_4bytes( can_id);
-
-    can_resp.head = PC_STATUS_HEAD;
-    can_resp.direction = 0x1;
-    can_resp.type = 0x81;
-    can_resp.length = 0x30;  // 固定长度（需确认是否与上位机协议一致）
-    can_resp.ch_id = can_id;
-    can_resp.total_count = (data_counter == 0xFFFFFFFF) ? 0 : data_counter + 1; 
-    data_counter = can_resp.total_count;  // 更新全局计数器
-    
-    // 从struct axican_frame中获取CAN ID和数据长度
-    can_resp.idr = frame->can_id;
-    can_resp.drcr = frame->can_dlc;
-
-    // 2. 更新通道帧计数（处理溢出）
-    if (channel_frame_count[can_id] == 0xFFFFFFFF) {
-        channel_frame_count[can_id] = 0;
-    } else {
-        channel_frame_count[can_id]++;
-    }
-    can_resp.ch_count = channel_frame_count[can_id];
-    can_resp.idr=frame->can_id;
-    can_resp.drcr= frame->can_dlc>>28;
-
-    // 3. 填充数据（从struct axican_frame的data字段获取）
-    can_resp.dw1r = frame->data[0];  // 协议：仅取data[0]作为dw1r
-    can_resp.dw2r = frame->data[1];  
-
-    // 4. 使用传入的时间戳
-    can_resp.timestamp = frame->timestamp;
-    
-    // 计算校验和
-    const size_t checksum_len = sizeof(CAN_ARM_PC_DATA) - sizeof(can_resp.xor_checksum);
-    can_resp.xor_checksum = calculate_xor_checksum((uint8_t *)&can_resp, checksum_len);
-   // printf("[CAN%d(NORMAL)] 构建响应:CH=%d, CAN_ID=0x%x, 计数=%d, 校验和=0x%x\n", can_id, can_resp.ch_id, can_resp.idr, can_resp.ch_count, can_resp.xor_checksum);
-
-    // 5. 发送给上位机（加锁保护socket资源）
-    pthread_mutex_lock(&data_upload_mutex);
-    if (data_upload_socket == -1) {
-        pthread_mutex_unlock(&data_upload_mutex);
-        printf("[CAN%d(NORMAL)] 警告：无上位机连接（端口%d),跳过发送\n", can_id, TCP_PORT2);
-        return;
-    }
-
-    // 发送响应（检查send返回值，处理部分发送场景）
-    const ssize_t sent_len = send(data_upload_socket, &can_resp, sizeof(can_resp), 0);
-    if (sent_len < 0) {
-        fprintf(stderr, "[CAN%d(NORMAL)] 错误：发送上位机失败: %s\n", can_id, strerror(errno));
-        shutdown(data_upload_socket, SHUT_RDWR);
-        data_upload_socket = -1;  // 标记socket失效
-    } else if (sent_len != sizeof(can_resp)) {
-        printf("[CAN%d(NORMAL)] 错误：发送长度不完整（发送：%zd字节,期望：%zu字节)\n", 
-               can_id, sent_len, sizeof(can_resp));
-        shutdown(data_upload_socket, SHUT_RDWR);
-        data_upload_socket = -1;
-    } else {
-        //printf("[CAN%d(NORMAL)] 成功发送上位机（端口%d,长度：%zu字节)\n", can_id, TCP_PORT2, sizeof(can_resp));
-    }
-    pthread_mutex_unlock(&data_upload_mutex);
-}
-
 // CAN数据接收线程
 static void *axican_data_recv_thread(void* parameter) {
     int rc;
@@ -2264,7 +2323,7 @@ static void *axican_data_recv_thread(void* parameter) {
        // printf("[CAN%d] 线程已绑定到CPU核心: %d\n", can_id, can_id % sysconf(_SC_NPROCESSORS_ONLN));
     }
     
-    can_use_normal_sched(can_id, "RX", 0);
+    can_use_normal_sched(can_id, "RX", CAN_NICE_DRIVER_READ);
 
     printf("###### %s axican id:%d ######## \n", __func__, axican_info->id);
     // 参数合法性检查（避免空指针崩溃）
@@ -2287,7 +2346,6 @@ static void *axican_data_recv_thread(void* parameter) {
             break;
         }
         
-        uint8_t current_can_type = can_configs[can_id].can_type;
         poll_rc = axican_poll2(axican_info->f_rd.fd, axican_info->f_rd.flags, poll_timeout);
         
         if (!poll_rc) {
@@ -2296,8 +2354,6 @@ static void *axican_data_recv_thread(void* parameter) {
             //printf("[CAN%d接收线程] 读取数据完成，帧数：%d\n", can_id, read_rc);
             // RX日志频率很高，需要排查接收数据时再打开。
             // printf("####axican_info->rx_frame.id:0x%08x\n",axican_info->rx_frame.can_id);
-            int sim_ready = ringbuffer_32ch_len(&g_can_buf_set, can_id,6);
-            //printf("[CAN%d接收线程] 压入缓冲区帧数：%d\n", can_id, sim_ready);
 
             // 错误处理：读取失败（read_rc=0）
             if (read_rc < 0) {
@@ -2347,8 +2403,6 @@ static void send_single_frame(struct axican *axican_info, PC_ARM_DATA_DATA *curr
         printf("[CAN%d发送线程] 警告：获取时间戳失败\n", axican_info->id);
     }
 
-    axican_info->w_count +=1;
-    
     // 发送数据
     // 普通数据是高频发送路径，禁止逐帧打印，避免串口/SSH 日志阻塞发送线程。
     // printf("[CAN%d NORMAL TX] id=0x%08X dlc=0x%08X data0=0x%08X data1=0x%08X ts=%lld\n",
@@ -2358,14 +2412,14 @@ static void send_single_frame(struct axican *axican_info, PC_ARM_DATA_DATA *curr
     rc = write(axican_info->f_wr.fd, &send_frame, sizeof(send_frame));
     pthread_mutex_unlock(&can_write_mutex[axican_info->id]);
     if (rc != sizeof(send_frame)) {
+        int saved_errno = rc < 0 ? errno : EIO;
         send_can_transmit_response(axican_info->id,0x80, 0, &send_frame);
         printf("[CAN%d发送线程] 错误：发送失败 - 写入 %d/%zu 字节\n",
                axican_info->id, rc, sizeof(send_frame));
-        send_event(EVENT_LEVEL_ERROR, EVENT_CAN_SENT_FAILE, errno, "CAN data send failed");
+        send_event(EVENT_LEVEL_ERROR, EVENT_CAN_SENT_FAILE, saved_errno, "CAN data send failed");
     } else {
-       // send_can_transmit_response(axican_info->id, 1, &send_frame);
+        ++axican_info->w_count;
     }
-    usleep(200);
 }
 bool ringbuffer_32ch_target_is_inited(RingBuffer32ChSet *set, uint8_t target_ch, uint32_t expected_elem_size) {
     // 1. 基础参数校验
@@ -2418,49 +2472,21 @@ bool ringbuffer_32ch_target_is_inited(RingBuffer32ChSet *set, uint8_t target_ch,
 }
 
 static void *axican_data_send_thread(void* parameter) {
-    int rc;
-    struct axican_frame send_frame;
-    struct axican *axican_info = (struct axican *)parameter;
+    struct axican *axican_info = parameter;
     uint8_t can_id = axican_info->id;
-    uint32_t elem_size = sizeof(PC_ARM_DATA_DATA);
-    PC_ARM_DATA_DATA curr_frame;  // 单帧数据缓冲区
+    PC_ARM_DATA_DATA curr_frame;
 
-    can_use_normal_sched(can_id, "TX", 0);
+    can_use_normal_sched(can_id, "TX", CAN_NICE_DEFAULT);
 
-
-    // 检查缓冲区初始化状态
-    bool is_ready = ringbuffer_32ch_target_is_inited(
-        &g_data_buf_set, can_id, elem_size
-    );
-    if (!is_ready) {
+    if (!ringbuffer_32ch_target_is_inited(&g_data_buf_set, can_id, sizeof(curr_frame))) {
         printf("[CAN%d发送线程] 错误：缓冲区未初始化，线程退出\n", can_id);
         return NULL;
     }
 
     while (running) {
-        
-        // 等待CAN通道就绪且有数据
-        while (running && (can_configs[can_id].state != CAN_STATE_OPENED || 
-                          ringbuffer_32ch_len(&g_data_buf_set, can_id,32) == 0)) {
-            usleep(1000);
-            if((axican_info->id!=4) && (axican_info->id!=5))
-            {
-                //printf("[can id %d] can w_count :0x%08x\n\r",axican_info->id,axican_info->w_count);
-            }
-            
-        }
-        // printf("CAN通道有数据发送\n\r");
-
-        if (!running) break;
-
-        // 每次只提取1帧数据
-        uint32_t get_ret = ringbuffer_32ch_get(
-            &g_data_buf_set, can_id, &curr_frame,32
-        );
-        
-        // 提取失败时等待并重试
-        if (get_ret != 1) {
-            printf("[CAN%d发送线程] 提取数据失败\n", can_id);
+        // 仅在通道未打开或队列无帧时等待，连续发送不加帧间延时。
+        if (can_configs[can_id].state != CAN_STATE_OPENED ||
+            ringbuffer_32ch_get(&g_data_buf_set, can_id, &curr_frame, 32) != 1) {
             usleep(1000);
             continue;
         }
@@ -2482,81 +2508,8 @@ static void *axican_data_send_thread(void* parameter) {
             continue;
         }
 
-        uint8_t sequence = curr_frame.packets_no;
-        uint8_t total_packets = curr_frame.packets_sum;
-
-        // 单包数据直接发送
-        if (total_packets == 1) {
-            //  int  frame_count = axican_get_frame_count(axican_info->f_rd.fd);
-            //  printf("frame_count :%d\n\r",frame_count);
-            send_single_frame(axican_info, &curr_frame);
-            continue;
-        }
-
-        // 多包数据处理（加锁保护）
-        if (pthread_mutex_lock(&packet_mutex) != 0) {
-            printf("[CAN%d发送线程] 错误：获取数据包互斥锁失败\n", can_id);
-            continue;
-        }
-
-        PacketBuffer *pkt_buf = &packet_buffers[can_id];
-        time_t current_time = time(NULL);
-
-        // 检查超时并重置
-        if (pkt_buf->is_active && 
-            (current_time - pkt_buf->last_receive_time) * 1000 > PACKET_TIMEOUT) {
-            printf("[CAN%d发送线程] 警告：数据包超时（重置缓冲区)\n", can_id);
-            memset(pkt_buf, 0, sizeof(PacketBuffer));
-        }
-
-        // 处理第一个包（初始化缓冲区）
-        if (sequence == 0) {
-            if (total_packets <= 0 || total_packets > DEQUEUE_BATCH_SIZE_1) {
-                printf("[CAN%d发送线程] 无效帧：总包数非法（总包数:%d)\n",
-                       can_id, total_packets);
-                pthread_mutex_unlock(&packet_mutex);
-                continue;
-            }
-            memset(pkt_buf, 0, sizeof(PacketBuffer));
-            pkt_buf->total_packets = total_packets;
-            pkt_buf->is_active = true;
-        }
-
-        // 校验数据包状态
-        if (!pkt_buf->is_active || sequence >= pkt_buf->total_packets) {
-            printf("[CAN%d发送线程] 无效帧：数据包未激活或序号非法（序号:%d,总包数:%d)\n",
-                   can_id, sequence, pkt_buf->total_packets);
-            pthread_mutex_unlock(&packet_mutex);
-            continue;
-        }
-
-        // 检查包连续性
-        if (sequence != pkt_buf->received_packets) {
-            printf("[CAN%d发送线程] 无效帧：数据包不连续（序号:%d,已接收包数:%d）\n",
-                   can_id, sequence, pkt_buf->received_packets);
-            memset(pkt_buf, 0, sizeof(PacketBuffer)); // 重置不连续的包
-            pthread_mutex_unlock(&packet_mutex);
-            continue;
-        }
-
-        // 存储当前包
-        pkt_buf->frames[sequence] = curr_frame;
-        pkt_buf->received_packets++;
-        pkt_buf->last_receive_time = current_time;
-
-        // 所有包接收完成，逐帧发送
-        if (pkt_buf->received_packets == pkt_buf->total_packets) {
-            for (uint8_t j = 0; j < pkt_buf->total_packets; j++) {
-            //    int  frame_count = axican_get_frame_count(axican_info->f_rd.fd);
-            //    printf("frame_count :%d\n\r",frame_count);
-
-                send_single_frame(axican_info, &pkt_buf->frames[j]);
-                //usleep(1000);
-            }
-            memset(pkt_buf, 0, sizeof(PacketBuffer)); // 重置缓冲区
-        }
-
-        pthread_mutex_unlock(&packet_mutex); // 确保解锁
+        // 普通 CAN 按本通道 FIFO 顺序逐帧写驱动，PPS 广播走独立队列。
+        send_single_frame(axican_info, &curr_frame);
     }
 
     printf("[CAN%d发送线程] 线程退出\n", can_id);
@@ -3151,25 +3104,18 @@ static void *tcp_client_handler_9010(void *client_socket) {
     printf("New data upload client connected on port %d, socket: %d\n", TCP_PORT2, sock);
     
     pthread_mutex_lock(&data_upload_mutex);
-    if (data_upload_socket != -1) {
-        shutdown(data_upload_socket, SHUT_RDWR);
-        printf("Replaced existing data client on port %d\n", TCP_PORT2);
-    }
-    data_upload_socket = sock;
+    upload_connect_locked(sock);
     pthread_mutex_unlock(&data_upload_mutex);
     
     uint8_t buffer[1];
     while (running) {
         ssize_t ret = recv(sock, buffer, 1, 0);
-        if (ret <= 0) {
-            break;
-        }
+        if (ret < 0 && errno == EINTR) continue;
+        if (ret <= 0) break;
     }
-    
+
     pthread_mutex_lock(&data_upload_mutex);
-    if (data_upload_socket == sock) {
-        data_upload_socket = -1;
-    }
+    if (data_upload_socket == sock) upload_connect_locked(-1);
     pthread_mutex_unlock(&data_upload_mutex);
     
     printf("Data upload client disconnected on port %d, socket: %d\n", TCP_PORT2, sock);
@@ -3187,7 +3133,7 @@ static void *tcp_listen_thread_9010(void *port_ptr) {
     int addrlen = sizeof(address);
     pthread_t client_tid;
     
-    if ((server_fd = socket(AF_INET, SOCK_STREAM, 0)) == 0) {
+    if ((server_fd = socket(AF_INET, SOCK_STREAM, 0)) < 0) {
         perror("socket failed on port 9010");
         return NULL;
     }
@@ -3232,6 +3178,7 @@ static void *tcp_listen_thread_9010(void *port_ptr) {
             perror("pthread_create failed for port 9010");
             close(*new_socket);
             free(new_socket);
+            continue;
         }
         pthread_detach(client_tid);
     }
@@ -3481,162 +3428,47 @@ static void *tcp_listen_thread_9009(void *port_ptr) {
     close(server_fd);
     return NULL;
 }
-static void* axican_data_process_thread_1(void* parameter)
+/* 普通上报与单机模式共用接收环，必须在同一次加锁内选取唯一的消费者。 */
+static unsigned take_rx_batch(unsigned ch, unsigned mode, struct axican_frame *frames)
 {
-    if (!parameter) 
-    {
-        printf("[出队线程] 无效参数，线程退出\n");
-        return NULL;
+    unsigned n = 0;
+    pthread_mutex_lock(&rx_mode_lock);
+    if (can_configs[ch].can_type == mode &&
+        (mode != NORMAL_MODE || can_configs[ch].state == CAN_STATE_OPENED)) {
+        while (n < DEQUEUE_BATCH_SIZE &&
+               ringbuffer_32ch_get(&g_can_buf_set, ch, &frames[n], AXICAN_MAX) == 1)
+            ++n;
     }
-    
-    // 获取CAN通道ID并释放参数内存
-    int can_id = *(int*)parameter;
+    pthread_mutex_unlock(&rx_mode_lock);
+    return n;
+}
+
+static void *can_report_run(void *parameter, bool rx)
+{
+    int ch = *(int *)parameter;
     free(parameter);
-
-    cpu_set_t cpuset;
-    CPU_ZERO(&cpuset);
-    CPU_SET(1, &cpuset);    
-    pthread_t tid = pthread_self();
-    int rc_c = pthread_setaffinity_np(tid, sizeof(cpu_set_t), &cpuset);
-    if (rc_c != 0) {
-        printf("[CAN%d] 设置CPU亲和性失败: %d\n", can_id, rc_c);
-    } else {
-       // printf("[CAN%d] 线程已绑定到CPU核心: %d\n", can_id, can_id % sysconf(_SC_NPROCESSORS_ONLN));
+    can_use_normal_sched(ch, rx ? "RX REPORT" : "TX REPORT", CAN_NICE_REPORT);
+    struct axican_frame frames[DEQUEUE_BATCH_SIZE];
+    while (running) {
+        uint32_t session = upload_session();
+        unsigned n = 0;
+        uint8_t type = 0x81;
+        if (rx) {
+            n = take_rx_batch(ch, NORMAL_MODE, frames);
+        } else {
+            while (n < DEQUEUE_BATCH_SIZE &&
+                   ringbuffer_32ch_get(&g_poll_buf_set, ch, &frames[n], AXICAN_MAX) == 1)
+                ++n;
+            type = can_configs[ch].can_type == ALONG_MODE ? 0x82 : 0x80;
+        }
+        if (n) enqueue_reports(session, ch, type, rx ? 0 : 1, frames, n);
+        else usleep(1000);
     }
-    
-    can_use_normal_sched(can_id, "TX REPORT", 0);
-    
-    // 批量处理配置
-    struct axican_frame dequeue_batch[DEQUEUE_BATCH_SIZE];  // 从缓冲区读取的帧数组
-    int actual_count = 0;                                   // 实际读取帧数
-    uint32_t get_result;
-
-    // printf("[CAN%d] 环形缓冲区处理线程启动（最大批量：%d帧)\n", can_id, DEQUEUE_BATCH_SIZE);
-
-    while (running)
-    {
-
-        actual_count = 0;
-        // 最多读取DEQUEUE_BATCH_SIZE帧，但不超过缓冲区中实际存在的帧数
-        uint32_t queued_frames = ringbuffer_32ch_len(&g_poll_buf_set, can_id, 6);
-        uint32_t read_count = (queued_frames < DEQUEUE_BATCH_SIZE) ?
-                             queued_frames : DEQUEUE_BATCH_SIZE;
-
-        for (int i = 0; i < read_count; i++)
-        {
-            // 从指定通道读取一帧数据
-            get_result = ringbuffer_32ch_get(&g_poll_buf_set, can_id,&dequeue_batch[i],6);
-            if (get_result == 1)
-            {
-                actual_count++;  // 读取成功，计数+1
-            }
-            else
-            {
-                // 读取失败（通常是缓冲区已空），退出循环
-                break;
-            }
-        }
-        if(can_configs[can_id].can_type == ALONG_MODE)
-        {
-            //82是CAN在单机模式情况下，收到的数据
-            can_data_type=0x82;
-        }
-        else if(can_configs[can_id].can_type ==NORMAL_MODE)
-        {
-            //80是正常情况下，收到的数据
-            can_data_type=0x80;
-        }
-        /* ---- 3. 处理读取到的帧数据 ---- */
-        if (actual_count > 0)
-        {
-            /* 遍历处理每帧数据 */
-            for (int i = 0; i < actual_count; i++)
-            {
-                struct axican_frame *can_frame = &dequeue_batch[i];
-                send_can_transmit_response(can_id, can_data_type,1, can_frame);
-            }
-        }
-        else
-        {
-            /* 缓冲区为空，短暂休眠减少CPU占用 */
-            usleep(1000);
-        }
-    } /* end while(running) */
-
-    printf("[CAN%d] 处理线程退出\n", can_id);
     return NULL;
 }
-static void* axican_data_process_thread(void* parameter)
-{
-    if (!parameter) 
-    {
-        printf("[出队线程] 无效参数，线程退出\n");
-        return NULL;
-    }
-    
-    // 获取CAN通道ID并释放参数内存
-    int can_id = *(int*)parameter;
-    free(parameter);
 
-    can_use_normal_sched(can_id, "RX REPORT", 0);
-    
-    // 批量处理配置
-    struct axican_frame dequeue_batch[DEQUEUE_BATCH_SIZE];  // 从缓冲区读取的帧数组
-    int actual_count = 0;                                   // 实际读取帧数
-    uint32_t get_result;
-
-    while (running)
-    {
-        while (running)
-         {
-        // 等待缓冲区满足条件（ALONG_MODE且帧数≥7）
-            int is_single = (can_configs[can_id].can_type == NORMAL_MODE);
-            int sim_ready = (can_configs[can_id].state==CAN_STATE_OPENED);
-            if (is_single && sim_ready) break;
-            usleep(1000);  // 1ms休眠，降低等待时CPU占用
-        }
-        /* ---- 2. 从环形缓冲区批量读取数据 ---- */
-        actual_count = 0;
-        // 最多读取DEQUEUE_BATCH_SIZE帧，但不超过缓冲区中实际存在的帧数
-        uint32_t queued_frames = ringbuffer_32ch_len(&g_can_buf_set, can_id, 6);
-        uint32_t read_count = (queued_frames < DEQUEUE_BATCH_SIZE) ?
-                             queued_frames : DEQUEUE_BATCH_SIZE;
-
-        for (int i = 0; i < read_count; i++)
-        {
-            // 从指定通道读取一帧数据
-            get_result = ringbuffer_32ch_get(&g_can_buf_set, can_id,&dequeue_batch[i],6);
-            if (get_result == 1)
-            {
-                actual_count++;  // 读取成功，计数+1
-            }
-            else
-            {
-                // 读取失败（通常是缓冲区已空），退出循环
-                break;
-            }
-        }
-        /* ---- 3. 处理读取到的帧数据 ---- */
-        if (actual_count > 0)
-        {
-            /* 遍历处理每帧数据 */
-            for (int i = 0; i < actual_count; i++)
-            {
-                struct axican_frame *can_frame = &dequeue_batch[i];
-                
-                handle_normal_mode(can_id, can_frame);
-            }
-        }
-        else
-        {
-            /* 缓冲区为空，短暂休眠减少CPU占用 */
-            usleep(1000);
-        }
-    } /* end while(running) */
-
-    printf("[CAN%d] 处理线程退出\n", can_id);
-    return NULL;
-}
+static void *can_tx_report_run(void *arg) { return can_report_run(arg, false); }
+static void *can_rx_report_run(void *arg) { return can_report_run(arg, true); }
 static int process_and_send_response(int can_id, int fd, int flags,PC_ARM_SIMULATOR_DATA *match_frame)
 {
 
@@ -3699,7 +3531,7 @@ static void *along_data_tid_thread(void* parameter)
     int fd = axican_info->f_wr.fd;
     int flags = axican_info->f_wr.flags;
 
-    can_use_normal_sched(can_id, "SIMULATOR", 0);
+    can_use_normal_sched(can_id, "SIMULATOR", CAN_NICE_DEFAULT);
 
     // 2. 数据存储区定义
     // 2.1 单机模拟缓冲区数据（预加载，固定32帧上限）
@@ -3769,26 +3601,7 @@ static void *along_data_tid_thread(void* parameter)
 
     // 4. 主循环：处理队列命令帧（核心逻辑）
     while (running) {
-        // 4.1 读取当前队列长度，避免无效循环
-        int data_counter = ringbuffer_32ch_len(&g_can_buf_set, can_id, 6);
-        if((can_id == 0) && (data_counter))
-        {
-            printf("#############CAN%d data_counter:%d\n", can_id, data_counter);
-        }
-        // printf("[CAN%d] 队列当前长度：%d | 等待状态：%s | 已缓存等待帧：%d\n", 
-        //        can_id, data_counter, is_waiting ? "是" : "否", wait_frame_count);
-
-        // 4.2 从队列读取数据（单次最多读DEQUEUE_BATCH_SIZE帧）
-        queue_frame_count = 0;
-        memset(dequeue_batch, 0, sizeof(dequeue_batch));  // 清空缓存，避免脏数据
-        for (i = 0; i < data_counter && i < DEQUEUE_BATCH_SIZE; i++) {
-            if (ringbuffer_32ch_get(&g_can_buf_set, can_id, &dequeue_batch[i], 6) == 1) {
-                queue_frame_count++;
-            } else {
-                printf("[CAN%d] 队列取数中断，已取%d帧\n", can_id, queue_frame_count);
-                break;
-            }
-        }
+        queue_frame_count = take_rx_batch(can_id, ALONG_MODE, dequeue_batch);
 
         // 4.3 处理队列取数结果（错误/无数据/有数据）
         if (queue_frame_count < 0) {
@@ -4098,7 +3911,7 @@ static void *broadcast_can_send_thread(void *parameter) {
     }
 
     uint8_t can_id = axican_info->id;
-    can_use_normal_sched(can_id, "BCAST", 0);
+    can_use_normal_sched(can_id, "BCAST", CAN_NICE_DEFAULT);
 
     while (running) {
         pthread_mutex_lock(&g_bcast_wake[can_id].mutex);
@@ -4152,8 +3965,8 @@ static void *send_data_tid_thread(void* parameter)
         printf("[CAN%d TX监控] 已绑定CPU%d\n", can_id, target_cpu);
     }
 
-    // 监控比其他 CAN 线程稍高，但仍由普通调度器分配 CPU 时间。
-    can_use_normal_sched(can_id, "TX MONITOR", -2);
+    // 与接收线程同级，及时从驱动取走发送反馈。
+    can_use_normal_sched(can_id, "TX MONITOR", CAN_NICE_DRIVER_READ);
 
     // 复用帧缓冲区（避免栈上重复分配）
     struct axican_frame recv_frame;
@@ -4166,11 +3979,11 @@ static void *send_data_tid_thread(void* parameter)
         // 无论是否有数据，都尝试读取（axican_read_data_t内部会检查帧数量）
         if (!rc) { 
             // 直接传入栈上缓冲区，避免成员访问开销
-            int read_count = axican_read_data_t(axican_info->f_wr.fd, axican_info->f_wr.flags, can_id, &axican_info->tx_frame,&g_can_buf_set,AXICAN_MAX);
+            int read_count = axican_read_data_t(axican_info->f_wr.fd, axican_info->f_wr.flags, can_id, &axican_info->tx_frame,&g_poll_buf_set,AXICAN_MAX);
             if (read_count < 0) {
                 fprintf(stderr, "[CAN%d] 读取错误 (code: %d)\n", can_id, read_count);
             }
-            axican_info->count += read_count;
+            if (read_count > 0) axican_info->count += read_count;
             // POLLOUT 在设备可写时可能持续就绪，无监控帧时休眠避免空转。
             if (read_count == 0) {
                 usleep(100);
@@ -4256,7 +4069,7 @@ static void *buffer_report_thread(void *arg) {
             curr_ch->axififo_space=0xFFFFFFFF;
         }
         
-        /* ---------- 2. 通过 9010 端口发送 ---------- */
+        /* ---------- 2. 通过 9012 端口发送余量 ---------- */
         pthread_mutex_lock(&data_download_mutex);
         if (data_download_socket != -1) {
             ssize_t n = send(data_download_socket, &upload_data, sizeof(MultiChannelBufResponse), 0);
@@ -4301,15 +4114,13 @@ int main(void) {
     pthread_t send_pc_tid;
     pthread_t listen_tid[4];
     pthread_t Can_byte_tid;
-    // pthread_t dequeue_tid[AXICAN_MAX];
-    pthread_t dequeue_tid_1[AXICAN_MAX];   /* 第一组出队线程 */
-    pthread_t dequeue_tid_2[AXICAN_MAX];   /* 第二组出队线程 */
+    pthread_t workers[2 * AXICAN_MAX];
+    unsigned worker_count = 0;
     int ports[4] = {TCP_PORT1, TCP_PORT2, TCP_PORT3, TCP_PORT4};
     unsigned int baud, mode;
     int pps_thread_started = 0;
 
-    // 先重置创建者的调度，TCP 监听/连接、上报及 PPS 线程继承普通调度。
-    can_use_normal_sched(-1, "CAN MAIN", 0);
+    can_use_normal_sched(-1, "CAN MAIN", CAN_NICE_DEFAULT);
 
     /* Keep a peer disconnect from terminating the whole CAN/TCP process. */
     signal(SIGPIPE, SIG_IGN);
@@ -4317,15 +4128,7 @@ int main(void) {
     // signal(SIGINT, sigint_handler);
     // signal(SIGTERM, sigint_handler);
     
-    pthread_mutex_init(&event_sock_mutex, NULL);
-    pthread_mutex_init(&data_upload_mutex, NULL);
-    pthread_mutex_init(&data_download_mutex, NULL);
-    pthread_mutex_init(&data_counter_mutex, NULL);
-    pthread_mutex_init(&data_counter_mutex, NULL);
-    pthread_mutex_init(&bcast_cfg_mutex, NULL);
-    pthread_mutex_init(&bcast_group_id_mutex, NULL);
-    pthread_mutex_init(&bcast_rx_gate_mutex, NULL);
-
+    // 全局锁已由 PTHREAD_MUTEX_INITIALIZER 初始化。
     for (int i = 0; i < AXICAN_MAX; i++) {
         pthread_mutex_init(&can_write_mutex[i], NULL);
         pthread_mutex_init(&g_bcast_wake[i].mutex, NULL);
@@ -4464,6 +4267,30 @@ int main(void) {
         }
     }
         
+    ret = can_upload_start();
+    if (ret) {
+        fprintf(stderr, "CAN 9010 sender: %s\n", strerror(ret));
+        return -1;
+    }
+    for (unsigned i = 0; i < 2 * AXICAN_MAX; ++i) {
+        int *arg = malloc(sizeof(*arg));
+        ret = ENOMEM;
+        if (arg) {
+            *arg = i % AXICAN_MAX;
+            ret = pthread_create(&workers[i], NULL,
+                i < AXICAN_MAX ? can_tx_report_run : can_rx_report_run, arg);
+        }
+        if (ret) {
+            free(arg);
+            fprintf(stderr, "CAN 9010 worker %u: %s\n", i, strerror(ret));
+            running = 0;
+            can_upload_stop();
+            for (unsigned k = 0; k < worker_count; ++k) pthread_join(workers[k], NULL);
+            return -1;
+        }
+        ++worker_count;
+    }
+
     // 创建TCP监听线程
     for (int i = 0; i < 4; i++) {
         int *port = malloc(sizeof(int));
@@ -4507,23 +4334,11 @@ int main(void) {
     } else {
         pps_thread_started = 1;
     }
-    //创建监控线程线程将读取队列发送给上位机
-    for (int i = 0; i < AXICAN_MAX; ++i) {
-        int *arg = malloc(sizeof(int));
-        *arg = i;
-        pthread_create(&dequeue_tid_1[i], NULL, axican_data_process_thread_1, arg);
-    }
-
-    /* 第二组：axican_data_process_thread */
-    for (int i = 0; i < AXICAN_MAX; ++i) {
-        int *arg = malloc(sizeof(int));
-        *arg = i;
-        pthread_create(&dequeue_tid_2[i], NULL, axican_data_process_thread, arg);
-    }
-    
     while (running) {
         sleep(1);
+        can_upload_log_pressure();
     }
+    can_upload_stop();
 
     for (int id = 0; id < AXICAN_MAX; id++) {
         pthread_mutex_lock(&g_bcast_wake[id].mutex);
@@ -4563,13 +4378,8 @@ int main(void) {
             }
         }
     printf("All CAN threads exited and devices closed\n");
-    /* 2. 等待两组出队线程 */
-    for (int i = 0; i < AXICAN_MAX; ++i) {
-        pthread_join(dequeue_tid_1[i], NULL);
-        pthread_join(dequeue_tid_2[i], NULL);
-    }
+    for (unsigned i = 0; i < worker_count; ++i) pthread_join(workers[i], NULL);
 
-    
 	    for (int i = 0; i < 4; i++) {
 	        pthread_join(listen_tid[i], NULL);
 	    }
@@ -4584,7 +4394,7 @@ int main(void) {
 	    pthread_mutex_destroy(&event_sock_mutex);
 	    pthread_mutex_destroy(&data_upload_mutex);
 	    pthread_mutex_destroy(&data_download_mutex);
-	    pthread_mutex_destroy(&data_counter_mutex);
+
     pthread_mutex_destroy(&bcast_state_mutex);
     pthread_mutex_destroy(&bcast_cfg_mutex);
     pthread_mutex_destroy(&bcast_group_id_mutex);

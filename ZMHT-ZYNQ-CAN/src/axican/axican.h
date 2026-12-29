@@ -25,8 +25,9 @@ struct axican {
     struct axican_fd f_wr;
     struct axican_frame rx_frame;
     struct axican_frame tx_frame;
-    int count ;
-    int w_count ;
+    /* Application statistics only. Driver frame layout is unchanged. */
+    unsigned long long count;
+    unsigned long long w_count;
 };
 
 int axican_poll(int fd, int flags);
